@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "crosswalk_assertions": 8,
+    "crosswalk_coverage_records": 37,
+    "eforms_schemes": 273,
+    "epo_files": 42,
+    "epo_source_triples": 32633,
+    "inventory_entries": 37,
+    "lgam-2026-12-26_concepts": 100,
+    "lgts-2bada8b_concepts": 177,
+    "ocds_excluded_currency_rows": 302,
+    "ocds_schemes": 19,
+    "ocds_terms": 140
+  },
+  "graph_bytes": 11666904,
+  "graph_format": "application/n-quads",
+  "graph_sha256": "6d4775ad3e89b78d88b3dc8ea2cd8cc3de8853d11eee9230c67836523e24d382",
+  "input_sha256": {
+    "docs/research/crosswalk-coverage.json": "b5a5e23143b626987047509c894b2f37303ccdb7fd7f13169c3dfe1756bea4fa",
+    "docs/research/crosswalk.json": "c0b9350f373e766f9c5146568eb785eaae585ae76f251aa4ff9c7b8d21d22fb3",
+    "docs/research/vocabulary-register.json": "ceab1f11ffddf32d8563ace87a208a50be89384dc2eae26251d4fd5105047400",
+    "domain-profile/domain-profile.json": "88c165863c6719e46d3256c5a5360b02cb427a9f8252a5e0ae65ce4e8e15e66e",
+    "scripts/build_graph.py": "042bf74f5813c8501ea855048cec6ae13116269543d6626fd970839fa3f014d3",
+    "scripts/source_terms.py": "dde705fa66bfdb8051b79f5aa8bdcf7478b620c251f7a2afcd01268f891f2991",
+    "source/manifest.json": "d2541079ae8d0aa873f0a21ea2facf4659d62aaee4b0f0aded583e0c395356a3"
+  },
+  "limitations": [
+    "Candidate crosswalks are reified proposals only.",
+    "The registry is a declared candidate denominator, not a census of all world vocabularies.",
+    "No WCC spend or procurement transaction data is included.",
+    "The proposed local IRIs are not yet dereferenceable."
+  ],
+  "okf_core": "0.3",
+  "quad_count": 39483,
+  "rights_gaps": [
+    "CPV main and supplementary full terms",
+    "ISO 4217 full currency collection",
+    "UN CPC full terms",
+    "UNSPSC full terms",
+    "GS1 GPC full terms",
+    "eForms component term lists pending individual review"
+  ],
+  "schema": "okf-gov-procurement-graph-manifest.v1",
+  "semantic_profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
+  "status": "exploratory-candidate-not-approved-release"
+}

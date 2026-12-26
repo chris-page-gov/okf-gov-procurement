@@ -1,0 +1,137 @@
+{
+  "schema": "urn:okf-gov-procurement:crosswalk:0.1",
+  "as_of": "2026-12-26",
+  "assertions": [
+    {
+      "id": "CW-CPV-FTS-MAIN",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "uk-fts-notice-enums#notice-subject-matter-cpv",
+      "relation": "used-as-classification-in",
+      "status": "candidate; notice applicability and production field name require verification",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv",
+        "https://www.find-tender.service.gov.uk/Developers/Documentation",
+        "https://www.gov.uk/government/publications/the-official-procurement-act-2023-e-learning/module-1-scope-definitions-and-general-principles"
+      ],
+      "rationale": "CPV is the procurement subject-matter classification used in relevant UK public procurement notices. This is a field-use relationship, not a term-by-term mapping. FTS notice applicability varies by regime and notice type; the current production schema is not pinned in the register, so no exact FTS property path is asserted.",
+      "scope": "UK FTS procurement notice subject matter; applicability depends on notice and regime.",
+      "review_required": "UK procurement and FTS schema specialist to pin the current production schema, field path, permitted CPV formats and notice applicability.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
+      "target_version": "Current production schema and notice release not pinned"
+    },
+    {
+      "id": "CW-CPV-FTS-SUPPLEMENT",
+      "source_ref": "cpv-supplement-2008",
+      "target_ref": "uk-fts-notice-enums#supplementary-cpv-field",
+      "relation": "used-as-supplementary-classification-in",
+      "status": "candidate; availability, field name and notice applicability require verification",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl",
+        "https://www.find-tender.service.gov.uk/Developers/Documentation"
+      ],
+      "rationale": "CPV supplementary codes add qualitative detail to a main CPV classification. This assertion records a candidate relationship to any corresponding FTS supplementary-code field only; the current FTS production schema is not pinned, so no field path or universal notice use is claimed.",
+      "scope": "Potential supplementary CPV field in UK FTS notices; distinct from the main CPV subject classification.",
+      "review_required": "UK procurement and FTS schema specialist to confirm whether the live schema exposes supplementary CPV codes, exact property path, syntax and notice applicability.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
+      "target_version": "Current production schema and notice release not pinned"
+    },
+    {
+      "id": "CW-CPV-MAIN-OCDS",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "ocds-1.1.5-codelists#itemClassificationScheme/CPV",
+      "relation": "declared-classification-scheme-for",
+      "status": "evidenced at scheme level; no term-level mapping asserted",
+      "evidence_urls": [
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/",
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/itemClassificationScheme.csv",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "OCDS 1.1.5 itemClassificationScheme identifies CPV as the main vocabulary for classifying the subject of a contract. `itemClassificationScheme: CPV` labels the scheme used by an item classification; it does not map any individual CPV code to another code.",
+      "scope": "OCDS item classification scheme identifier only.",
+      "review_required": "OCDS steward to confirm intended implementation and whether code/check-digit normalisation is handled separately.",
+      "source_version": "2008 (Regulation (EC) No 213/2008)",
+      "target_version": "OCDS 1.1.5"
+    },
+    {
+      "id": "CW-CPV-SUPP-OCDS",
+      "source_ref": "cpv-supplement-2008",
+      "target_ref": "ocds-1.1.5-codelists#itemClassificationScheme/CPVS",
+      "relation": "declared-classification-scheme-for",
+      "status": "evidenced at scheme level; separate from main CPV",
+      "evidence_urls": [
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/itemClassificationScheme.csv",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl"
+      ],
+      "rationale": "OCDS 1.1.5 uses CPVS for CPV supplementary codelists, which add qualitative detail to the main classification. Keep this scheme distinct from CPV; do not merge supplemental identifiers into the main vocabulary.",
+      "scope": "OCDS item classification scheme identifier for supplementary CPV only.",
+      "review_required": "OCDS steward and CPV specialist to confirm any target publisher's use of supplementary codes and validation rules.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); term reuse rights unresolved",
+      "target_version": "OCDS 1.1.5"
+    },
+    {
+      "id": "CW-CPV-EFORMS-SDK",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/cpv",
+      "relation": "referenced-codelist",
+      "status": "evidenced in pinned SDK metadata; term-level reuse not asserted",
+      "evidence_urls": [
+        "https://github.com/OP-TED/eForms-SDK/releases/tag/1.16.1",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "The eForms SDK 1.16.1 codelist metadata includes a codelist with id `cpv` and filename `cpv.gc`. This establishes a CPV reference in the SDK, not a mapping from every SDK entry to a CPV term, nor blanket reuse rights for codelist contents.",
+      "scope": "eForms SDK codelist metadata; the `social-service-cpv` child list is outside this assertion.",
+      "review_required": "eForms SDK maintainer to confirm release status, codelist provenance and whether a distinct supplementary CPV list is in scope.",
+      "source_version": "CPV 2008; source release/reuse terms to confirm",
+      "target_version": "eForms SDK 1.16.1"
+    },
+    {
+      "id": "CW-LGTS-BOOKING-GDS-LGAM",
+      "source_ref": "lgts:booking",
+      "target_ref": "gds-local-lgam#Booking",
+      "relation": "closeMatch",
+      "status": "candidate only; reified assertion, not a published SKOS mapping",
+      "evidence_urls": [
+        "https://github.com/chris-page-gov/lg-transparency-spend/tree/2bada8b63e5f4abaf8610e3544000bf19118ae0c/db/seed",
+        "https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html"
+      ],
+      "rationale": "The fork has a local `booking` capability node, and the 26 December 2026 GDS LGAM page snapshot contains a Booking entry. Similar wording supports a review candidate only: source lineage, definitions, hierarchy and intended scope have not been reconciled. No direct SKOS triple or exactMatch is asserted, and no source terms are copied here.",
+      "scope": "One local capability identifier against the GDS LGAM page snapshot; not all booking-related application types or products.",
+      "review_required": "LGAM steward and fork maintainer to compare definitions, hierarchy, provenance and intended use against the dated source snapshot.",
+      "source_version": "lg-transparency-spend commit 2bada8b63e5f4abaf8610e3544000bf19118ae0c; local node id `booking`",
+      "target_version": "GDS LGAM page snapshot dated 2026-12-26; page does not state a version"
+    },
+    {
+      "id": "CW-WCC-CODES-CPV-NEGATIVE-CONTROL",
+      "source_ref": "wcc-payment-local-codes",
+      "target_ref": "cpv-main-2008",
+      "relation": "no-mapping-asserted",
+      "status": "explicit unmapped negative control",
+      "evidence_urls": [
+        "https://www.warwickshire.gov.uk/directory/42/warwickshire-open-data/category/290",
+        "https://api.warwickshire.gov.uk/documents/WCCC-910441259-844",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "WCC supplier-payment account and cost codes are local accounting identifiers. Similar or descriptive labels do not establish product/service classification; retain the codes as supplied and do not infer CPV. The December 2025 procurement pipeline is also a distinct source and does not supply a basis for translating payment codes.",
+      "scope": "WCC published supplier-payment local code fields; no code values or labels are reproduced.",
+      "review_required": "WCC finance/data owner to identify local code semantics and provenance before any future individually evidenced mapping.",
+      "source_version": "Monthly publication; file and local code-list versions not established",
+      "target_version": "CPV 2008 (Regulation (EC) No 213/2008)"
+    },
+    {
+      "id": "CW-EPO-OCDS-LIFECYCLE-UNMAPPED",
+      "source_ref": "eu-epo-5.2.0",
+      "target_ref": "ocds-1.1.5-codelists",
+      "relation": "candidate-conceptual-alignment",
+      "status": "unmapped pending concept-level evidence",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Feprocurement-ontology",
+        "https://standard.open-contracting.org/1.1/en/"
+      ],
+      "rationale": "ePO models procurement lifecycle concepts and OCDS structures contracting disclosure across stages, but the sources and versions alone do not establish class/property equivalence. This candidate is deliberately unmapped; no exactMatch, closeMatch or term-copy is asserted.",
+      "scope": "High-level lifecycle interoperability only; no specific class, property or codelist term is mapped.",
+      "review_required": "ePO and OCDS semantic reviewers to select specific concepts, compare definitions, domains, ranges, lifecycle boundaries and provenance before proposing any mapping.",
+      "source_version": "ePO 5.2.0",
+      "target_version": "OCDS 1.1.5"
+    }
+  ]
+}

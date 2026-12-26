@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "checks": [
+        "negative-control mapping retains no-mapping-asserted",
+        "WCC and CPV endpoints resolve to described graph nodes",
+        "no direct equivalence/mapping predicate joins the endpoints"
+      ],
+      "human_review": "Confirm source-code meaning and any future mapping with WCC finance/data owners and CPV experts.",
+      "question_id": "GQ-001",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "GDS snapshot has 100 concepts and pinned GDS source links",
+        "local fork has 177 concepts and pinned fork source links",
+        "no direct equivalence/mapping triple joins the two sets"
+      ],
+      "human_review": "Verify publisher/authority status, snapshot date, derivation evidence and the scope of the GDS OGL statement.",
+      "question_id": "GQ-004",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "19 OCDS schemes and 140 admitted terms reconcile",
+        "currency scheme is metadata-only with 302 observed source rows",
+        "no currency term nodes are imported and manifest retains rights gap"
+      ],
+      "human_review": "Confirm licence scope and component provenance with rights holders; machine presence cannot grant reuse permission.",
+      "question_id": "GQ-006",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "273 eForms lists are present as metadata schemes",
+        "every list carries metadata-only and component-review markers",
+        "no eForms component term nodes are imported"
+      ],
+      "human_review": "Review the exact eForms component files, licences and third-party terms for each intended reuse operation.",
+      "question_id": "GQ-007",
+      "status": "machine_pass"
+    }
+  ],
+  "global_invariants": {
+    "all_mapping_assertions_have_source_links": true,
+    "described_mapping_endpoints": 14,
+    "explicit_unresolved_field_candidates": 2,
+    "mapping_assertions": 8,
+    "nquads": 39483
+  },
+  "gold_questions_sha256": "0d60ff2fa41d6e222a4e1102cfa345032f60cb22f3c9832ad188fd9d3df27337",
+  "gold_schema": "okf-procurement-gold-questions.v1",
+  "graph_sha256": "6d4775ad3e89b78d88b3dc8ea2cd8cc3de8853d11eee9230c67836523e24d382",
+  "limitations": [
+    "These checks validate graph structure and explicit safeguards only.",
+    "They do not establish policy correctness, legal applicability, source completeness, rights permission or user utility.",
+    "Gold answers remain draft fixtures and require subject-matter and user review."
+  ],
+  "question_coverage": {
+    "human_review_only": 4,
+    "human_review_only_ids": [
+      "GQ-002",
+      "GQ-003",
+      "GQ-005",
+      "GQ-008"
+    ],
+    "machine_checked": 4,
+    "total": 8
+  },
+  "schema": "okf-procurement-gold-evaluation.v1",
+  "status": "machine-structural-checks-passed"
+}

@@ -8,7 +8,7 @@
     "url": "https://github.com/chris-page-gov/okf-gov-procurement",
     "role": "governed-producer",
     "root_index": "README.md",
-    "lifecycle": "bootstrap"
+    "lifecycle": "migration"
   },
   "semantic_contract": {
     "path": "okf.semantic.json",
@@ -16,75 +16,347 @@
   },
   "source_families": [
     {
-      "id": "repository-foundations",
-      "label": "Repository foundations",
-      "description": "Authored bootstrap documentation awaiting domain review.",
-      "kind": "markdown-tree",
+      "id": "ocds-1-1-5",
+      "label": "OCDS 1.1.5 schema codelists",
+      "description": "Eighteen pinned CSV codelists; the currency collection is catalogue metadata only and full terms are excluded.",
+      "kind": "csv-folder",
       "paths": [
-        "source/**",
-        "README.md",
-        "REPOSITORY_STATUS.md"
+        "source/ocds/1.1.5/codelists/**"
       ],
       "formats": [
-        "text/markdown"
+        "text/csv"
       ],
-      "origin": "authored",
-      "authority": "not-assessed",
-      "snapshot_policy": "pinned-revision",
+      "origin": "acquired",
+      "authority": "external-reference",
+      "snapshot_policy": "immutable-checksummed",
       "inventory": {
-        "method": "pinned-source-register",
-        "manifest_path": "source/README.md",
+        "method": "content-addressed-manifest",
+        "manifest_path": "source/manifest.json",
         "identity": [
           "relative-path",
-          "source-identifier"
+          "bytes",
+          "sha256",
+          "source-version",
+          "observed-at"
         ]
       },
       "rights": {
-        "status": "not-evaluated",
-        "evidence": []
+        "status": "approved",
+        "evidence": [
+          "https://standard.open-contracting.org/latest/en/governance/"
+        ],
+        "limitations": [
+          "Apache 2.0 applies to the admitted OCDS schema codelists. The ISO 4217 currency terms are excluded; their full collection rights remain unresolved."
+        ]
       },
       "sensitivity": {
-        "status": "not-assessed",
-        "assessment": "Domain content has not been admitted to the bootstrap.",
-        "evidence": []
+        "status": "public-no-personal-data",
+        "assessment": "Pinned public schema codelists; no procurement transaction records are included."
       },
       "extraction": {
-        "mode": "none",
+        "mode": "deterministic-local",
         "network_access": "prohibited",
-        "command_ids": [],
+        "command_ids": [
+          "check-source-manifest",
+          "build-graph",
+          "check-graph"
+        ],
         "limitations": [
-          "Acquisition and generation remain disabled."
+          "No live fetch. Source identity, byte count and SHA-256 are checked against the authored manifest."
         ]
       },
       "invalidates": [
         "source",
+        "semantic",
         "documentation"
+      ]
+    },
+    {
+      "id": "eforms-sdk-1-16-1",
+      "label": "eForms SDK 1.16.1 metadata",
+      "description": "Pinned codelist catalogue metadata and its CC BY 4.0 licence text; referenced component term lists are not acquired.",
+      "kind": "mixed",
+      "paths": [
+        "source/eforms/1.16.1/**"
       ],
-      "limitations": [
-        "Replace this family with reviewed domain inputs before enabling CI or publication."
+      "formats": [
+        "application/json",
+        "text/plain"
+      ],
+      "origin": "acquired",
+      "authority": "external-reference",
+      "snapshot_policy": "immutable-checksummed",
+      "inventory": {
+        "method": "content-addressed-manifest",
+        "manifest_path": "source/manifest.json",
+        "identity": [
+          "relative-path",
+          "bytes",
+          "sha256",
+          "source-version",
+          "observed-at"
+        ]
+      },
+      "rights": {
+        "status": "mixed",
+        "evidence": [
+          "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/LICENSE"
+        ],
+        "limitations": [
+          "Catalogue metadata is CC BY 4.0; rights for referenced component term lists are unresolved. No full eForms term files are included."
+        ]
+      },
+      "sensitivity": {
+        "status": "public-no-personal-data",
+        "assessment": "Pinned public SDK metadata only; no notices or supplier records are included."
+      },
+      "extraction": {
+        "mode": "deterministic-local",
+        "network_access": "prohibited",
+        "command_ids": [
+          "check-source-manifest",
+          "build-graph",
+          "check-graph"
+        ],
+        "limitations": [
+          "The graph emits scheme metadata only; it does not import eForms terms."
+        ]
+      },
+      "invalidates": [
+        "source",
+        "semantic",
+        "documentation"
+      ]
+    },
+    {
+      "id": "epo-5-2-0",
+      "label": "eProcurement Ontology 5.2.0 implementation",
+      "description": "Pinned ePO implementation files with the release licence; treated as an external ontology reference.",
+      "kind": "rdf",
+      "paths": [
+        "source/epo/5.2.0/**"
+      ],
+      "formats": [
+        "text/turtle",
+        "application/rdf+xml",
+        "text/markdown",
+        "text/plain"
+      ],
+      "origin": "acquired",
+      "authority": "external-reference",
+      "snapshot_policy": "immutable-checksummed",
+      "inventory": {
+        "method": "content-addressed-manifest",
+        "manifest_path": "source/manifest.json",
+        "identity": [
+          "relative-path",
+          "bytes",
+          "sha256",
+          "source-version",
+          "observed-at"
+        ]
+      },
+      "rights": {
+        "status": "approved",
+        "evidence": [
+          "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/LICENSE"
+        ],
+        "limitations": [
+          "Pinned ePO 5.2.0 implementation is under EUPL 1.2. This does not establish UK authority or local applicability."
+        ]
+      },
+      "sensitivity": {
+        "status": "public-no-personal-data",
+        "assessment": "Public ontology and validation artefacts; no procurement transaction records are included."
+      },
+      "extraction": {
+        "mode": "deterministic-local",
+        "network_access": "prohibited",
+        "command_ids": [
+          "check-source-manifest",
+          "build-graph",
+          "check-graph"
+        ],
+        "limitations": [
+          "Only local Turtle files are parsed; remote imports and contexts are not followed."
+        ]
+      },
+      "invalidates": [
+        "source",
+        "semantic",
+        "documentation"
+      ]
+    },
+    {
+      "id": "gds-local-lgam-2026-12-26",
+      "label": "GDS Local LGAM snapshot",
+      "description": "One dated public GDS Local LGAM HTML snapshot; the model is evolving and is not treated as a mandatory national procurement classification.",
+      "kind": "other",
+      "paths": [
+        "source/gds-local/lgam/2026-12-26/**"
+      ],
+      "formats": [
+        "text/html"
+      ],
+      "origin": "acquired",
+      "authority": "official",
+      "snapshot_policy": "immutable-checksummed",
+      "inventory": {
+        "method": "content-addressed-manifest",
+        "manifest_path": "source/manifest.json",
+        "identity": [
+          "relative-path",
+          "bytes",
+          "sha256",
+          "observed-at"
+        ]
+      },
+      "rights": {
+        "status": "approved",
+        "evidence": [
+          "https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html",
+          "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        ],
+        "limitations": [
+          "The page footer states OGL v3.0. Review embedded third-party material before reuse. The snapshot is dated 26 December 2026."
+        ]
+      },
+      "sensitivity": {
+        "status": "public-no-personal-data",
+        "assessment": "Public model documentation snapshot; no personal or transaction data is included."
+      },
+      "extraction": {
+        "mode": "deterministic-local",
+        "network_access": "prohibited",
+        "command_ids": [
+          "check-source-manifest",
+          "build-graph",
+          "check-graph"
+        ],
+        "limitations": [
+          "The HTML is treated as data and is not executed."
+        ]
+      },
+      "invalidates": [
+        "source",
+        "semantic",
+        "documentation"
+      ]
+    },
+    {
+      "id": "lgts-fork-2bada8b",
+      "label": "LG Transparency Spend local classification snapshot",
+      "description": "Two selected files from the pinned LG Transparency Spend fork, retained as a local analytical classification with provenance.",
+      "kind": "mixed",
+      "paths": [
+        "source/lgts/2bada8b/**"
+      ],
+      "formats": [
+        "text/plain",
+        "application/sql"
+      ],
+      "origin": "acquired",
+      "authority": "external-reference",
+      "snapshot_policy": "immutable-checksummed",
+      "inventory": {
+        "method": "content-addressed-manifest",
+        "manifest_path": "source/manifest.json",
+        "identity": [
+          "relative-path",
+          "bytes",
+          "sha256",
+          "source-version"
+        ]
+      },
+      "rights": {
+        "status": "mixed",
+        "evidence": [
+          "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/LICENSE"
+        ],
+        "limitations": [
+          "MIT applies to repository code. Inspect upstream-derived category provenance before any equivalence claim; this family is not WCC data and is not CPV."
+        ]
+      },
+      "sensitivity": {
+        "status": "public-no-personal-data",
+        "assessment": "Selected code/seed files only; no WCC transaction rows are included."
+      },
+      "extraction": {
+        "mode": "deterministic-local",
+        "network_access": "prohibited",
+        "command_ids": [
+          "check-source-manifest",
+          "build-graph",
+          "check-graph"
+        ],
+        "limitations": [
+          "PHP and SQL are parsed as source material, not executed."
+        ]
+      },
+      "invalidates": [
+        "source",
+        "semantic",
+        "documentation"
       ]
     }
   ],
   "boundaries": {
     "authored": [
       {
-        "path": "source/**",
-        "role": "content",
-        "source_family_id": "repository-foundations"
+        "path": ".gitattributes",
+        "role": "policy"
       },
       {
         "path": "README.md",
-        "role": "documentation",
-        "source_family_id": "repository-foundations"
+        "role": "documentation"
       },
       {
         "path": "REPOSITORY_STATUS.md",
-        "role": "documentation",
-        "source_family_id": "repository-foundations"
+        "role": "documentation"
       },
       {
         "path": "CHANGELOG.md",
         "role": "changelog"
+      },
+      {
+        "path": "source/README.md",
+        "role": "documentation"
+      },
+      {
+        "path": "source/manifest.json",
+        "role": "source-register"
+      },
+      {
+        "path": "docs/**",
+        "role": "documentation"
+      },
+      {
+        "path": "domain-profile/**",
+        "role": "profile"
+      },
+      {
+        "path": "scripts/build_graph.py",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/source_terms.py",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/check_graph.py",
+        "role": "test"
+      },
+      {
+        "path": "scripts/check_source_manifest.py",
+        "role": "test"
+      },
+      {
+        "path": "scripts/check_producer_tracking.py",
+        "role": "test"
+      },
+      {
+        "path": "scripts/check_producer_tracking.py.lock",
+        "role": "test"
       },
       {
         "path": "okf.semantic.json",
@@ -95,63 +367,230 @@
         "role": "publication-contract"
       },
       {
+        "path": "pyproject.toml",
+        "role": "policy"
+      },
+      {
+        "path": "uv.lock",
+        "role": "policy"
+      },
+      {
         "path": ".github/workflows/**",
         "role": "workflow"
       },
       {
-        "path": "docs/**",
+        "path": "scripts/evaluate_gold.py",
+        "role": "test"
+      },
+      {
+        "path": "LICENSE_DECISIONS.md",
         "role": "documentation"
       },
       {
-        "path": "scripts/check_producer_tracking.py",
-        "role": "test"
+        "path": "LICENSE-CODE.md",
+        "role": "policy"
       },
       {
-        "path": "scripts/check_producer_tracking.py.lock",
-        "role": "test"
+        "path": "generated/README.md",
+        "role": "documentation"
       }
     ],
-    "generated": []
+    "generated": [
+      {
+        "path": "bundle/graph.nq",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-graph"
+        ],
+        "check_command_ids": [
+          "check-build",
+          "check-graph"
+        ]
+      },
+      {
+        "path": "bundle/index.md",
+        "role": "other",
+        "plane": "documentation",
+        "required": true,
+        "build_command_ids": [
+          "build-graph"
+        ],
+        "check_command_ids": [
+          "check-build",
+          "check-graph"
+        ]
+      },
+      {
+        "path": "bundle/manifest.json",
+        "role": "checksum-manifest",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-graph"
+        ],
+        "check_command_ids": [
+          "check-build",
+          "check-graph"
+        ]
+      },
+      {
+        "path": "bundle/evaluation.json",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "evaluate-gold"
+        ],
+        "check_command_ids": [
+          "check-gold"
+        ]
+      }
+    ]
   },
   "planes": [
     {
       "id": "source",
       "depends_on": [],
       "paths": [
-        "source/**",
-        "okf.semantic.json",
-        "okf.publication.json"
+        "source/**"
       ],
       "command_ids": [
-        "check-scaffold"
+        "check-source-manifest"
+      ]
+    },
+    {
+      "id": "semantic",
+      "depends_on": [
+        "source"
+      ],
+      "paths": [
+        "docs/research/**",
+        "scripts/build_graph.py",
+        "scripts/source_terms.py",
+        "bundle/graph.nq",
+        "bundle/manifest.json",
+        "scripts/evaluate_gold.py",
+        "bundle/evaluation.json"
+      ],
+      "command_ids": [
+        "build-graph",
+        "check-build",
+        "check-graph",
+        "check-source-manifest",
+        "evaluate-gold",
+        "check-gold"
       ]
     },
     {
       "id": "documentation",
       "depends_on": [
-        "source"
+        "source",
+        "semantic"
       ],
       "paths": [
         "README.md",
         "REPOSITORY_STATUS.md",
         "CHANGELOG.md",
         "docs/**",
-        "scripts/check_producer_tracking.py",
-        "scripts/check_producer_tracking.py.lock"
+        "domain-profile/**",
+        "bundle/index.md",
+        "okf.semantic.json",
+        "okf.publication.json",
+        "pyproject.toml",
+        "uv.lock",
+        "scripts/**",
+        "bundle/evaluation.json",
+        "LICENSE_DECISIONS.md",
+        "LICENSE-CODE.md"
       ],
       "command_ids": [
-        "check-scaffold",
-        "check-tracking"
+        "check-source-manifest",
+        "check-build",
+        "check-graph",
+        "check-docs",
+        "check-gold"
       ]
     }
   ],
   "tooling": {
     "commands": [
       {
-        "id": "check-scaffold",
+        "id": "setup",
+        "kind": "setup",
+        "planes": [
+          "source",
+          "semantic"
+        ],
+        "command": "uv sync --locked",
+        "source": "pyproject.toml",
+        "review_status": "reviewed-local-guidance",
+        "network": "dependency-install",
+        "mutates": "external-state",
+        "timeout_minutes": 15
+      },
+      {
+        "id": "check-source-manifest",
         "kind": "check",
         "planes": [
           "source",
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/check_source_manifest.py",
+        "source": "scripts/check_source_manifest.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "build-graph",
+        "kind": "build",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/build_graph.py --write",
+        "source": "scripts/build_graph.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 15
+      },
+      {
+        "id": "check-build",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/build_graph.py --check",
+        "source": "scripts/build_graph.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 15
+      },
+      {
+        "id": "check-graph",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/check_graph.py",
+        "source": "scripts/check_graph.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 15
+      },
+      {
+        "id": "check-docs",
+        "kind": "check",
+        "planes": [
           "documentation"
         ],
         "command": "git diff --check",
@@ -162,15 +601,30 @@
         "timeout_minutes": 5
       },
       {
-        "id": "check-tracking",
-        "kind": "check",
+        "id": "evaluate-gold",
+        "kind": "build",
         "planes": [
+          "semantic",
           "documentation"
         ],
-        "command": "uv run --locked --script scripts/check_producer_tracking.py",
-        "source": "AGENTS.md",
+        "command": "uv run --locked python scripts/evaluate_gold.py --write",
+        "source": "scripts/evaluate_gold.py",
         "review_status": "reviewed-local-guidance",
-        "network": "dependency-install",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-gold",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/evaluate_gold.py --check",
+        "source": "scripts/evaluate_gold.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
         "mutates": "none",
         "timeout_minutes": 5
       }
@@ -178,23 +632,33 @@
   },
   "lockstep": {
     "controlled_paths": [
+      ".gitattributes",
       "source/**",
-      "generated/**",
-      ".github/workflows/**",
+      "docs/**",
+      "domain-profile/**",
+      "scripts/**",
+      "bundle/**",
+      "README.md",
+      "REPOSITORY_STATUS.md",
+      "CHANGELOG.md",
       "okf.semantic.json",
       "okf.publication.json",
-      "docs/**",
-      "scripts/check_producer_tracking.py",
-      "scripts/check_producer_tracking.py.lock"
+      "pyproject.toml",
+      "uv.lock",
+      ".github/workflows/**",
+      "LICENSE_DECISIONS.md",
+      "LICENSE-CODE.md"
     ],
     "documentation_paths": [
       "README.md",
       "REPOSITORY_STATUS.md",
       "CHANGELOG.md",
-      "docs/**"
+      "docs/**",
+      "domain-profile/**",
+      "LICENSE_DECISIONS.md"
     ],
     "changelog_path": "CHANGELOG.md",
-    "check_command_id": "check-scaffold",
+    "check_command_id": "check-docs",
     "dependency_update_policy": "assess-release-bound-bytes-no-blanket-exemption",
     "unknown_path_policy": "fail-closed"
   },
@@ -223,11 +687,12 @@
   },
   "publication": {
     "mode": "none",
-    "scope": "unpublished",
+    "scope": "candidate",
     "authority": {
-      "decision": "Publication is disabled until repository and domain review.",
+      "decision": "Local feature-branch candidate only. CI and public semantic publication remain disabled pending domain-owner review, rights review, consumer acceptance and explicit release authority.",
       "evidence_paths": [
-        "REPOSITORY_STATUS.md"
+        "REPOSITORY_STATUS.md",
+        "domain-profile/README.md"
       ]
     },
     "candidate_policy": "promote-exact-assured-bytes-without-rebuild",
@@ -240,10 +705,15 @@
     "identity_checks": [],
     "journeys": [],
     "console_policy": "not-applicable",
-    "command_ids": []
+    "command_ids": [
+      "check-build",
+      "check-graph"
+    ]
   },
   "limitations": [
-    "The placeholder source family and command set must be replaced during procurement domain review.",
-    "A schema-valid bootstrap does not authorise acquisition, generation, CI or publication."
+    "Five pinned source families are represented by the experimental local graph; their inclusion does not establish national or WCC coverage.",
+    "The WCC transaction corpus and CPV term lists are not acquired. The local LGTS classification is not CPV and no WCC payment-code mapping is asserted.",
+    "eForms component term rights remain unresolved; eForms terms are metadata-only. OCDS external-source codelists and the excluded ISO 4217 currency collection require separate rights care.",
+    "The graph is a feature-branch candidate. CI and public semantic publication are disabled, and domain/expert review and actual consumer acceptance remain outstanding."
   ]
 }
