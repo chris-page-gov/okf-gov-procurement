@@ -15,17 +15,21 @@ records the next decisions.
 
 - [Need assessment](docs/research/assessment.md): UK policy, international work,
   WCC relevance and evidence limits, including the observed LinkedIn discussion.
-- [Vocabulary register](docs/research/vocabulary-register.md): 52 candidate
-  records with version, role, rights and import state. It is a dated research
-  boundary, not a census of every international code set.
+- [Vocabulary register](docs/research/vocabulary-register.md): 123 candidate
+  records, including all 75 assets in the dated official
+  [EU eProcurement catalogue](docs/research/eu-eprocurement-catalogue.md).
+  It is a defined research boundary, not a census of every international code set.
 - [Source and rights boundary](source/README.md): 128 pinned source files from
-  five families. The graph admits licensed material and records excluded terms.
-- [Candidate crosswalk](docs/research/crosswalk.md): eight qualified assertions,
+  five families. It records excluded terms and the open ePO licence question.
+- [Candidate crosswalk](docs/research/crosswalk.md): 75 qualified assertions,
   with a [coverage matrix](docs/research/crosswalk-coverage.md) for every
   registered candidate and an explicit warning against inferring CPV from
   WCC accounting codes.
 - [Graph index](bundle/index.md): a byte-bound N-Quads candidate.
   All mappings remain review candidates; no direct SKOS match is published.
+- [Working glossary](docs/research/glossary.md) and [rights review](docs/research/rights-review.md):
+  original definitions, asset-specific evidence and questions to resolve before
+  publishing additional terms.
 - [Personas and Gold questions](docs/evaluation/README.md): research fixtures
   for testing decisions and prohibited inferences, with an
   [illustrated walkthrough](docs/evaluation/walkthrough.md) and
@@ -42,6 +46,9 @@ From the repository root, run:
 
 ```sh
 uv run --locked python scripts/check_source_manifest.py
+uv run --locked python scripts/audit_eu_vocab.py
+uv run --locked python scripts/reconcile_eu_research.py
+uv run --locked python scripts/render_research_docs.py
 uv run --locked python scripts/build_graph.py --check
 uv run --locked python scripts/check_graph.py
 uv run --locked python scripts/audit_fork_classifiers.py --check

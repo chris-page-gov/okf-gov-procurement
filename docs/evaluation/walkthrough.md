@@ -1,4 +1,4 @@
-# Walk through four decisions
+# Walk through five decisions
 
 This illustrated walkthrough uses the [candidate Gold questions](gold-questions.json)
 to show how a reviewer should challenge the graph. It is a research exercise,
@@ -111,6 +111,40 @@ six CPV divisions as a gate. The [static audit](../research/fork-code-audit.md)
 checks their source hashes and structure without executing PHP. It does not
 show how a particular notice will be labelled. Use a permitted, frozen notice
 fixture to test all three paths before drawing an operational conclusion.
+
+## 5. Check the licence of the asset, not only the website
+
+**Persona:** information governance and rights reviewer. **Story:** I need to
+decide whether an EU vocabulary can be included in a public crosswalk.
+**Gold question:** [GQ-010](gold-questions.json), “Does the Publications Office
+website CC BY notice let us copy every CPV and EU eProcurement term?”
+
+```mermaid
+flowchart LR
+    W[Website editorial CC BY notice] --> Q[Check the individual asset]
+    A[75 official eProcurement asset pages] --> Q
+    Q --> L[7 display a licence field]
+    Q --> U[68 have no displayed licence]
+    L --> R[Check component and intended reuse]
+    U --> R2[Ask rights owner; catalogue only]
+    S[eForms SDK IDs] --> M[68 shared IDs: 56 same versions, 12 different]
+    M --> R3[Metadata relationship only]
+```
+
+**Gold answer:** The [Publications Office copyright notice](https://op.europa.eu/en/web/about-us/legal-notices/publications-office-of-the-european-union-copyright)
+licences EU-owned editorial website material and directs CELLAR and EU
+Vocabularies reuse questions to its rights team. The [official table index](https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables)
+and our [dated asset catalogue](../research/eu-eprocurement-catalogue.md)
+show where each list came from, what version its page displayed and whether
+the page displayed a licence. The [rights review](../research/rights-review.md)
+records the component questions. A shared SDK identifier or displayed licence
+does not itself establish term equivalence or cover an unexamined third-party
+component.
+
+**Code check:** `scripts/audit_eu_vocab.py` reconciles every official asset
+URI with the register. `scripts/evaluate_gold.py` requires all 75 to remain
+catalogue-only, checks the seven displayed licence fields and rejects an
+overstated licence claim for the ePO Turtle modules.
 
 ## Evaluate with people
 

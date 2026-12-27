@@ -49,19 +49,30 @@
       "human_review": "Run a fixed notice fixture through each real import/refresh path before claiming behavioural differences or parity.",
       "question_id": "GQ-009",
       "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "75 EU assets are catalogue entries with no imported terms",
+        "seven asset pages display a licence field; the remainder are unresolved",
+        "67 new EU-to-SDK links remain reified metadata relationships",
+        "ePO Turtle licence scope is flagged for review rather than asserted as EUPL"
+      ],
+      "human_review": "Confirm each desired asset and component with the Publications Office rights team before importing terms or publishing a reusable graph.",
+      "question_id": "GQ-010",
+      "status": "machine_pass"
     }
   ],
-  "fork_audit_sha256": "8fa2a991e34b3de66bfc52a0545d8a4668b07adc0e83964f60690d4ddfba06e3",
+  "fork_audit_sha256": "8a05c8c0c6e6396a8f7a5642fdf55067562d16b990e3e16e4a467b52fced7922",
   "global_invariants": {
     "all_mapping_assertions_have_source_links": true,
-    "described_mapping_endpoints": 15,
+    "described_mapping_endpoints": 149,
     "explicit_unresolved_field_candidates": 1,
-    "mapping_assertions": 8,
-    "nquads": 39706
+    "mapping_assertions": 75,
+    "nquads": 42248
   },
-  "gold_questions_sha256": "cebcdf45aa799246af3940b50d82edf1efeaad0a6e2a97673dc4cbef3bca22c6",
+  "gold_questions_sha256": "db4b4b6b6c3f4f0d0d28e11e3af926a7e38cded3ba3a7c489aac06b608c2f5d4",
   "gold_schema": "okf-procurement-gold-questions.v1",
-  "graph_sha256": "fd7e4e413de0e5c0d441045b88af9237aa311738e6c9bd25c8034267dd773016",
+  "graph_sha256": "5b7a608984d3949b66ad64099e9b9856c113d0a35dc55e62d3c8a890b199872b",
   "limitations": [
     "These checks validate graph structure and explicit safeguards only.",
     "They do not establish policy correctness, legal applicability, source completeness, rights permission or user utility.",
@@ -75,8 +86,8 @@
       "GQ-005",
       "GQ-008"
     ],
-    "machine_checked": 5,
-    "total": 9
+    "machine_checked": 6,
+    "total": 10
   },
   "schema": "okf-procurement-gold-evaluation.v1",
   "status": "machine-structural-checks-passed"

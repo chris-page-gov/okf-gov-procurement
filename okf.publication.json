@@ -131,7 +131,7 @@
     {
       "id": "epo-5-2-0",
       "label": "eProcurement Ontology 5.2.0 implementation",
-      "description": "Pinned ePO implementation files with the release licence; treated as an external ontology reference.",
+      "description": "Pinned ePO implementation files treated as an external ontology reference; Turtle-content licence scope remains under review.",
       "kind": "rdf",
       "paths": [
         "source/epo/5.2.0/**"
@@ -157,12 +157,13 @@
         ]
       },
       "rights": {
-        "status": "approved",
+        "status": "mixed",
         "evidence": [
+          "https://github.com/OP-TED/ePO/blob/v5.2.0/README.md#licence",
           "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/LICENSE"
         ],
         "limitations": [
-          "Pinned ePO 5.2.0 implementation is under EUPL 1.2. This does not establish UK authority or local applicability."
+          "The README assigns CC BY 4.0 to documents and EUPL 1.2 to code/scripts. Confirm which category governs ontology Turtle content before a reusable release."
         ]
       },
       "sensitivity": {
@@ -399,6 +400,18 @@
       {
         "path": "scripts/audit_fork_classifiers.py",
         "role": "test"
+      },
+      {
+        "path": "scripts/audit_eu_vocab.py",
+        "role": "test"
+      },
+      {
+        "path": "scripts/reconcile_eu_research.py",
+        "role": "test"
+      },
+      {
+        "path": "scripts/render_research_docs.py",
+        "role": "test"
       }
     ],
     "generated": [
@@ -506,7 +519,9 @@
         "evaluate-gold",
         "check-gold",
         "audit-fork-classifiers",
-        "check-fork-classifiers"
+        "check-fork-classifiers",
+        "check-eu-catalogue",
+        "check-eu-research"
       ]
     },
     {
@@ -539,7 +554,10 @@
         "check-graph",
         "check-docs",
         "check-gold",
-        "check-fork-classifiers"
+        "check-fork-classifiers",
+        "check-eu-catalogue",
+        "check-eu-research",
+        "check-research-docs"
       ]
     }
   ],
@@ -685,6 +703,47 @@
         "network": "none",
         "mutates": "none",
         "timeout_minutes": 5
+      },
+      {
+        "id": "check-eu-catalogue",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/audit_eu_vocab.py",
+        "source": "scripts/audit_eu_vocab.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-eu-research",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/reconcile_eu_research.py",
+        "source": "scripts/reconcile_eu_research.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-research-docs",
+        "kind": "check",
+        "planes": [
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/render_research_docs.py",
+        "source": "scripts/render_research_docs.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
       }
     ]
   },
@@ -765,13 +824,17 @@
     "console_policy": "not-applicable",
     "command_ids": [
       "check-build",
-      "check-graph"
+      "check-graph",
+      "check-eu-catalogue",
+      "check-eu-research",
+      "check-research-docs"
     ]
   },
   "limitations": [
-    "Five pinned source families are represented by the experimental local graph; their inclusion does not establish national or WCC coverage.",
+    "Five acquired source families are hash-pinned; an additional dated EU catalogue observation records 75 official eProcurement asset pages without importing their term lists.",
+    "The 123-record candidate inventory and 75 qualified crosswalk assertions do not establish worldwide coverage, term equivalence, UK adoption or WCC use.",
     "The WCC transaction corpus and CPV term lists are not acquired. The local LGTS classification is not CPV and no WCC payment-code mapping is asserted.",
-    "eForms component term rights remain unresolved; eForms terms are metadata-only. OCDS external-source codelists and the excluded ISO 4217 currency collection require separate rights care.",
+    "EU Vocabularies component rights and ePO Turtle licence scope need confirmation. ISO 4217 currency terms and eForms component terms remain excluded.",
     "The graph is a feature-branch candidate. CI and public semantic publication are disabled, and domain/expert review and actual consumer acceptance remain outstanding."
   ]
 }

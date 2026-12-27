@@ -32,7 +32,6 @@ CATALOGUE_GRAPH = URIRef(BASE + "graph/catalogue")
 LICENSES = {
     "ocds": URIRef("https://www.apache.org/licenses/LICENSE-2.0"),
     "eforms": URIRef("https://creativecommons.org/licenses/by/4.0/"),
-    "epo": URIRef("https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12"),
     "lgam": URIRef("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"),
     "lgts": URIRef("https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/LICENSE"),
 }
@@ -79,6 +78,14 @@ def add_source_inventory(quads: list, counts: Counter) -> dict[str, URIRef]:
         for key in ("record_kind", "applicability", "rights_category", "term_import_status"):
             add(quads, node, O[key], Literal(row[key]))
         add(quads, node, O.rightsNote, Literal(row["rights_status"], lang="en-GB"))
+        if row.get("eu_dataset_uri"):
+            add(quads, node, O.euDataset, URIRef(row["eu_dataset_uri"]))
+            add(quads, node, O.euCatalogueAsset, URIRef(row["eu_catalogue_asset_url"]))
+            add(quads, node, O.euAssetVersion, Literal(row["eu_asset_version"]))
+            add(quads, node, O.euDatasetType, Literal(row["eu_dataset_type"]))
+            if row["eu_asset_licence_display"]:
+                add(quads, node, O.euAssetLicenceDisplay, Literal(row["eu_asset_licence_display"]))
+            counts["eu_eprocurement_assets"] += 1
         counts["inventory_entries"] += 1
     return result
 
@@ -209,7 +216,8 @@ def add_epo(quads: list, counts: Counter, inventory: dict[str, URIRef]) -> None:
         add(quads, graph_iri, RDF.type, O.SourceGraph)
         add(quads, graph_iri, DCTERMS.source, source)
         add(quads, graph_iri, DCTERMS.isPartOf, inventory["eu-epo-5.2.0"])
-        add(quads, graph_iri, DCTERMS.license, LICENSES["epo"])
+        add(quads, graph_iri, O.licenceScopeReview,
+            Literal("Upstream root EUPL 1.2 and README CC BY document boundary require confirmation for ontology Turtle content."))
         graph = to_canonical_graph(Graph().parse(path, format="turtle"))
         prefix = digest(relative.encode("utf-8"))[:12] + "-"
         def unique(term):
@@ -220,6 +228,30 @@ def add_epo(quads: list, counts: Counter, inventory: dict[str, URIRef]) -> None:
         counts["epo_files"] += 1
     if counts["epo_files"] != 42:
         raise ValueError("ePO Turtle file denominator changed")
+
+
+def add_glossary(quads: list, counts: Counter, inventory: dict[str, URIRef]) -> None:
+    data = json.loads((ROOT / "docs/research/glossary.json").read_text(encoding="utf-8"))
+    if data.get("schema") != "urn:okf-gov-procurement:glossary:0.1":
+        raise ValueError("unrecognised glossary schema")
+    rows = data["entries"]
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("duplicate glossary identifier")
+    scheme = iri("scheme/working-glossary-2026-12-27")
+    add(quads, scheme, RDF.type, SKOS.ConceptScheme)
+    add(quads, scheme, SKOS.prefLabel, Literal("Working procurement and technology glossary", lang="en-GB"))
+    add(quads, scheme, O.reviewStatus, Literal("original-working-definitions-not-official"))
+    for row in rows:
+        node = iri("glossary/" + row["id"])
+        add(quads, node, RDF.type, SKOS.Concept)
+        add(quads, node, SKOS.inScheme, scheme)
+        add(quads, node, SKOS.prefLabel, Literal(row["term"], lang="en-GB"))
+        add(quads, node, SKOS.definition, Literal(row["definition"], lang="en-GB"))
+        for ident in row["source_refs"]:
+            if ident not in inventory:
+                raise ValueError(f"unknown glossary source reference: {ident}")
+            add(quads, node, O.contextSource, inventory[ident])
+        counts["glossary_concepts"] += 1
 
 
 def resolve_crosswalk_ref(ref: str, inventory: dict[str, URIRef],
@@ -261,6 +293,7 @@ def render() -> dict[str, bytes]:
     gds_nodes = add_taxonomy(quads, counts, gds, "lgam-2026-12-26", inventory["gds-local-lgam"], LICENSES["lgam"])
     lgts_nodes = add_taxonomy(quads, counts, lgts, "lgts-2bada8b", inventory["fork-lgam-categories"], LICENSES["lgts"])
     add_epo(quads, counts, inventory)
+    add_glossary(quads, counts, inventory)
     # The authored crosswalk is integrated as qualified candidate assertions;
     # no SKOS mapping triple is emitted from an unreviewed suggestion.
     crosswalk = json.loads((ROOT / "docs/research/crosswalk.json").read_text(encoding="utf-8"))
@@ -322,6 +355,7 @@ def render() -> dict[str, bytes]:
     graph_bytes = ("\n".join(lines) + "\n").encode("utf-8")
     inputs = {}
     for relative in ("source/manifest.json", "docs/research/vocabulary-register.json",
+                     "docs/research/eu-eprocurement-catalogue.json", "docs/research/glossary.json",
                      "docs/research/crosswalk.json", "docs/research/crosswalk-coverage.json",
                      "domain-profile/domain-profile.json",
                      "scripts/build_graph.py", "scripts/source_terms.py"):
@@ -340,14 +374,15 @@ def render() -> dict[str, bytes]:
         "rights_gaps": ["CPV main and supplementary full terms", "ISO 4217 full currency collection",
                         "UN CPC full terms",
                         "UNSPSC full terms", "GS1 GPC full terms",
-                        "eForms component term lists pending individual review"],
+                        "eForms component term lists pending individual review",
+                        "EU Vocabularies asset-specific term rights", "ePO Turtle content licence category"],
         "limitations": ["Candidate crosswalks are reified proposals only.",
                         "The registry is a declared candidate denominator, not a census of all world vocabularies.",
                         "No WCC spend or procurement transaction data is included.",
                         "The proposed local IRIs are not yet dereferenceable."],
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
-    index = f'''---\nokf_version: "0.3"\n---\n\n# Procurement vocabulary graph candidate\n\nThis bounded OKF 0.3 Markdown index accompanies an experimental RDF graph.\nThe [graph](graph.nq) has {len(lines):,} quads in named source and catalogue\ngraphs; the [manifest](manifest.json) binds its exact bytes and inputs. It is\nnot an approved ontology, complete international code-set release or official\nprocurement service.\n\nThe graph includes all {counts["inventory_entries"]} candidate inventory entries,\nall {counts["ocds_schemes"]} OCDS 1.1.5 codelists with {counts["ocds_terms"]} terms,\nmetadata for all {counts["eforms_schemes"]} eForms SDK 1.16.1 lists,\nthe dated GDS LGAM and fork category snapshots, and 42 pinned ePO 5.2.0\nTurtle modules in separate named graphs. Every inventory entry has an explicit\ncrosswalk coverage disposition. Candidate crosswalks are qualified assertions;\nthey do not create direct SKOS match triples.\n\nRead the [source and rights boundary](../source/README.md),\n[vocabulary register](../docs/research/vocabulary-register.md),\n[crosswalk](../docs/research/crosswalk.md),\n[coverage matrix](../docs/research/crosswalk-coverage.md) and\n[domain profile](../domain-profile/README.md) before interpreting a result.\n'''
+    index = f'''---\nokf_version: "0.3"\n---\n\n# Procurement vocabulary graph candidate\n\nThis bounded OKF 0.3 Markdown index accompanies an experimental RDF graph.\nThe [graph](graph.nq) has {len(lines):,} quads in named source and catalogue\ngraphs; the [manifest](manifest.json) binds its exact bytes and inputs. It is\nnot an approved ontology, complete international code-set release or official\nprocurement service.\n\nThe graph includes all {counts["inventory_entries"]} candidate inventory entries,\nmetadata for all {counts["eu_eprocurement_assets"]} official EU eProcurement table assets,\nall {counts["ocds_schemes"]} OCDS 1.1.5 codelists with {counts["ocds_terms"]} terms,\nmetadata for all {counts["eforms_schemes"]} eForms SDK 1.16.1 lists,\n{counts["glossary_concepts"]} original working glossary concepts,\nthe dated GDS LGAM and fork category snapshots, and 42 pinned ePO 5.2.0\nTurtle modules in separate named graphs. Every inventory entry has an explicit\ncrosswalk coverage disposition. Candidate crosswalks are qualified assertions;\nthey do not create direct SKOS match triples.\n\nRead the [source and rights boundary](../source/README.md),\n[vocabulary register](../docs/research/vocabulary-register.md),\n[crosswalk](../docs/research/crosswalk.md),\n[coverage matrix](../docs/research/crosswalk-coverage.md),\n[rights review](../docs/research/rights-review.md),\n[glossary](../docs/research/glossary.md) and\n[domain profile](../domain-profile/README.md) before interpreting a result.\n'''
     return {"bundle/graph.nq": graph_bytes, "bundle/manifest.json": manifest_bytes,
             "bundle/index.md": index.encode("utf-8")}
 

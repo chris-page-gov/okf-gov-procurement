@@ -399,7 +399,7 @@
       "update_cadence": "Versioned releases.",
       "coverage": "EU procurement ontology; applicability to UK local government requires mapping review.",
       "known_omissions": [],
-      "acquisition_method": "Use version 5.2.0 under EUPL, subject to exact release terms.",
+      "acquisition_method": "Pin version 5.2.0; retain the root EUPL notice and review which licence governs ontology Turtle content.",
       "rights_ref": "RIGHT-EU",
       "freshness_policy": "Record release tag and retrieval date.",
       "evidence_refs": [
@@ -875,8 +875,8 @@
       ],
       "semantic_conflicts": [],
       "conformance_artifact": "None; domain-profile research only.",
-      "validation": "Review release and EUPL obligations before use.",
-      "licence": "EUPL",
+      "validation": "Review the Turtle-content licence category and obligations before approved reuse.",
+      "licence": "Root EUPL 1.2; Turtle-content category unresolved",
       "retrieved_at": "2026-12-26T23:31:41Z",
       "evidence_refs": [
         "EV-EPO"
@@ -961,12 +961,12 @@
       "layer": "ePO 5.2.0 ontology artefacts",
       "operation": "Copy, transform and redistribute",
       "status": "conditional",
-      "basis": "Release identified under EUPL; review obligations for intended distribution and derivative use.",
-      "licence": "EUPL",
-      "attribution": "As required by EUPL.",
-      "third_party_terms": "Check release contents.",
-      "access_constraint": "No use until release-specific obligations reviewed.",
-      "mitigation": "Rights review before acquisition/build.",
+      "basis": "The root EUPL notice and README distinguish code and documents; confirm the category governing Turtle content.",
+      "licence": "Root EUPL 1.2; Turtle-content category unresolved",
+      "attribution": "Preserve upstream notices and confirm the applicable licence for ontology Turtle content.",
+      "third_party_terms": "Check release contents and any third-party terms.",
+      "access_constraint": "No approved semantic reuse until Turtle-content terms and obligations are reviewed.",
+      "mitigation": "Resolve Turtle-content rights before semantic release.",
       "owner": "Unassigned domain owner",
       "evidence_refs": [
         "EV-EPO"
@@ -1349,14 +1349,14 @@
       "evidence_type": "Ontology release and licence reference",
       "authority": "European Commission / Publications Office",
       "location": "https://github.com/OP-TED/ePO/releases/tag/v5.2.0",
-      "locator": "ePO version 5.2.0, EUPL.",
+      "locator": "ePO 5.2.0 release and README licence section.",
       "retrieved_at": "2026-12-26T23:31:41Z",
       "observed_at": "2026-12-26T23:31:41Z",
       "access_state": "documented-not-tested",
       "verification": "unverified",
       "sha256": "unknown",
       "supports": [
-        "ePO 5.2.0 and EUPL."
+        "The README distinguishes CC BY 4.0 documents and EUPL 1.2 code/scripts; Turtle content needs review."
       ]
     },
     {

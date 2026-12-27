@@ -182,6 +182,34 @@ def run_checks() -> dict:
                               "rule-key sets differ; source files are hash checked and never executed"],
                    "human_review": "Run a fixed notice fixture through each real import/refresh path before claiming behavioural differences or parity."})
 
+    # GQ-010: website editorial rights never turn the EU catalogue into terms.
+    eu_assets = {s for s, _, _ in graph.triples((None, O.euDataset, None))}
+    if len(eu_assets) != 75:
+        raise ValueError(f"EU eProcurement asset count changed: {len(eu_assets)}")
+    if sum(bool(objects(s, O.euAssetLicenceDisplay)) for s in eu_assets) != 7:
+        raise ValueError("EU asset licence-display observation changed")
+    if any(str(one(s, O.term_import_status)) != "none" for s in eu_assets):
+        raise ValueError("an EU asset has imported terms without an updated rights decision")
+    if any(s in eu_assets for term in subjects_of_type(SKOS.Concept) for s in objects(term, SKOS.inScheme)):
+        raise ValueError("an EU catalogue entry has term concepts despite the metadata-only boundary")
+    eu_sdk_links = {s for s in mapping_nodes
+                    if str(one(s, O.relation)) == "same-codelist-identifier-in-sdk-catalogue"}
+    if len(eu_sdk_links) != 67:
+        raise ValueError("EU-to-SDK metadata link count changed")
+    epo_graphs = {s for s in subjects_of_type(O.SourceGraph)
+                  if str(s).startswith(BASE + "graph/epo-5.2.0/")}
+    if len(epo_graphs) != 42 or any(not objects(s, O.licenceScopeReview) or objects(s, DCTERMS.license)
+                                     for s in epo_graphs):
+        raise ValueError("ePO Turtle licence scope is overstated or not marked for review")
+    if "EU Vocabularies asset-specific term rights" not in manifest["rights_gaps"]:
+        raise ValueError("EU asset rights gap missing from manifest")
+    checks.append({"question_id": "GQ-010", "status": "machine_pass",
+                   "checks": ["75 EU assets are catalogue entries with no imported terms",
+                              "seven asset pages display a licence field; the remainder are unresolved",
+                              "67 new EU-to-SDK links remain reified metadata relationships",
+                              "ePO Turtle licence scope is flagged for review rather than asserted as EUPL"],
+                   "human_review": "Confirm each desired asset and component with the Publications Office rights team before importing terms or publishing a reusable graph."})
+
     selected = {row["question_id"] for row in checks}
     all_ids = [row["id"] for row in gold["gold_questions"]]
     if len(all_ids) != len(set(all_ids)) or not selected <= set(all_ids):

@@ -17,6 +17,8 @@ EXPECTED_MANIFEST_STATUS = "exploratory-candidate-not-approved-release"
 EXPECTED_INPUTS = {
     "source/manifest.json",
     "docs/research/vocabulary-register.json",
+    "docs/research/eu-eprocurement-catalogue.json",
+    "docs/research/glossary.json",
     "docs/research/crosswalk.json",
     "docs/research/crosswalk-coverage.json",
     "domain-profile/domain-profile.json",
@@ -79,6 +81,8 @@ def main() -> None:
     register = read_json(ROOT / "docs/research/vocabulary-register.json")
     crosswalk = read_json(ROOT / "docs/research/crosswalk.json")
     coverage = read_json(ROOT / "docs/research/crosswalk-coverage.json")
+    eu_catalogue = read_json(ROOT / "docs/research/eu-eprocurement-catalogue.json")
+    glossary = read_json(ROOT / "docs/research/glossary.json")
     require(graph_path.is_file(), "bundle/graph.nq is missing; run scripts/build_graph.py --write first")
     require(manifest_path.is_file(), "bundle/manifest.json is missing; run scripts/build_graph.py --write first")
     manifest = read_json(manifest_path)
@@ -117,8 +121,10 @@ def main() -> None:
     records = register["records"]
     require(len(records) == register["reconciliation"]["candidate_records"], "vocabulary register denominator does not reconcile")
     require(len({row["id"] for row in records}) == len(records), "duplicate vocabulary register IDs")
-    require(len(crosswalk["assertions"]) == 8, "crosswalk assertion count must be eight")
-    require(len({row["id"] for row in crosswalk["assertions"]}) == 8, "crosswalk assertion IDs are not unique")
+    require(len(crosswalk["assertions"]) == 75, "crosswalk assertion count must be 75")
+    require(len({row["id"] for row in crosswalk["assertions"]}) == 75, "crosswalk assertion IDs are not unique")
+    require(len(eu_catalogue["assets"]) == 75, "official EU index asset count changed")
+    require(len(glossary["entries"]) == 33, "working glossary term count changed")
 
     dataset = Dataset()
     dataset.parse(graph_path, format="nquads")
@@ -133,6 +139,8 @@ def main() -> None:
     expected_count_pairs = {
         "inventory_entries": len(records),
         "crosswalk_coverage_records": len(records),
+        "eu_eprocurement_assets": 75,
+        "glossary_concepts": 33,
         "ocds_schemes": 19,
         "ocds_terms": 140,
         "ocds_excluded_currency_rows": 302,
@@ -140,7 +148,7 @@ def main() -> None:
         "lgam-2026-12-26_concepts": 100,
         "lgts-2bada8b_concepts": 177,
         "epo_files": 42,
-        "crosswalk_assertions": 8,
+        "crosswalk_assertions": 75,
     }
     for key, expected in expected_count_pairs.items():
         require(counts.get(key) == expected, f"manifest count {key} expected {expected}, got {counts.get(key)!r}")
@@ -150,6 +158,15 @@ def main() -> None:
     for node in inventory_nodes:
         require((node, RDF.type, O.InventoryEntry) in dataset, f"inventory entry missing from graph: {node}")
         require(any(dataset.objects(node, SKOS.prefLabel)) or any(dataset.objects(node, RDFS.label)), f"inventory entry has no label: {node}")
+    eu_uris = {row["dataset_uri"] for row in eu_catalogue["assets"]}
+    represented_eu_uris = {str(obj) for _, _, obj in dataset.triples((None, O.euDataset, None))}
+    require(represented_eu_uris == eu_uris, "official EU asset URIs do not reconcile with graph inventory")
+    glossary_ids = {row["id"] for row in glossary["entries"]}
+    require(len(glossary_ids) == 33, "working glossary has duplicate identifiers")
+    for ident in glossary_ids:
+        node = URIRef(BASE + "glossary/" + ident)
+        require((node, RDF.type, SKOS.Concept) in dataset, f"working glossary node missing: {ident}")
+        require(any(dataset.objects(node, SKOS.definition)), f"working glossary definition missing: {ident}")
     require(coverage["record_count"] == len(records), "crosswalk coverage denominator differs")
     require({row["id"] for row in coverage["records"]} == {row["id"] for row in records},
             "crosswalk coverage IDs differ from register")
@@ -194,7 +211,7 @@ def main() -> None:
     for predicate in prohibited:
         require(not any(True for _ in dataset.triples((None, predicate, None))), f"direct mapping predicate present: {predicate}")
     mapping_nodes = {s for s in dataset.subjects(RDF.type, O.MappingAssertion)}
-    require(len(mapping_nodes) == 8, f"graph has {len(mapping_nodes)} mapping assertions, expected 8")
+    require(len(mapping_nodes) == 75, f"graph has {len(mapping_nodes)} mapping assertions, expected 75")
     relation_values = {str(value) for node in mapping_nodes for value in dataset.objects(node, O.relation)}
     require("closeMatch" in relation_values, "candidate closeMatch assertion is absent")
 

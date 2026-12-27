@@ -5,6 +5,8 @@
 - Default branch: `main`, initial bootstrap commit `3ee5d57e9aa93ebfce2cd4e5ef333a027008acc3`
 - Source acquisition: bounded to five pinned, hash-checked families; no
   network fetch in graph generation
+- Research boundary: 123 records, 75 candidate assertions and 33 working
+  glossary concepts; no EU authority-list terms or WCC transactions imported
 - Graph generation: candidate only; `bundle/manifest.json` binds output bytes
 - CI, semantic publication and deployment: disabled
 - Owner, procurement, vocabulary and WCC data reviews: outstanding
@@ -12,30 +14,38 @@
 ## BOOT-01 — Review the producer foundations
 
 The Explorer bootstrap at `e106cefedb8568c709c1de840ef7a08a34f8abb7`
-supplied the foundations. The initial bootstrap and tracking checks passed.
-The semantic contract still declares migration and no semantic publication.
-Close BOOT-01 only when the procurement domain profile, rights and consumer
-checks are reviewed against an exact commit.
+supplied the foundations. Close this after domain, rights and consumer review
+against an exact commit. The semantic contract remains in migration.
 
 ## RESEARCH-01 — Validate the candidate with practitioners
 
-Ask WCC finance, procurement and technology owners, Phil Rumens and relevant
-GDS Local/standards stewards to review the [Gold questions](docs/evaluation/README.md),
-the [crosswalk](docs/research/crosswalk.md) and the need assessment in
-`docs/research/assessment.md`.
-Pin current FTS schema fields; check the GDS/local Booking lineage and the
-meaning of WCC's local codes. Record disagreements and unmapped cases.
+Ask WCC finance, procurement and technology owners, Phil Rumens and GDS Local
+to review the [Gold questions](docs/evaluation/README.md),
+`docs/research/crosswalk.md` and `docs/research/assessment.md`.
+Pin current FTS fields, check local codes and LGAM lineage, and record disagreements.
 
 ## RIGHTS-01 — Confirm component permissions
 
-The ISO 4217 currency collection, CPV terms, eForms component lists and other
-unlicensed external sets remain catalogue-only. Confirm rights, attribution,
-versions and assets before importing their full term lists. The
-[licensing decisions](LICENSE_DECISIONS.md) describe the current boundary.
+ISO 4217, CPV and eForms component terms remain excluded. Confirm their asset
+rights before import. Check the ePO Turtle licence category before release.
+See the [licensing decisions](LICENSE_DECISIONS.md) and
+[rights review](docs/research/rights-review.md).
+
+## RIGHTS-02 — Clarify EU vocabulary asset terms
+
+The EU catalogue at `docs/research/eu-eprocurement-catalogue.md` lists 75 assets:
+seven pages displayed a licence field and 68 did not. Clarify CPV,
+supplementary CPV and any planned import with the rights owner. No enquiry
+has been sent.
+
+## VOCAB-01 — Test the expanded crosswalk and glossary
+
+Review the 68 EU-to-eForms shared identifiers: 56 versions match and 12 differ.
+Test `docs/research/glossary.md` with WCC practitioners. Require
+source rights and a review decision before adding term mappings.
 
 ## CODE-01 — Test classifier parity in the fork
 
-The [static audit](docs/research/fork-code-audit.md) found different local
-LGAM rule tables in three FTS ingestion paths. Freeze a permitted notice
-fixture, run all three paths in isolation and compare outputs and first-match
-evidence. Static code differences alone do not establish production impact.
+The [static audit](docs/research/fork-code-audit.md) found different LGAM
+rule tables in three FTS paths. Run a fixed permitted notice through all
+three before inferring production impact.

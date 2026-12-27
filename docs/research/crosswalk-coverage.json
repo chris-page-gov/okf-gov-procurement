@@ -4,10 +4,10 @@
   "status": "candidate-coverage-accounting",
   "register_path": "docs/research/vocabulary-register.json",
   "crosswalk_path": "docs/research/crosswalk.json",
-  "record_count": 52,
-  "unique_record_ids": 52,
-  "assertion_count": 8,
-  "unique_assertion_ids": 8,
+  "record_count": 123,
+  "unique_record_ids": 123,
+  "assertion_count": 75,
+  "unique_assertion_ids": 75,
   "records": [
     {
       "id": "cpv-main-2008",
@@ -17,17 +17,22 @@
       "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv",
       "applicability": "source-native",
       "rights_category": "unresolved",
-      "rights_status": "not assessed for term reproduction; official EU publication and dataset reuse conditions require review",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
       "assertion_ids": [
+        "CW-CPV-EFORMS-SDK",
         "CW-CPV-FTS-MAIN",
         "CW-CPV-MAIN-OCDS",
-        "CW-CPV-EFORMS-SDK",
         "CW-WCC-CODES-CPV-NEGATIVE-CONTROL"
       ],
       "coverage_status": "assertion-present",
       "coverage_note": "The linked assertion is scoped as stated and does not establish a general term-level crosswalk.",
       "assertions": [
+        {
+          "id": "CW-CPV-EFORMS-SDK",
+          "relation": "referenced-codelist",
+          "status": "evidenced in pinned SDK metadata; term-level reuse not asserted"
+        },
         {
           "id": "CW-CPV-FTS-MAIN",
           "relation": "used-as-classification-in",
@@ -37,11 +42,6 @@
           "id": "CW-CPV-MAIN-OCDS",
           "relation": "declared-classification-scheme-for",
           "status": "evidenced at scheme level; no term-level mapping asserted"
-        },
-        {
-          "id": "CW-CPV-EFORMS-SDK",
-          "relation": "referenced-codelist",
-          "status": "evidenced in pinned SDK metadata; term-level reuse not asserted"
         },
         {
           "id": "CW-WCC-CODES-CPV-NEGATIVE-CONTROL",
@@ -61,7 +61,7 @@
       "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl",
       "applicability": "source-native",
       "rights_category": "unresolved",
-      "rights_status": "not assessed for term reproduction; official EU publication and dataset reuse conditions require review",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
       "assertion_ids": [
         "CW-CPV-FTS-SUPPLEMENT",
@@ -286,8 +286,8 @@
       "version": "5.2.0",
       "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Feprocurement-ontology",
       "applicability": "reference-only",
-      "rights_category": "cleared-with-attribution",
-      "rights_status": "Official v5.2.0 Git tag at 2276eb5638bac5f66c80ec133bc6a24d0fdd5b76 includes EUPL-1.2 licence; retain attribution and notices.",
+      "rights_category": "licence-scope-review",
+      "rights_status": "The pinned ePO repository has an EUPL 1.2 root licence, while its README assigns CC BY 4.0 to documents and EUPL 1.2 to code/scripts; confirm which governs ontology Turtle content before a reusable release.",
       "term_import_status": "full",
       "assertion_ids": [
         "CW-EPO-OCDS-LIFECYCLE-UNMAPPED"
@@ -316,7 +316,74 @@
       "rights_status": "Repository LICENSE is CC BY 4.0, but component code lists may have separate source rights; metadata reuse is distinguishable from full term reuse.",
       "term_import_status": "metadata-only",
       "assertion_ids": [
-        "CW-CPV-EFORMS-SDK"
+        "CW-CPV-EFORMS-SDK",
+        "CW-EU-EFORMS-ACCESSIBILITY",
+        "CW-EU-EFORMS-APPLICABILITY",
+        "CW-EU-EFORMS-AWARD-CRITERION-TYPE",
+        "CW-EU-EFORMS-BUYER-LEGAL-TYPE",
+        "CW-EU-EFORMS-CHANGE-CORRIG-JUSTIFICATION",
+        "CW-EU-EFORMS-COMMUNICATION-JUSTIFICATION",
+        "CW-EU-EFORMS-CONTRACT-DETAIL",
+        "CW-EU-EFORMS-CONTRACT-NATURE",
+        "CW-EU-EFORMS-CORPORATE-BODY",
+        "CW-EU-EFORMS-COUNTRY",
+        "CW-EU-EFORMS-CRITERION",
+        "CW-EU-EFORMS-CURRENCY",
+        "CW-EU-EFORMS-CUSTOMER-SERVICE",
+        "CW-EU-EFORMS-CVD-CONTRACT-TYPE",
+        "CW-EU-EFORMS-DIRECT-AWARD-JUSTIFICATION",
+        "CW-EU-EFORMS-DOCUMENT-USED-IN-PUBLIC-PROCUREMENT",
+        "CW-EU-EFORMS-DPS-USAGE",
+        "CW-EU-EFORMS-ECONOMIC-OPERATOR-SIZE",
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-BASIS",
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-ITEM",
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-LABEL",
+        "CW-EU-EFORMS-ENVIRONMENTAL-IMPACT",
+        "CW-EU-EFORMS-EU-PROGRAMME",
+        "CW-EU-EFORMS-EXCLUSION-GROUND",
+        "CW-EU-EFORMS-FOREIGN-SUBSIDY-MEASURE-CONCLUSION",
+        "CW-EU-EFORMS-FORM-TYPE",
+        "CW-EU-EFORMS-FRAMEWORK-AGREEMENT",
+        "CW-EU-EFORMS-GPP-CRITERIA",
+        "CW-EU-EFORMS-INNOVATIVE-ACQUISITION",
+        "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-APPLICATION",
+        "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-MEASURE",
+        "CW-EU-EFORMS-IRREGULARITY-TYPE",
+        "CW-EU-EFORMS-LANGUAGE",
+        "CW-EU-EFORMS-LEGAL-BASIS",
+        "CW-EU-EFORMS-MAIN-ACTIVITY",
+        "CW-EU-EFORMS-MEASUREMENT-UNIT",
+        "CW-EU-EFORMS-MISSING-INFO-SUBMISSION",
+        "CW-EU-EFORMS-MODIFICATION-JUSTIFICATION",
+        "CW-EU-EFORMS-NON-AWARD-JUSTIFICATION",
+        "CW-EU-EFORMS-NON-PUBLICATION-JUSTIFICATION",
+        "CW-EU-EFORMS-NOTICE-TYPE",
+        "CW-EU-EFORMS-NUMBER-FIXED",
+        "CW-EU-EFORMS-NUMBER-THRESHOLD",
+        "CW-EU-EFORMS-NUMBER-WEIGHT",
+        "CW-EU-EFORMS-NUTS",
+        "CW-EU-EFORMS-ORGANISATION-ROLE",
+        "CW-EU-EFORMS-OTHER-PLACE-SERVICE",
+        "CW-EU-EFORMS-PERMISSION",
+        "CW-EU-EFORMS-PROCUREMENT-PROCEDURE-TYPE",
+        "CW-EU-EFORMS-RECEIVED-SUBMISSION-TYPE",
+        "CW-EU-EFORMS-REMEDY-TYPE",
+        "CW-EU-EFORMS-REQUIREMENT-STAGE",
+        "CW-EU-EFORMS-RESERVED-PROCUREMENT",
+        "CW-EU-EFORMS-REVIEW-BODY-TYPE",
+        "CW-EU-EFORMS-REVIEW-DECISION-TYPE",
+        "CW-EU-EFORMS-REVIEW-INFORMATION-TYPE",
+        "CW-EU-EFORMS-SELECTION-CRITERION",
+        "CW-EU-EFORMS-SOCIAL-OBJECTIVE",
+        "CW-EU-EFORMS-STRATEGIC-PROCUREMENT",
+        "CW-EU-EFORMS-SUBCONTRACTING-INDICATION",
+        "CW-EU-EFORMS-SUBCONTRACTING-OBLIGATION",
+        "CW-EU-EFORMS-TIMEPERIOD",
+        "CW-EU-EFORMS-TRANSPORT-SERVICE",
+        "CW-EU-EFORMS-UNDISCLOSED-DATA-GROUP",
+        "CW-EU-EFORMS-USAGE",
+        "CW-EU-EFORMS-VEHICLE-CATEGORY",
+        "CW-EU-EFORMS-WINNER-SELECTION-STATUS"
       ],
       "coverage_status": "assertion-present",
       "coverage_note": "The linked assertion is scoped as stated and does not establish a general term-level crosswalk.",
@@ -325,6 +392,341 @@
           "id": "CW-CPV-EFORMS-SDK",
           "relation": "referenced-codelist",
           "status": "evidenced in pinned SDK metadata; term-level reuse not asserted"
+        },
+        {
+          "id": "CW-EU-EFORMS-ACCESSIBILITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-APPLICABILITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-AWARD-CRITERION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-BUYER-LEGAL-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CHANGE-CORRIG-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-COMMUNICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CONTRACT-DETAIL",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CONTRACT-NATURE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CORPORATE-BODY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-COUNTRY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CRITERION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CURRENCY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CUSTOMER-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-CVD-CONTRACT-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-DIRECT-AWARD-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-DOCUMENT-USED-IN-PUBLIC-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-DPS-USAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ECONOMIC-OPERATOR-SIZE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-BASIS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-ITEM",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-LABEL",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ENVIRONMENTAL-IMPACT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-EU-PROGRAMME",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-EXCLUSION-GROUND",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-FOREIGN-SUBSIDY-MEASURE-CONCLUSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-FORM-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-FRAMEWORK-AGREEMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-GPP-CRITERIA",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-INNOVATIVE-ACQUISITION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-APPLICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-MEASURE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-IRREGULARITY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-LANGUAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-LEGAL-BASIS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-MAIN-ACTIVITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-MEASUREMENT-UNIT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-MISSING-INFO-SUBMISSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-MODIFICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NON-AWARD-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NON-PUBLICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NOTICE-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NUMBER-FIXED",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NUMBER-THRESHOLD",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NUMBER-WEIGHT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-NUTS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-ORGANISATION-ROLE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-OTHER-PLACE-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-PERMISSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-PROCUREMENT-PROCEDURE-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-RECEIVED-SUBMISSION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-REMEDY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-REQUIREMENT-STAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-RESERVED-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-REVIEW-BODY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-REVIEW-DECISION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-REVIEW-INFORMATION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-SELECTION-CRITERION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-SOCIAL-OBJECTIVE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-STRATEGIC-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-SUBCONTRACTING-INDICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-SUBCONTRACTING-OBLIGATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-TIMEPERIOD",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-TRANSPORT-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-UNDISCLOSED-DATA-GROUP",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-USAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-VEHICLE-CATEGORY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        },
+        {
+          "id": "CW-EU-EFORMS-WINNER-SELECTION-STATUS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
         }
       ],
       "unmapped_reason": "",
@@ -393,7 +795,7 @@
       "source_url": "https://www.unspsc.org/",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "licence and access conditions not assessed; do not reproduce terms until confirmed",
+      "rights_status": "UNDP offers a free codeset download, but its general website terms restrict ordinary copying to personal, non-commercial use and exclude redistribution and derivative compilations unless special terms apply; no applicable special permission has been identified.",
       "term_import_status": "none",
       "assertion_ids": [],
       "coverage_status": "unmapped-no-assertion",
@@ -707,7 +1109,7 @@
       "source_url": "https://proclass.org.uk/latest-version.html",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Publisher says free to use but complete taxonomy and mapping redistribution terms are not established.",
+      "rights_status": "The C21.1 classification is offered as a free download, while ProClass-to-CPV and ProClass-to-UNSPSC mappings are sold separately; public redistribution terms for the classification and mappings are not established.",
       "term_import_status": "none",
       "assertion_ids": [],
       "coverage_status": "unmapped-no-assertion",
@@ -884,16 +1286,24 @@
       "name": "EU buyer legal type authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250618-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/buyer-legal-type",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-BUYER-LEGAL-TYPE"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-BUYER-LEGAL-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -902,16 +1312,24 @@
       "name": "EU procurement procedure type authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250924-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procurement-procedure-type",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-PROCUREMENT-PROCEDURE-TYPE"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-PROCUREMENT-PROCEDURE-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -920,16 +1338,24 @@
       "name": "EU notice type authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250924-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/notice-type",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NOTICE-TYPE"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NOTICE-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -938,16 +1364,24 @@
       "name": "EU award criterion type authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250924-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/award-criterion-type",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-AWARD-CRITERION-TYPE"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-AWARD-CRITERION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -956,16 +1390,24 @@
       "name": "EU procurement legal basis authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250319-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legal-basis",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-LEGAL-BASIS"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-LEGAL-BASIS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -974,16 +1416,24 @@
       "name": "EU buyer main activity authority list",
       "record_kind": "controlled-vocabulary",
       "version": "20250924-0",
-      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/e-procurement/tables",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/main-activity",
       "applicability": "reference-only",
       "rights_category": "unresolved",
-      "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
       "term_import_status": "none",
-      "assertion_ids": [],
-      "coverage_status": "unmapped-no-assertion",
-      "coverage_note": "No assertion in the current eight-item crosswalk participates in this register record.",
-      "assertions": [],
-      "unmapped_reason": "Versioned EU eProcurement authority list relevant to notice or buyer analysis; not a UK legal rule or a WCC adoption claim.",
+      "assertion_ids": [
+        "CW-EU-EFORMS-MAIN-ACTIVITY"
+      ],
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-MAIN-ACTIVITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ],
+      "unmapped_reason": "",
       "next_reviewer": "EU Publications Office vocabulary owner and dataset-rights reviewer",
       "next_review_action": "Pin the exact concept-scheme URI, asset and dataset-specific licence field before importing terms or proposing a UK crosswalk."
     },
@@ -1009,8 +1459,8 @@
       "id": "ubl-2.3-codelists",
       "name": "OASIS UBL 2.3 code list families",
       "record_kind": "vocabulary-family",
-      "version": "2.3 committee specification draft 01",
-      "source_url": "https://docs.oasis-open.org/ubl/csprd01-UBL-2.3/UBL-2.3.html",
+      "version": "2.3 OASIS Standard",
+      "source_url": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
       "applicability": "reference-only",
       "rights_category": "unresolved",
       "rights_status": "Full term or mapping redistribution terms for this use have not been confirmed; catalogue metadata only.",
@@ -1058,6 +1508,1772 @@
       "unmapped_reason": "Candidate EU notice-to-OCDS mapping profile; its SDK alignment lags the pinned 1.16.1 catalogue.",
       "next_reviewer": "OCDS for eForms profile maintainer and eForms rights reviewer",
       "next_review_action": "Pin a compatible SDK/profile pair and mapping licence before accepting mappings or treating them as current."
+    },
+    {
+      "id": "eu-nal-access-right",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Access right",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260923-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/access-right",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays Creative Commons Attribution 4.0 International; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "eu-nal-accessibility",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Accessibility",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/accessibility",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ACCESSIBILITY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ACCESSIBILITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-applicability",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Applicability",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/applicability",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-APPLICABILITY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-APPLICABILITY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-change-corrig-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Change corrig justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260318-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/change-corrig-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CHANGE-CORRIG-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CHANGE-CORRIG-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-communication-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Communication justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/communication-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-COMMUNICATION-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-COMMUNICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-contract-detail",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Contract detail",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-detail",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CONTRACT-DETAIL"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CONTRACT-DETAIL",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-contract-nature",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Contract nature",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-nature",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CONTRACT-NATURE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CONTRACT-NATURE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-corporate-body",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Corporate body",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/corporate-body",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays Creative Commons Attribution 4.0 International; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CORPORATE-BODY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CORPORATE-BODY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-country",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Country",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/country",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays European Commission reuse notice; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-COUNTRY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-COUNTRY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-criterion",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Criterion",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/criterion",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CRITERION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CRITERION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-currency",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Currency",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/currency",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CURRENCY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CURRENCY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-customer-service",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Customer service",
+      "record_kind": "controlled-vocabulary",
+      "version": "20230927-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/customer-service",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CUSTOMER-SERVICE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CUSTOMER-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-cvd-contract-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: CVD contract type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/cvd-contract-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-CVD-CONTRACT-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-CVD-CONTRACT-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-direct-award-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Direct award justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240925-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/direct-award-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-DIRECT-AWARD-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-DIRECT-AWARD-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-docrefcontent-type",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Document reference content type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/docrefcontent-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "eu-nal-document-used-in-public-procurement",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Document used in Public Procurement",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250319-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/document-used-in-public-procurement",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-DOCUMENT-USED-IN-PUBLIC-PROCUREMENT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-DOCUMENT-USED-IN-PUBLIC-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-dps-usage",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: DPS usage",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dps-usage",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-DPS-USAGE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-DPS-USAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-eo-role-type",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Economic operator role",
+      "record_kind": "controlled-vocabulary",
+      "version": "20211208-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eo-role-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "eu-nal-economic-operator-size",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Economic operator size",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260617-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/economic-operator-size",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays European Commission reuse notice; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ECONOMIC-OPERATOR-SIZE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ECONOMIC-OPERATOR-SIZE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-energy-efficiency-basis",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Energy efficiency basis",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-basis",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-BASIS"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-BASIS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-energy-efficiency-item",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Energy efficiency item",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-item",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-ITEM"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-ITEM",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-energy-efficiency-label",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Energy efficiency label",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-label",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ENERGY-EFFICIENCY-LABEL"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-LABEL",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-environmental-impact",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Environmental impact",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/environmental-impact",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ENVIRONMENTAL-IMPACT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ENVIRONMENTAL-IMPACT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-eu-programme",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: EU programme",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-programme",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-EU-PROGRAMME"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-EU-PROGRAMME",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-exclusion-ground",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Exclusion Ground",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250618-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/exclusion-ground",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-EXCLUSION-GROUND"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-EXCLUSION-GROUND",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-foreign-subsidy-measure-conclusion",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Foreign Subsidy Measure Conclusion",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240925-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/foreign-subsidy-measure-conclusion",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-FOREIGN-SUBSIDY-MEASURE-CONCLUSION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-FOREIGN-SUBSIDY-MEASURE-CONCLUSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-form-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Form type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/form-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-FORM-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-FORM-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-framework-agreement",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Framework agreement",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/framework-agreement",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-FRAMEWORK-AGREEMENT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-FRAMEWORK-AGREEMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-gpp-criteria",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Green public procurement criteria",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/gpp-criteria",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-GPP-CRITERIA"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-GPP-CRITERIA",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-international-procurement-instrument-application",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: International procurement instrument application",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250618-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-application",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-APPLICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-APPLICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-international-procurement-instrument-measure",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: International procurement instrument measure",
+      "record_kind": "controlled-vocabulary",
+      "version": "20251210-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-measure",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-MEASURE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-MEASURE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-irregularity-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Irregularity type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/irregularity-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-IRREGULARITY-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-IRREGULARITY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-language",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Language",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/language",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays Creative Commons Attribution 4.0 International; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-LANGUAGE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-LANGUAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-measurement-unit",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Measurement unit",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/measurement-unit",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-MEASUREMENT-UNIT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-MEASUREMENT-UNIT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-missing-info-submission",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Missing info submission",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/missing-info-submission",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-MISSING-INFO-SUBMISSION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-MISSING-INFO-SUBMISSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-modification-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Modification justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/modification-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-MODIFICATION-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-MODIFICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-non-award-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Non award justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-award-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NON-AWARD-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NON-AWARD-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-non-publication-justification",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Non publication justification",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-publication-justification",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NON-PUBLICATION-JUSTIFICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NON-PUBLICATION-JUSTIFICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-number-fixed",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Number fixed",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-fixed",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NUMBER-FIXED"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NUMBER-FIXED",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-number-threshold",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Number threshold",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-threshold",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NUMBER-THRESHOLD"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NUMBER-THRESHOLD",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-number-weight",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Number weight",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-weight",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NUMBER-WEIGHT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NUMBER-WEIGHT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-nuts",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: NUTS",
+      "record_kind": "controlled-vocabulary",
+      "version": "2027",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/nuts",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-NUTS"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-NUTS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-occupation",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Occupation",
+      "record_kind": "controlled-vocabulary",
+      "version": "20221214-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/occupation",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "eu-nal-organisation-role",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Organisation role",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260318-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organisation-role",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-ORGANISATION-ROLE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-ORGANISATION-ROLE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-organisation-subrole",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Organisation subrole",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organisation-subrole",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "eu-nal-other-place-service",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Other place service",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/other-place-service",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-OTHER-PLACE-SERVICE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-OTHER-PLACE-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-permission",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Permission",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260318-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/permission",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-PERMISSION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-PERMISSION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-innovative-acquisition",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Procurement of innovation",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/innovative-acquisition",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-INNOVATIVE-ACQUISITION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-INNOVATIVE-ACQUISITION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-received-submission-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Received submission type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260923-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/received-submission-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays European Commission reuse notice; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-RECEIVED-SUBMISSION-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-RECEIVED-SUBMISSION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-remedy-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Remedy type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/remedy-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-REMEDY-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-REMEDY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-requirement-stage",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Requirement stage",
+      "record_kind": "controlled-vocabulary",
+      "version": "20260318-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/requirement-stage",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-REQUIREMENT-STAGE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-REQUIREMENT-STAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-reserved-procurement",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Reserved procurement",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/reserved-procurement",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-RESERVED-PROCUREMENT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-RESERVED-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-review-body-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Review body type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-body-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-REVIEW-BODY-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-REVIEW-BODY-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-review-decision-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Review decision type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-decision-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-REVIEW-DECISION-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-REVIEW-DECISION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-review-information-type",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Review information type",
+      "record_kind": "controlled-vocabulary",
+      "version": "20241211-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-information-type",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-REVIEW-INFORMATION-TYPE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-REVIEW-INFORMATION-TYPE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-selection-criterion",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Selection criterion",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/selection-criterion",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-SELECTION-CRITERION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-SELECTION-CRITERION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-social-objective",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Social objective",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/social-objective",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-SOCIAL-OBJECTIVE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-SOCIAL-OBJECTIVE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-strategic-procurement",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Strategic procurement",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/strategic-procurement",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-STRATEGIC-PROCUREMENT"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-STRATEGIC-PROCUREMENT",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-subcontracting-indication",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Subcontracting indication",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-indication",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-SUBCONTRACTING-INDICATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-SUBCONTRACTING-INDICATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-subcontracting-obligation",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Subcontracting obligation",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-obligation",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-SUBCONTRACTING-OBLIGATION"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-SUBCONTRACTING-OBLIGATION",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-timeperiod",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Time period",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240313-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/timeperiod",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-TIMEPERIOD"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-TIMEPERIOD",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-transport-service",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Transport service",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/transport-service",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-TRANSPORT-SERVICE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-TRANSPORT-SERVICE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-undisclosed-data-group",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Undisclosed Data Group",
+      "record_kind": "controlled-vocabulary",
+      "version": "20261209-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/undisclosed-data-group",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "Official asset page displays European Commission reuse notice; component term source and redistribution conditions still require review.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-UNDISCLOSED-DATA-GROUP"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-UNDISCLOSED-DATA-GROUP",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-aligned; displayed versions differ; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-vehicle-category",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Vehicle category",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/vehicle-category",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-VEHICLE-CATEGORY"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-VEHICLE-CATEGORY",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-winner-selection-status",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Winner selection status",
+      "record_kind": "controlled-vocabulary",
+      "version": "20250924-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/winner-selection-status",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-WINNER-SELECTION-STATUS"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-WINNER-SELECTION-STATUS",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "eu-nal-usage",
+      "coverage_status": "catalogue-identifier-link-only",
+      "coverage_note": "Identifier-level SDK catalogue relationship only; no term-level mapping or rights conclusion.",
+      "unmapped_reason": "",
+      "next_reviewer": "EU Publications Office vocabulary steward and UK procurement specialist",
+      "next_review_action": "Check the asset's own release and component reuse conditions; compare its identifier and version with the pinned eForms SDK before any term mapping.",
+      "name": "EU eProcurement: Usage",
+      "record_kind": "controlled-vocabulary",
+      "version": "20240612-0",
+      "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/usage",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "No asset licence displayed in the dated EU Vocabularies page; full term and mapping redistribution remains unresolved.",
+      "term_import_status": "none",
+      "assertion_ids": [
+        "CW-EU-EFORMS-USAGE"
+      ],
+      "assertions": [
+        {
+          "id": "CW-EU-EFORMS-USAGE",
+          "relation": "same-codelist-identifier-in-sdk-catalogue",
+          "status": "identifier-and-version-aligned; metadata only"
+        }
+      ]
+    },
+    {
+      "id": "openpeppol-edec-document-types-9.8",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "OpenPeppol eDelivery list owner and rights reviewer",
+      "next_review_action": "Confirm this component’s owner, release, licence and any embedded third-party identifiers before public term import.",
+      "name": "OpenPeppol eDelivery Document Types",
+      "record_kind": "controlled-vocabulary",
+      "version": "9.8 (26 November 2026)",
+      "source_url": "https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20Document%20types%20v9.8.html",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "The official v9.8 index offers this component for download, but an applicable public term-redistribution licence has not been identified.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "openpeppol-edec-participant-identifier-schemes-9.8",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "OpenPeppol eDelivery list owner and rights reviewer",
+      "next_review_action": "Confirm this component’s owner, release, licence and any embedded third-party identifiers before public term import.",
+      "name": "OpenPeppol eDelivery Participant Identifier Schemes",
+      "record_kind": "controlled-vocabulary",
+      "version": "9.8 (26 November 2026)",
+      "source_url": "https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20Participant%20identifier%20schemes%20v9.8.html",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "The official v9.8 index offers this component for download, but an applicable public term-redistribution licence has not been identified.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "openpeppol-edec-processes-9.8",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "OpenPeppol eDelivery list owner and rights reviewer",
+      "next_review_action": "Confirm this component’s owner, release, licence and any embedded third-party identifiers before public term import.",
+      "name": "OpenPeppol eDelivery Processes",
+      "record_kind": "controlled-vocabulary",
+      "version": "9.8 (26 November 2026)",
+      "source_url": "https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20Processes%20v9.8.html",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "The official v9.8 index offers this component for download, but an applicable public term-redistribution licence has not been identified.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "openpeppol-edec-transport-profiles-9.8",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "OpenPeppol eDelivery list owner and rights reviewer",
+      "next_review_action": "Confirm this component’s owner, release, licence and any embedded third-party identifiers before public term import.",
+      "name": "OpenPeppol eDelivery Transport Profiles",
+      "record_kind": "controlled-vocabulary",
+      "version": "9.8 (26 November 2026)",
+      "source_url": "https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20Transport%20profiles%20v9.8.html",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "The official v9.8 index offers this component for download, but an applicable public term-redistribution licence has not been identified.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
+    },
+    {
+      "id": "openpeppol-edec-spis-use-case-9.8",
+      "coverage_status": "unmapped-no-assertion",
+      "coverage_note": "No approved crosswalk; catalogue metadata does not establish UK use or semantic equivalence.",
+      "unmapped_reason": "No evidence-backed term or UK field mapping has been reviewed.",
+      "next_reviewer": "OpenPeppol eDelivery list owner and rights reviewer",
+      "next_review_action": "Confirm this component’s owner, release, licence and any embedded third-party identifiers before public term import.",
+      "name": "OpenPeppol eDelivery SPIS Use Case identifier",
+      "record_kind": "controlled-vocabulary",
+      "version": "9.8 (26 November 2026)",
+      "source_url": "https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20SPIS%20Use%20Case%20v9.8.html",
+      "applicability": "reference-only",
+      "rights_category": "unresolved",
+      "rights_status": "The official v9.8 index offers this component for download, but an applicable public term-redistribution licence has not been identified.",
+      "term_import_status": "none",
+      "assertion_ids": [],
+      "assertions": []
     }
   ]
 }

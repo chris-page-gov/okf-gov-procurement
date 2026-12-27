@@ -1,28 +1,32 @@
 {
   "counts": {
-    "crosswalk_assertions": 8,
-    "crosswalk_coverage_records": 52,
+    "crosswalk_assertions": 75,
+    "crosswalk_coverage_records": 123,
     "eforms_schemes": 273,
     "epo_files": 42,
     "epo_source_triples": 32633,
-    "inventory_entries": 52,
+    "eu_eprocurement_assets": 75,
+    "glossary_concepts": 33,
+    "inventory_entries": 123,
     "lgam-2026-12-26_concepts": 100,
     "lgts-2bada8b_concepts": 177,
     "ocds_excluded_currency_rows": 302,
     "ocds_schemes": 19,
     "ocds_terms": 140
   },
-  "graph_bytes": 11733374,
+  "graph_bytes": 12527137,
   "graph_format": "application/n-quads",
-  "graph_sha256": "fd7e4e413de0e5c0d441045b88af9237aa311738e6c9bd25c8034267dd773016",
+  "graph_sha256": "5b7a608984d3949b66ad64099e9b9856c113d0a35dc55e62d3c8a890b199872b",
   "input_sha256": {
-    "docs/research/crosswalk-coverage.json": "f5fb9e5e394a049d85cd49197975f01192da2b8e9a9aea85d7b93e6a611ef917",
-    "docs/research/crosswalk.json": "ff06f0887f2b1c34f3da289c1e0e0496723dd88e4c41aa02b87501294ba1c770",
-    "docs/research/vocabulary-register.json": "b427126a443027be339a46ef2a8fb0194fa9d93c058e7a51313aa4fa86e9c803",
-    "domain-profile/domain-profile.json": "8ba9a7714bd11bb3791bb47b4fdd1c8e406f093c5960c72a998c8885a269234c",
-    "scripts/build_graph.py": "042bf74f5813c8501ea855048cec6ae13116269543d6626fd970839fa3f014d3",
+    "docs/research/crosswalk-coverage.json": "6a6cba3386b5d83eb720a14ebc50082418d1963a13a8a8e02735e05ccdac6e71",
+    "docs/research/crosswalk.json": "e34cf753d4402c2a4eb4a244097ad5bd40e19bc9c1d3adca370d5e6029faf015",
+    "docs/research/eu-eprocurement-catalogue.json": "2eea4a725728d5ed8dad601a6345cd7c1aaa4bb796358525f278b62c0f0ba14f",
+    "docs/research/glossary.json": "3456eecb51c5048623ffac0d7f960c9915e1ba6a8895eec4fe542a309228cc3a",
+    "docs/research/vocabulary-register.json": "56a3c9b782c3163ac21863b83960debcc9e6ee6b3173914858522c05a7b9b528",
+    "domain-profile/domain-profile.json": "084cd4048d6644bdc1bc2f6340690d8fb1f0877a65ad37487fc5c65cb1fe8354",
+    "scripts/build_graph.py": "80ece527c8879ed248c5e0b70f1e3ebacb8e15d95acf9d8f7023aadce0254377",
     "scripts/source_terms.py": "dde705fa66bfdb8051b79f5aa8bdcf7478b620c251f7a2afcd01268f891f2991",
-    "source/manifest.json": "da2093370b9bfcb0ea29628c7351f50470bcafee9bd6b50cce1f83c76ce2f5b6"
+    "source/manifest.json": "2ce701517e3d9d653fbe99c4d63e2e5f2850445a7da1c240b0eca343a8fd7b7f"
   },
   "limitations": [
     "Candidate crosswalks are reified proposals only.",
@@ -31,14 +35,16 @@
     "The proposed local IRIs are not yet dereferenceable."
   ],
   "okf_core": "0.3",
-  "quad_count": 39706,
+  "quad_count": 42248,
   "rights_gaps": [
     "CPV main and supplementary full terms",
     "ISO 4217 full currency collection",
     "UN CPC full terms",
     "UNSPSC full terms",
     "GS1 GPC full terms",
-    "eForms component term lists pending individual review"
+    "eForms component term lists pending individual review",
+    "EU Vocabularies asset-specific term rights",
+    "ePO Turtle content licence category"
   ],
   "schema": "okf-gov-procurement-graph-manifest.v1",
   "semantic_profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
