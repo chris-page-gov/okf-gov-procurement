@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Checked the licence triples in all 42 pinned ePO Turtle modules; each carries
+  the same EUPL v1.2 statement. The graph now records that file-level licence
+  and the builder rejects a missing or changed statement.
 - Checked the Publications Office, TED and asset-level EU Vocabularies notices;
   captured all 75 official eProcurement table assets as versioned metadata.
 - Expanded the candidate inventory to 123 records and the qualified crosswalk
@@ -9,9 +12,8 @@
   match and 12 differ; no term equivalence is asserted.
 - Added 33 original working glossary concepts, a source-specific rights review
   and a tenth Gold question with a machine check of the EU term-import boundary.
-- Split OpenPeppol eDelivery v9.8 into five component records, pinned final
-  OASIS UBL 2.3, and flagged ePO Turtle licence scope for review in the graph
-  and draft domain profile.
+- Split OpenPeppol eDelivery v9.8 into five component records and pinned final
+  OASIS UBL 2.3.
 - Added a dated need assessment, 52-record vocabulary inventory, eight
   candidate crosswalks, draft domain profile and eight Gold evaluation cases.
 - Pinned five source families and built a deterministic, source-linked RDF

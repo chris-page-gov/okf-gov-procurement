@@ -131,7 +131,7 @@
     {
       "id": "epo-5-2-0",
       "label": "eProcurement Ontology 5.2.0 implementation",
-      "description": "Pinned ePO implementation files treated as an external ontology reference; Turtle-content licence scope remains under review.",
+      "description": "Pinned ePO implementation files treated as an external ontology reference; all 42 Turtle modules carry embedded EUPL v1.2 statements.",
       "kind": "rdf",
       "paths": [
         "source/epo/5.2.0/**"
@@ -159,11 +159,12 @@
       "rights": {
         "status": "mixed",
         "evidence": [
+          "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation/ePO_core/owl_ontology/ePO_core.ttl",
           "https://github.com/OP-TED/ePO/blob/v5.2.0/README.md#licence",
           "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/LICENSE"
         ],
         "limitations": [
-          "The README assigns CC BY 4.0 to documents and EUPL 1.2 to code/scripts. Confirm which category governs ontology Turtle content before a reusable release."
+          "The 42 pinned Turtle modules each contain a file-level EUPL v1.2 statement. The README separately assigns CC BY 4.0 to documents; review EUPL obligations and any exceptions before semantic release."
         ]
       },
       "sensitivity": {
@@ -834,7 +835,7 @@
     "Five acquired source families are hash-pinned; an additional dated EU catalogue observation records 75 official eProcurement asset pages without importing their term lists.",
     "The 123-record candidate inventory and 75 qualified crosswalk assertions do not establish worldwide coverage, term equivalence, UK adoption or WCC use.",
     "The WCC transaction corpus and CPV term lists are not acquired. The local LGTS classification is not CPV and no WCC payment-code mapping is asserted.",
-    "EU Vocabularies component rights and ePO Turtle licence scope need confirmation. ISO 4217 currency terms and eForms component terms remain excluded.",
+    "EU Vocabularies component rights need confirmation. The pinned ePO Turtle modules carry EUPL v1.2 statements, with obligations and exceptions pending release review. ISO 4217 currency terms and eForms component terms remain excluded.",
     "The graph is a feature-branch candidate. CI and public semantic publication are disabled, and domain/expert review and actual consumer acceptance remain outstanding."
   ]
 }

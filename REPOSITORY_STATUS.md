@@ -27,7 +27,8 @@ Pin current FTS fields, check local codes and LGAM lineage, and record disagreem
 ## RIGHTS-01 — Confirm component permissions
 
 ISO 4217, CPV and eForms component terms remain excluded. Confirm their asset
-rights before import. Check the ePO Turtle licence category before release.
+rights before import. The 42 ePO Turtle modules have explicit EUPL v1.2
+statements; review obligations and exceptions before semantic release.
 See the [licensing decisions](LICENSE_DECISIONS.md) and
 [rights review](docs/research/rights-review.md).
 

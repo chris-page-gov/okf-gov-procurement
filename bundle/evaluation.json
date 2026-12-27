@@ -55,14 +55,14 @@
         "75 EU assets are catalogue entries with no imported terms",
         "seven asset pages display a licence field; the remainder are unresolved",
         "67 new EU-to-SDK links remain reified metadata relationships",
-        "ePO Turtle licence scope is flagged for review rather than asserted as EUPL"
+        "each of 42 ePO Turtle modules carries its file-evidenced EUPL 1.2 licence"
       ],
-      "human_review": "Confirm each desired asset and component with the Publications Office rights team before importing terms or publishing a reusable graph.",
+      "human_review": "Confirm each desired EU authority-list asset with the Publications Office rights team before importing terms; review ePO attribution and EUPL obligations before a reusable release.",
       "question_id": "GQ-010",
       "status": "machine_pass"
     }
   ],
-  "fork_audit_sha256": "8a05c8c0c6e6396a8f7a5642fdf55067562d16b990e3e16e4a467b52fced7922",
+  "fork_audit_sha256": "3af0865aed7e3fa69bb9b532417a7017a364fe4df3044e2524c9dfa742cd7e04",
   "global_invariants": {
     "all_mapping_assertions_have_source_links": true,
     "described_mapping_endpoints": 149,
@@ -72,7 +72,7 @@
   },
   "gold_questions_sha256": "db4b4b6b6c3f4f0d0d28e11e3af926a7e38cded3ba3a7c489aac06b608c2f5d4",
   "gold_schema": "okf-procurement-gold-questions.v1",
-  "graph_sha256": "5b7a608984d3949b66ad64099e9b9856c113d0a35dc55e62d3c8a890b199872b",
+  "graph_sha256": "898a010d2b82ed90a97840d80478d3e01b343167eea161496aa79281f0631a53",
   "limitations": [
     "These checks validate graph structure and explicit safeguards only.",
     "They do not establish policy correctness, legal applicability, source completeness, rights permission or user utility.",

@@ -20,7 +20,7 @@ records the next decisions.
   [EU eProcurement catalogue](docs/research/eu-eprocurement-catalogue.md).
   It is a defined research boundary, not a census of every international code set.
 - [Source and rights boundary](source/README.md): 128 pinned source files from
-  five families. It records excluded terms and the open ePO licence question.
+  five families. It records excluded terms and the ePO file-level EUPL notices.
 - [Candidate crosswalk](docs/research/crosswalk.md): 75 qualified assertions,
   with a [coverage matrix](docs/research/crosswalk-coverage.md) for every
   registered candidate and an explicit warning against inferring CPV from

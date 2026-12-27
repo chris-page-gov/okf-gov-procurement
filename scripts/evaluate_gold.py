@@ -198,17 +198,18 @@ def run_checks() -> dict:
         raise ValueError("EU-to-SDK metadata link count changed")
     epo_graphs = {s for s in subjects_of_type(O.SourceGraph)
                   if str(s).startswith(BASE + "graph/epo-5.2.0/")}
-    if len(epo_graphs) != 42 or any(not objects(s, O.licenceScopeReview) or objects(s, DCTERMS.license)
+    if len(epo_graphs) != 42 or any(objects(s, O.licenceScopeReview) or
+                                     objects(s, DCTERMS.license) != {URIRef("https://eupl.eu/")}
                                      for s in epo_graphs):
-        raise ValueError("ePO Turtle licence scope is overstated or not marked for review")
+        raise ValueError("ePO Turtle file-level EUPL statement is not reflected in the graph")
     if "EU Vocabularies asset-specific term rights" not in manifest["rights_gaps"]:
         raise ValueError("EU asset rights gap missing from manifest")
     checks.append({"question_id": "GQ-010", "status": "machine_pass",
                    "checks": ["75 EU assets are catalogue entries with no imported terms",
                               "seven asset pages display a licence field; the remainder are unresolved",
                               "67 new EU-to-SDK links remain reified metadata relationships",
-                              "ePO Turtle licence scope is flagged for review rather than asserted as EUPL"],
-                   "human_review": "Confirm each desired asset and component with the Publications Office rights team before importing terms or publishing a reusable graph."})
+                              "each of 42 ePO Turtle modules carries its file-evidenced EUPL 1.2 licence"],
+                   "human_review": "Confirm each desired EU authority-list asset with the Publications Office rights team before importing terms; review ePO attribution and EUPL obligations before a reusable release."})
 
     selected = {row["question_id"] for row in checks}
     all_ids = [row["id"] for row in gold["gold_questions"]]

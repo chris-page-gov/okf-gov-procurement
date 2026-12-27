@@ -32,9 +32,14 @@ CATALOGUE_GRAPH = URIRef(BASE + "graph/catalogue")
 LICENSES = {
     "ocds": URIRef("https://www.apache.org/licenses/LICENSE-2.0"),
     "eforms": URIRef("https://creativecommons.org/licenses/by/4.0/"),
+    "epo": URIRef("https://eupl.eu/"),
     "lgam": URIRef("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"),
     "lgts": URIRef("https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/LICENSE"),
 }
+EPO_FILE_LICENCE = (
+    "© European Union, 2014. Unless otherwise noted, the reuse of the Ontology "
+    "is authorised under the European Union Public Licence v1.2 (https://eupl.eu/)."
+)
 
 
 def digest(data: bytes) -> str:
@@ -216,9 +221,12 @@ def add_epo(quads: list, counts: Counter, inventory: dict[str, URIRef]) -> None:
         add(quads, graph_iri, RDF.type, O.SourceGraph)
         add(quads, graph_iri, DCTERMS.source, source)
         add(quads, graph_iri, DCTERMS.isPartOf, inventory["eu-epo-5.2.0"])
-        add(quads, graph_iri, O.licenceScopeReview,
-            Literal("Upstream root EUPL 1.2 and README CC BY document boundary require confirmation for ontology Turtle content."))
-        graph = to_canonical_graph(Graph().parse(path, format="turtle"))
+        source_graph = Graph().parse(path, format="turtle")
+        file_licences = {str(value) for value in source_graph.objects(None, DCTERMS.license)}
+        if file_licences != {EPO_FILE_LICENCE}:
+            raise ValueError(f"ePO Turtle file licence differs from the pinned EUPL statement: {relative}")
+        add(quads, graph_iri, DCTERMS.license, LICENSES["epo"])
+        graph = to_canonical_graph(source_graph)
         prefix = digest(relative.encode("utf-8"))[:12] + "-"
         def unique(term):
             return BNode(prefix + str(term)) if isinstance(term, BNode) else term
@@ -375,7 +383,7 @@ def render() -> dict[str, bytes]:
                         "UN CPC full terms",
                         "UNSPSC full terms", "GS1 GPC full terms",
                         "eForms component term lists pending individual review",
-                        "EU Vocabularies asset-specific term rights", "ePO Turtle content licence category"],
+                        "EU Vocabularies asset-specific term rights"],
         "limitations": ["Candidate crosswalks are reified proposals only.",
                         "The registry is a declared candidate denominator, not a census of all world vocabularies.",
                         "No WCC spend or procurement transaction data is included.",

@@ -205,6 +205,13 @@ def main() -> None:
     require(len(epo_graphs) == 42, f"graph has {len(epo_graphs)} ePO named graphs, expected 42")
     epo_entry = URIRef(BASE + "entry/eu-epo-5.2.0")
     require(all((g, DCTERMS.isPartOf, epo_entry) in dataset for g in epo_graphs), "an ePO named graph is not attributed to the ePO inventory entry")
+    require(all((g, DCTERMS.license, URIRef("https://eupl.eu/")) in dataset for g in epo_graphs),
+            "an ePO named graph lacks its file-evidenced EUPL 1.2 licence")
+    require(all(any(isinstance(value, Literal) and "European Union Public Licence v1.2" in str(value)
+                    for _, _, value in dataset.graph(g).triples((None, DCTERMS.license, None)))
+                for g in epo_graphs), "an ePO source graph lacks its embedded EUPL 1.2 statement")
+    require(not any(next(dataset.objects(g, O.licenceScopeReview), None) is not None for g in epo_graphs),
+            "superseded ePO licence-scope review marker remains")
 
     # Candidate crosswalks stay reified. No asserted mapping predicate or sameAs is allowed.
     prohibited = {SKOS.exactMatch, SKOS.closeMatch, OWL.sameAs}

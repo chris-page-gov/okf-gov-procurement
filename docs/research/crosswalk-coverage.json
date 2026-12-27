@@ -286,8 +286,8 @@
       "version": "5.2.0",
       "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Feprocurement-ontology",
       "applicability": "reference-only",
-      "rights_category": "licence-scope-review",
-      "rights_status": "The pinned ePO repository has an EUPL 1.2 root licence, while its README assigns CC BY 4.0 to documents and EUPL 1.2 to code/scripts; confirm which governs ontology Turtle content before a reusable release.",
+      "rights_category": "licence-obligations-review",
+      "rights_status": "All 42 hash-pinned Turtle modules carry the same embedded EUPL v1.2 statement. Retain source and licence notices; review obligations and any exceptions before semantic release.",
       "term_import_status": "full",
       "assertion_ids": [
         "CW-EPO-OCDS-LIFECYCLE-UNMAPPED"

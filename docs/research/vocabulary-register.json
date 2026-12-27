@@ -45,7 +45,7 @@
     "rights_category_counts": {
       "unresolved": 118,
       "cleared-with-attribution": 4,
-      "licence-scope-review": 1
+      "licence-obligations-review": 1
     },
     "eu_eprocurement_index_assets": 75
   },
@@ -198,12 +198,12 @@
       "version": "5.2.0",
       "source_url": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Feprocurement-ontology",
       "applicability": "reference-only",
-      "rights_status": "The pinned ePO repository has an EUPL 1.2 root licence, while its README assigns CC BY 4.0 to documents and EUPL 1.2 to code/scripts; confirm which governs ontology Turtle content before a reusable release.",
+      "rights_status": "All 42 hash-pinned Turtle modules carry the same embedded EUPL v1.2 statement. Retain source and licence notices; review obligations and any exceptions before semantic release.",
       "term_import_status": "full",
       "reason": "A broad ontology for procurement lifecycle concepts, not a direct substitute for spend, service or product classifications.",
-      "next_check": "Confirm the licence category of ontology Turtle files with the publisher; retain the upstream notice and review the public graph attribution.",
+      "next_check": "Check EUPL notice, attribution and redistribution conditions, plus any stated exceptions; do not transfer this licence to other EU assets.",
       "record_kind": "ontology",
-      "rights_category": "licence-scope-review"
+      "rights_category": "licence-obligations-review"
     },
     {
       "id": "eu-eforms-sdk-1.16.1",

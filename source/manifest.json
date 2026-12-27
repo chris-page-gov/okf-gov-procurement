@@ -122,8 +122,8 @@
     {
       "id": "epo-5.2.0",
       "source_url": "https://github.com/OP-TED/ePO/tree/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation",
-      "rights_evidence_url": "https://github.com/OP-TED/ePO/blob/v5.2.0/README.md#licence",
-      "rights_summary": "Root EUPL 1.2 notice; README distinguishes CC BY documents from EUPL code/scripts. Ontology Turtle content category needs confirmation before reusable release.",
+      "rights_evidence_url": "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation/ePO_core/owl_ontology/ePO_core.ttl",
+      "rights_summary": "All 42 pinned Turtle modules have an embedded EUPL v1.2 statement; retain the root notice. The README separately assigns CC BY 4.0 to documents. Review EUPL obligations and any exceptions before semantic release.",
       "files": [
         {
           "path": "source/epo/5.2.0/LICENSE-EUPL-1.2",

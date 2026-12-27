@@ -144,7 +144,8 @@ component.
 **Code check:** `scripts/audit_eu_vocab.py` reconciles every official asset
 URI with the register. `scripts/evaluate_gold.py` requires all 75 to remain
 catalogue-only, checks the seven displayed licence fields and rejects an
-overstated licence claim for the ePO Turtle modules.
+ePO licence claim unless each of the 42 pinned Turtle modules carries its
+file-level EUPL v1.2 statement.
 
 ## Evaluate with people
 

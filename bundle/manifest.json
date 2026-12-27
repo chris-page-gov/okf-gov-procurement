@@ -14,19 +14,19 @@
     "ocds_schemes": 19,
     "ocds_terms": 140
   },
-  "graph_bytes": 12527137,
+  "graph_bytes": 12521275,
   "graph_format": "application/n-quads",
-  "graph_sha256": "5b7a608984d3949b66ad64099e9b9856c113d0a35dc55e62d3c8a890b199872b",
+  "graph_sha256": "898a010d2b82ed90a97840d80478d3e01b343167eea161496aa79281f0631a53",
   "input_sha256": {
-    "docs/research/crosswalk-coverage.json": "6a6cba3386b5d83eb720a14ebc50082418d1963a13a8a8e02735e05ccdac6e71",
+    "docs/research/crosswalk-coverage.json": "478307a61b9eda61d74b760517308ed46e2041f534afc250ddbc95be935ae137",
     "docs/research/crosswalk.json": "e34cf753d4402c2a4eb4a244097ad5bd40e19bc9c1d3adca370d5e6029faf015",
     "docs/research/eu-eprocurement-catalogue.json": "2eea4a725728d5ed8dad601a6345cd7c1aaa4bb796358525f278b62c0f0ba14f",
     "docs/research/glossary.json": "3456eecb51c5048623ffac0d7f960c9915e1ba6a8895eec4fe542a309228cc3a",
-    "docs/research/vocabulary-register.json": "56a3c9b782c3163ac21863b83960debcc9e6ee6b3173914858522c05a7b9b528",
-    "domain-profile/domain-profile.json": "084cd4048d6644bdc1bc2f6340690d8fb1f0877a65ad37487fc5c65cb1fe8354",
-    "scripts/build_graph.py": "80ece527c8879ed248c5e0b70f1e3ebacb8e15d95acf9d8f7023aadce0254377",
+    "docs/research/vocabulary-register.json": "cd9215f2920074dffe3f40a2bd1513d28bbee076ae48eb90a38877a23e5e106b",
+    "domain-profile/domain-profile.json": "d0eab181a547baad8df0e9729137cb83c106737409cdcdb88bb1847e74786a85",
+    "scripts/build_graph.py": "a0ad68d70dc04020ff80fcf32e968d8aee02f30c8de1df84ebf74a9a2e1c182f",
     "scripts/source_terms.py": "dde705fa66bfdb8051b79f5aa8bdcf7478b620c251f7a2afcd01268f891f2991",
-    "source/manifest.json": "2ce701517e3d9d653fbe99c4d63e2e5f2850445a7da1c240b0eca343a8fd7b7f"
+    "source/manifest.json": "ff4a3c0400a70c672d90642370347fbdea9b83deec87a6b6e644b4c943502691"
   },
   "limitations": [
     "Candidate crosswalks are reified proposals only.",
@@ -43,8 +43,7 @@
     "UNSPSC full terms",
     "GS1 GPC full terms",
     "eForms component term lists pending individual review",
-    "EU Vocabularies asset-specific term rights",
-    "ePO Turtle content licence category"
+    "EU Vocabularies asset-specific term rights"
   ],
   "schema": "okf-gov-procurement-graph-manifest.v1",
   "semantic_profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
