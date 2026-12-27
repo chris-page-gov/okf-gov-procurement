@@ -1,15 +1,16 @@
 # Repository status
 
-- Lifecycle: public source repository with experimental candidate work on
-  `research/procurement-domain-profile`
-- Default branch: `main`, initial bootstrap commit `3ee5d57e9aa93ebfce2cd4e5ef333a027008acc3`
-- Source acquisition: bounded to five pinned, hash-checked families; no
-  network fetch in graph generation
-- Research boundary: 123 records, 75 candidate assertions and 33 working
-  glossary concepts; no EU authority-list terms or WCC transactions imported
-- Graph generation: candidate only; `bundle/manifest.json` binds output bytes
-- CI, semantic publication and deployment: disabled
-- Owner, procurement, vocabulary and WCC data reviews: outstanding
+- Public experiment on `research/procurement-domain-profile`.
+- Default branch `main` starts at `3ee5d57e9aa93ebfce2cd4e5ef333a027008acc3`.
+- Five hash-checked source families support offline graph generation.
+- 123 records, 75 candidate assertions and 33 glossary concepts.
+  The graph excludes EU authority-list terms and WCC transactions.
+- `bundle/manifest.json` binds candidate output bytes.
+- Producer CI and semantic release remain disabled.
+- [Practitioner exercise](https://chris-page-gov.github.io/okf-gov-procurement/) and question booklet deployed from
+  [gh-pages at c1db9b6](https://github.com/chris-page-gov/okf-gov-procurement/commit/c1db9b6e691199615b5890bd664fd427f03f0848).
+  Responses stay local.
+- Owner, procurement, vocabulary and WCC data reviews remain open.
 
 ## BOOT-01 — Review the producer foundations
 
@@ -22,9 +23,8 @@ against an exact commit. The semantic contract remains in migration.
 Ask WCC finance, procurement and technology owners, Phil Rumens and GDS Local
 to review the [Gold questions](docs/evaluation/README.md),
 `docs/research/crosswalk.md` and `docs/research/assessment.md`.
-Use the workshop in the evaluation guide to test all ten proposals at
-`a610fe2`. Check local code meanings and LGAM lineage. Record the reviewed
-revision, disagreement, corrections and relevant owner decisions before closure.
+Test all ten proposals at `a610fe2`, local codes and LGAM lineage.
+Record the revision, disagreements, corrections and owner decisions before closure.
 
 ## RIGHTS-01 — Confirm component permissions
 

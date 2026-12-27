@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Published the [practitioner walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) and participant PDF
+  on a dedicated Pages branch. Added direct navigation between cases 1 and 5,
+  a privacy explanation and a browser check for the live review journey.
+  The facilitator comparison tool and saved responses stay off the website.
+
 - Added the Warwickshire practitioner workshop for all ten Gold proposals at
   `a610fe2`. It includes public case evidence, illustrated offline and print
   exercises, private review comparison and checks for source observations,

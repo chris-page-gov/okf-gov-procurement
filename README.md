@@ -6,9 +6,14 @@ spending without confusing their different purposes. It is an experimental
 OKF+ producer and research pack, not an official GDS Local, WCC or procurement
 standard.
 
-**Status:** `main` contains the disabled producer bootstrap. This research
-branch contains a candidate graph and evaluation fixtures for review. CI,
-semantic publication and deployment remain disabled. The [repository status](REPOSITORY_STATUS.md)
+[Try the Warwickshire practitioner walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) on GitHub Pages.
+Cases 1 and 5 take about 20 minutes together. Responses stay in the browser
+unless you download them. Keep any review files private.
+
+The default branch contains the disabled producer bootstrap. This research
+branch contains a candidate graph and evaluation fixtures for review. Producer
+CI and semantic release remain disabled. Only the participant exercise and
+question booklet are on Pages. The [repository status](REPOSITORY_STATUS.md)
 records the next decisions.
 
 ## Start here

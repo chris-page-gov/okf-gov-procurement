@@ -2,9 +2,13 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="description" content="Test proposed answers about Warwickshire procurement and spending with real public examples. Start with cases 1 and 5.">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Procurement evidence | Warwickshire practitioner review</title>
+<title>Warwickshire procurement review | Practitioner exercise</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#123144;--muted:#46606c;--line:#c6d6da;--teal:#00695c;--sea:#e4f4ee;--paper:#fff;--gold:#ffcf62}
 body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f6f5}
@@ -43,6 +47,9 @@ figure{margin:22px 0 14px}.card{border-radius:10px;border:1px solid var(--line);
 textarea{display:block;width:100%;padding:12px;margin:7px 0 12px;min-height:98px;resize:vertical;border-radius:6px;border:1.5px solid #63838f;background:white}
 label{font-weight:650}label span{font-weight:400}select{max-width:100%;font-size:15px;font-weight:500}
 .actions{justify-content:space-between;margin:19px 0 10px}.actions>div{display:flex;flex-wrap:wrap;gap:10px}
+button.pair{border-color:var(--teal);color:var(--teal);background:#e4f4ee}
+button.pair:hover{background:#c3e8de}
+button.link{display:inline;padding:0;border:0;color:#005f80;text-decoration:underline;text-underline-offset:3px;background:transparent;font-weight:600;min-height:0}
 .box{border-radius:9px;border:1px solid var(--line);padding:19px 21px;margin:16px 0}.gold{background:#f1f9f6;border-color:#9bc7bd;border-top:4px solid #057065}
 .gold .eyebrow{display:block;margin-bottom:9px}.gold h3{margin:19px 0 6px}.gold a{display:inline-block;margin-top:12px}
 .proof{white-space:pre-wrap}.compact{display:flex;gap:9px;flex-wrap:wrap;margin:9px 0 14px}
@@ -54,6 +61,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
 #mobile{display:none}.warn{color:#9b2816;font-weight:650;margin:10px 0}
 .reviewrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
 .reviewrow span{font-size:14px}.reviewrow button{border:0;color:#006475;text-decoration:underline;text-align:left;font-weight:600}
+#saveNotice:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(450px,92vw);padding:12px 18px;border-radius:8px;background:#123144;color:white;text-align:center}
 [hidden]{display:none!important}.load{display:inline-block}dialog{width:min(610px,92%);border:0;border-radius:10px;padding:25px;color:var(--ink)}dialog::backdrop{background:#102d42bb}
 @media(max-width:1050px){.wrap{grid-template-columns:205px minmax(0,1fr)}nav{padding-left:10px}main{padding:24px 21px}.card{padding:12px}.cards{gap:10px}.card svg{width:29px}}
 @media(max-width:890px){.wrap{display:block}nav{display:none}#mobile{display:flex;padding:10px 18px;gap:12px;align-items:center}#mobile select{flex:1;min-width:0}.head{padding:13px 18px}.head button{font-size:14px;padding:8px 11px}main{border:0}.brand{font-size:16px;flex-wrap:nowrap}.brand svg{flex:none}}
@@ -62,13 +70,13 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 <header><div class="head">
-<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="30" rx="3" stroke="#a8ddd3" stroke-width="2.5"/><path d="M10 13h12M10 19h8" stroke="white" stroke-width="2.5"/><path d="m15 27 6 6 15-17" stroke="#ffcf62" stroke-width="4" stroke-linejoin="round"/></svg><div>Procurement evidence<small>Warwickshire County Council • Practitioner exercise</small></div></div>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="30" rx="3" stroke="#a8ddd3" stroke-width="2.5"/><path d="M10 13h12M10 19h8" stroke="white" stroke-width="2.5"/><path d="m15 27 6 6 15-17" stroke="#ffcf62" stroke-width="4" stroke-linejoin="round"/></svg><div>Procurement evidence<small>Independent exercise for Warwickshire practitioners</small></div></div>
 <div class="row"><button id="help">How to use</button><button id="results">My review</button><button class="strong" id="save">Save review</button></div></div></header>
 <div id="mobile"><select aria-label="Choose a case" id="jump"></select><strong id="count"></strong></div>
 <div class="wrap"><nav aria-label="Workshop cases" id="nav"></nav>
-<main><noscript>Open the participant booklet if your browser blocks JavaScript.</noscript><div id="page"></div>
-<footer>Independent research exercise • Evidence checked 27 December 2026 • <a href="#" id="about">Sources, licences and credits</a><p>Responses stay in this tab until you save a file. Use public information only. Save before closing or refreshing.</p></footer>
-</main></div><dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="info"></div><form method="dialog" class="actions"><button class="primary">Close</button></form></dialog>
+<main><noscript>JavaScript is off. <a href="Participant%20booklet.pdf">Open the participant booklet (PDF)</a> to try the cases on paper.</noscript><div id="page"></div>
+<footer>Independent research exercise • Evidence checked 27 December 2026 • <a href="#" id="about">Sources, licences and credits</a> • <a href="Participant%20booklet.pdf" rel="noopener noreferrer" target="_blank">Participant booklet (PDF)</a><p>Responses stay in this tab until you save a file. Use public information only. Save before closing or refreshing.</p></footer>
+</main></div><div id="saveNotice" role="status"></div><dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="info"></div><div class="actions"><button id="close" class="primary">Close</button></div></dialog>
 <input type="file" accept=".json,application/json" id="load" hidden>
 <script>
 /* DATA */
@@ -107,7 +115,7 @@ function nav(){
   $('jump').value=String(pos);
 }
 function field(id,label,value,placeholder){
-  return '<label for="'+id+'">'+label+'</label><textarea id="'+id+'" maxlength="4000" rows="2" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>';
+  return '<label for="'+id+'">'+label+'</label><textarea autocomplete="off" spellcheck="false" autocorrect="off" id="'+id+'" maxlength="4000" rows="2" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>';
 }
 function list(a){return '<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'}
 function render(focus='title'){
@@ -116,7 +124,7 @@ function render(focus='title'){
   const diagram=s.rows.map(([label,figure,note],j)=>'<div class="card"><div class="tag">'+icon(icons[i].split(' ')[j])+esc(label)+'</div><strong>'+esc(figure)+'</strong><p>'+esc(note)+'</p></div>').join('');
   $('page').innerHTML='<div class="casehead"><span class="eyebrow">Case '+pad(s.step)+' of '+total+' &nbsp; / &nbsp; '+s.focusNode+'</span><span class="small">'+esc(n.role)+'</span></div>'+
     '<h1 tabindex="-1" id="title">'+esc(s.title)+'</h1>'+
-    (i===0&&!r.revealed?'<div class="brief"><b>Give your answer first.</b> Then test the proposed “Gold” answer. You can challenge it, skip a case or save a partial review.</div>':'')+
+    ((i===0||i===4)&&!r.revealed?'<div class="brief"><b>Try cases 1 and 5 in about 20 minutes.</b> Give your own answer, then challenge the proposed “Gold” answer. Use the case buttons to stay in this tab.</div>':'')+
     '<p class="lead">'+esc(n.snippet)+'</p><figure aria-label="Three pieces of evidence"><div class="cards">'+diagram+'</div>'+
     '<svg class="bridge" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true"><path d="M144 0v6q0 6 6 6h600q6 0 6-6V0M450 0v27m-7-7 7 8 7-8" stroke="#73979e" stroke-width="2" fill="none"/></svg>'+
     '<figcaption class="prompt">'+esc(s.narration)+'</figcaption></figure>'+
@@ -132,11 +140,13 @@ function render(focus='title'){
       '<fieldset><legend>Would you use the original Gold answer in your work?</legend><div class="compact">'+labels.map(v=>'<label><input type="radio" name="verdict" value="'+v+'" '+(r.verdict===v?'checked':'')+'>'+v+'</label>').join('')+'</div></fieldset>'+
       field('reason','Why? <span>Give your correction, supporting source or outstanding question.</span>',r.reason,'What should we keep or change?')+
       '<p class="small" id="status" aria-live="polite"></p>':
-      '<h2>Your judgement</h2><p class="small" style="margin-bottom:9px">Use public information only. Both boxes are required to reveal the answer. Your first response then stays fixed.</p>'+
+      '<h2>Your judgement</h2><p class="small" style="margin-bottom:9px"><b>Your answers stay in this tab.</b> Save review downloads a file to your device. Nothing is submitted. Leave out personal or unpublished information. <button class="link" id="privacy" type="button">Privacy and saving</button></p>'+
+      '<p class="small" style="margin-bottom:9px">Complete both boxes before revealing the answer. Your first response then stays fixed.</p>'+
       field('answer','What would you tell your colleague?',r.answer,'Use your own words. Say if you cannot decide.')+
       field('evidence','Which evidence did you use or what is missing?',r.evidence,'Name a record, field, rule or gap. Leave out names of staff and internal details.'))+
     '<div class="actions"><div>'+(i>0?'<button data-go="'+(i-1)+'">Previous</button>':'')+
-    (i<total-1?'<button data-go="'+(i+1)+'">Next case</button>':'<button id="finish">My review</button>')+'</div>'+
+    (i<total-1?'<button data-go="'+(i+1)+'">Next case</button>':'<button id="finish">My review</button>')+
+    (i===0?'<button id="to5" class="pair" data-go="4">Go to case 5</button>':i===4?'<button id="to1" class="pair" data-go="0">Go to case 1</button>':'')+'</div>'+
     (!r.revealed?'<button class="primary" id="reveal">Reveal Gold answer</button>':'<button class="primary" id="report">Review and save</button>')+'</div>';
   function update(){
     if(!r.revealed) $('reveal').disabled=!ready(r);
@@ -149,6 +159,7 @@ function render(focus='title'){
   }
   $('page').querySelectorAll('textarea').forEach(t=>t.oninput=()=>change(t.id,t.value));
   $('page').querySelectorAll('input[name=verdict]').forEach(t=>t.onchange=()=>change('verdict',t.value));
+  if($('privacy')) $('privacy').onclick=privacy;
   if($('reveal')) $('reveal').onclick=()=>{if(ready(r)){r.revealed=true;dirty=true;render('gold')}};
   if($('wide')){
     const records=[['010168-2025',['72000000'],[]],['020920-2025',[],['48000000','72222300','72260000']]];
@@ -183,23 +194,31 @@ function show(title,html){
   if(!$('dialog').open) $('dialog').showModal();
   $('dialog').scrollTop=0;
 }
+$('close').onclick=()=>$('dialog').close();
+function privacy(){
+  show('Privacy and saving','<p>The walkthrough keeps your answers, reasons and optional perspective in this tab. It has no submission service or analytics. It does not put your answers in the web address, cookies or site storage.</p>'+
+    '<p>Save review downloads a plain JSON file containing your responses, a random review reference and a time stamp. Store it privately. Load saved review reads a file on your device. Check the download before closing this tab or refreshing.</p>'+
+    '<p>Use public information only. Leave out names and internal details. If you choose to share feedback, send it directly to the organiser using an agreed private channel. Keep review files out of GitHub.</p>'+
+    '<p>When you visit the public site, '+link('GitHub Pages','https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection')+' logs your IP address for security. Following a source link opens another site with its own privacy arrangements.</p>');
+}
 function controls(){
   $('restore').onclick=()=>$('load').click();
   $('download').onclick=download;
 }
-const buttons='<div class="row" style="margin:16px 0"><button class="primary" id="download">Download JSON</button><button id="restore">Load saved review</button></div><p role="alert" class="warn" id="error"></p>';
+const buttons='<div class="row" style="margin:16px 0"><button class="primary" id="download">Download JSON</button><button id="restore">Load saved review</button></div><p role="alert" class="warn" id="error"></p><p id="saveDialog" role="status"></p>';
 function summary(){
   show('My review','<p><strong>'+count()+' of '+total+' reviewed</strong>. A review needs your first answer, evidence, verdict and reason. Partial responses are saved too.</p>'+
     '<p>'+labels.map(v=>v+' '+reviews.filter(r=>complete(r)&&r.verdict===v).length).join(' · ')+'</p>'+
     '<p><label for="role">Your perspective</label> <select id="role"><option value="">Optional</option>'+roles.map(v=>'<option '+(role===v?'selected':'')+'>'+v+'</option>').join('')+'</select></p>'+
-    buttons+'<p class="small">Save to an approved location. Share the downloaded file with the facilitator through an agreed WCC channel. Nothing is sent automatically.</p>'+
+    buttons+'<p class="small">Save to an approved location. Share feedback only through an agreed private WCC channel. Nothing is sent automatically. <button class="link" id="privacyReview">Privacy and saving</button></p>'+
     nodes.map((n,i)=>'<div class="reviewrow"><button data-go="'+i+'">'+pad(i+1)+' · '+esc(n.label)+'</button><span>'+
       (complete(reviews[i])?esc(reviews[i].verdict):reviews[i].revealed?'Awaiting decision':reviews[i].answer||reviews[i].evidence?'Draft':'Unanswered')+'</span></div>').join(''));
+  $('privacyReview').onclick=privacy;
   $('role').onchange=e=>{role=e.target.value;dirty=true};
   controls();
 }
 $('help').onclick=()=>{show('How to use this review',
-  '<p>Choose cases you know. Allow about 20 minutes for two or three. Use the same role for a single review.</p>'+
+  '<p>For a 20-minute review, start with case 1 and use Go to case 5 in the same tab. Both answers will be in one file. You can also choose any other cases you know.</p>'+
   '<ol><li>Read the three observations. Source links open in a new tab and require internet access.</li><li>Record your answer and evidence. To work independently across cases, use Next case before revealing any answers.</li><li>Reveal the proposed Gold answer. Compare the original wording with the example. Challenge either one.</li><li>Choose Accept if you would use it unchanged, Revise if a correction would make it usable, Reject if it could mislead or Unsure if you need evidence or advice. Explain why.</li><li>Use My review to add your perspective. Save before refreshing or closing. Load a file here to continue.</li></ol>'+
   '<details><summary>Terms used in the cases</summary><p>CPV means Common Procurement Vocabulary. A buyer uses its codes to describe what they intend to buy. A finance account groups accounting entries. A pipeline lists plans. A notice reports a stage in a procurement. A release is a version of published data. A mapping records how two categories relate, with evidence and limits.</p></details><p>Use public information only. Keep saved responses private. No response is a formal decision on rights, compliance or release.</p>'+buttons);controls()};
 $('about').onclick=e=>{
@@ -207,7 +226,7 @@ $('about').onclick=e=>{
   show('Sources, licences and credits','<p>Independent exercise for WCC practitioners. Candidate answers and interpretations remain open to challenge. The diagrams reconstruct selected fields. No endorsement is implied.</p>'+
     '<p>Contains '+link('Warwickshire County Council payments for December 2025','https://www.warwickshire.gov.uk/directory-record/8916/payments-to-suppliers-december-2025')+', selected, reformatted and aggregated under '+link('CC BY-SA 2.0 UK','https://creativecommons.org/licenses/by-sa/2.0/uk/')+'. The same licence applies to those adaptations.</p>'+
     '<p>Contains public sector information licensed under the '+link('Open Government Licence v3.0','https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/')+', including the two Find a Tender releases. Other material retains its own terms.</p>'+
-    '<p>We checked the case structure with Google Cloud’s '+link('Repo Walkthrough','https://github.com/GoogleCloudPlatform/devrel-demos/tree/686d74c467cdbb25cd57aed103c0d2f61d9f1f6a/agents/repo-walkthrough')+'. The offline review interface and illustrations were created for this exercise.</p>'+
+    '<p>We checked the case structure with Google Cloud’s '+link('Repo Walkthrough','https://github.com/GoogleCloudPlatform/devrel-demos/tree/686d74c467cdbb25cd57aed103c0d2f61d9f1f6a/agents/repo-walkthrough')+'. The review interface and illustrations were created for this exercise.</p>'+
     '<p>Workshop '+D.version+' · '+link('Gold revision '+D.branch.slice(0,7),pin(steps[pos]))+'</p>');
 };
 function download(){
@@ -218,6 +237,11 @@ function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)+'\n'],{type:'application/json'}));
   a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   dirty=false;
+  const msg=$('dialog').open?$('saveDialog'):$('saveNotice');
+  if(msg){
+    msg.textContent='Check your downloads for the review file. Keep it private.';
+    setTimeout(()=>{msg.textContent=''},6000);
+  }
 }
 $('load').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;

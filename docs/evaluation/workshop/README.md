@@ -5,6 +5,21 @@ find a market engagement if the search missed item codes? Start with cases 1 and
 They take about 20 minutes together. The decisions are realistic scenarios. The records
 are public examples. We have no practitioner verdicts yet.
 
+## Use the public exercise
+
+Open the [Warwickshire walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) without signing in.
+Complete case 1, then select **Go to case 5** in the same tab to retain both
+responses. [Case 5](https://chris-page-gov.github.io/okf-gov-procurement/#step=5) can also be opened on its own.
+Use the [participant booklet](https://chris-page-gov.github.io/okf-gov-procurement/participant-booklet.pdf)
+if you prefer to work on paper.
+
+The site keeps responses in memory. It has no analytics or submission service.
+[GitHub Pages records visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+Source links open other sites. Use only public information. **Save review** downloads
+a plain JSON file with your free text, verdicts, optional perspective, a random
+reference and a time stamp. Keep it private. Never put responses in a GitHub issue,
+commit or public discussion. Agree a private return route with the organiser.
+
 ## Run a session
 
 1. Give participants the [instructions](participant.txt) and [case sheets](cases.md).
@@ -75,6 +90,34 @@ To repeat the Google check, point `GOOGLE` to the linked checkout’s
 node "$GOOGLE/skills/repo-walkthrough/scripts/build_walkthrough.mjs" \
   --data "$out/data.js" --mode website --out-dir "$out/google-check" --no-tts
 ```
+
+## Maintain the participant site
+
+Only the participant HTML, the question booklet and Git configuration files
+belong on the independent `gh-pages` branch. The exercise contains the proposed
+answers for local reveal. The PDF withholds them. The graph, facilitator files,
+review exports, download folders and screenshots must stay out of the site tree.
+The workshop is a research exercise. It does not release the semantic bundle.
+
+With the checked pack above, use a clean, dedicated Pages worktree for `site`.
+The builder refuses unexpected files, checks the PDF against the questions and
+pins the inline script by hash. It blocks form submissions and connections from
+the script. Test with synthetic answers. Follow the repository’s approval process
+for any subsequent push. Run the final check after the Pages deployment completes.
+
+```sh
+python3 scripts/build_workshop_site.py "$site" "$out/Participant booklet.pdf"
+python3 scripts/check_workshop_site.py "$site" "$out/site-test"
+git -C "$site" status --short
+python3 scripts/check_workshop_site.py "$site" "$out/live-test" --live
+```
+
+On 27 December 2026 the [Pages deployment](https://github.com/chris-page-gov/okf-gov-procurement/actions/runs/52075187606)
+served the reviewed HTML and PDF from `c1db9b6` over HTTPS. The Chromium check
+confirmed the two case decisions survived a local download and restore. It
+observed no response requests, cookies or site storage during the review.
+A fresh load showed an empty exercise. WCC device policies and accessibility
+with assistive technology still require local testing.
 
 ## Recheck the evidence
 
