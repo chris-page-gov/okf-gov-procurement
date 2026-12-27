@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Linked cases 1 and 5 to one WCC Microsoft Form. Removed response fields,
+  file handling and duplicate verdicts from the public walkthrough.
+  Kept the offline workshop separate and added checks for the exact
+  participant link, case selection and browser requests.
+
 - Published the [practitioner walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) and participant PDF
   on a dedicated Pages branch. Added direct navigation between cases 1 and 5,
   a privacy explanation and a browser check for the live review journey.

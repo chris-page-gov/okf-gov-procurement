@@ -4,11 +4,13 @@ import argparse
 from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from build_workshop import build, write_pages
+from build_workshop import build, script_data, viewer
 from check_workshop_pack import check_pdf
 
+# Only the WCC sign-in restricted respondent link belongs in the site.
+FORM_URL = ("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id="
+            "BqqwiCdZu0uok4nMJxOsgh4BDR32xMRLq8x2PUQsy-xURDhQUTVQOUoxRlowWDZGWjlQWTFLRkpOSy4u")
 PUBLIC = {"index.html", "participant-booklet.pdf", ".nojekyll", ".gitattributes"}
 
 
@@ -20,10 +22,13 @@ def stage(out, booklet):
             continue
         if item.name not in PUBLIC or item.is_symlink() or not item.is_file():
             raise ValueError("Use an empty output directory or a dedicated Pages worktree")
-    check_pdf(booklet, build(), False)
-    with TemporaryDirectory() as td:
-        write_pages(Path(td))
-        page = (Path(td) / "Start here.html").read_text(encoding="utf-8")
+    data = build()
+    if [data["walkthrough"][i]["focusNode"] for i in (0, 4)] != ["GQ-003", "GQ-008"]:
+        raise ValueError("Check that the two cases still match the WCC form")
+    check_pdf(booklet, data, False)
+    page = viewer(script_data(data), form_url=FORM_URL)
+    if page.count(FORM_URL) != 1 or page.count("forms.cloud.microsoft") != 1:
+        raise ValueError("Check the WCC participant link")
     page = page.replace("Participant%20booklet.pdf", "participant-booklet.pdf")
     if page.count("<script>") != 1 or page.count("</script>") != 1 or page.count("script-src 'unsafe-inline'") != 1:
         raise ValueError("Review the public script policy before building")
@@ -32,6 +37,8 @@ def stage(out, booklet):
     page = page.replace("script-src 'unsafe-inline'", "script-src 'sha256-" + digest + "'")
     if (any(term in page for term in ("/Users/", "file://", "Compare reviews.html", "Facilitator key.pdf",
                                      "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "XMLHttpRequest",
+                                     "DesignPage", "Save review", "Download JSON", "createObjectURL",
+                                     "<textarea", "type=\"file\"", "type=\"radio\"", "<form ",
                                      "fetch(", "document.cookie", "WebSocket(", "Synthetic test only"))
             or any(term not in page for term in ("connect-src 'none'", "form-action 'none'", "default-src 'none'",
                                                 'name="referrer" content="no-referrer"', 'href="participant-booklet.pdf"'))):

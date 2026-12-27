@@ -44,7 +44,6 @@ figure{margin:22px 0 14px}.card{border-radius:10px;border:1px solid var(--line);
 .card p{font-size:15px}.card,.proof,.sources,main{overflow-wrap:anywhere}
 .bridge{width:100%;height:29px;display:block}.prompt{font-size:18px;line-height:1.42;font-weight:650;padding:15px 20px;background:var(--ink);color:white;border-radius:8px}
 .sources{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:14px;margin:10px 0 20px}
-textarea{display:block;width:100%;padding:12px;margin:7px 0 12px;min-height:98px;resize:vertical;border-radius:6px;border:1.5px solid #63838f;background:white}
 label{font-weight:650}label span{font-weight:400}select{max-width:100%;font-size:15px;font-weight:500}
 .actions{justify-content:space-between;margin:19px 0 10px}.actions>div{display:flex;flex-wrap:wrap;gap:10px}
 button.pair{border-color:var(--teal);color:var(--teal);background:#e4f4ee}
@@ -52,32 +51,26 @@ button.pair:hover{background:#c3e8de}
 button.link{display:inline;padding:0;border:0;color:#005f80;text-decoration:underline;text-underline-offset:3px;background:transparent;font-weight:600;min-height:0}
 .box{border-radius:9px;border:1px solid var(--line);padding:19px 21px;margin:16px 0}.gold{background:#f1f9f6;border-color:#9bc7bd;border-top:4px solid #057065}
 .gold .eyebrow{display:block;margin-bottom:9px}.gold h3{margin:19px 0 6px}.gold a{display:inline-block;margin-top:12px}
-.proof{white-space:pre-wrap}.compact{display:flex;gap:9px;flex-wrap:wrap;margin:9px 0 14px}
-.compact label{padding:9px 12px;border:1px solid #7f9ca6;font-size:15px;border-radius:6px;font-weight:550;cursor:pointer}
-.compact label:has(:checked){background:var(--sea);outline:2px solid var(--teal)}
-input[type=radio]{accent-color:var(--teal);margin-right:5px}fieldset{padding:0;border:0;margin:0}legend{font-weight:700}
 details{margin:12px 0}summary{cursor:pointer;font-weight:650}ul,ol{padding-left:21px}li{margin:5px 0}
 footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 #mobile{display:none}.warn{color:#9b2816;font-weight:650;margin:10px 0}
-.reviewrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
-.reviewrow span{font-size:14px}.reviewrow button{border:0;color:#006475;text-decoration:underline;text-align:left;font-weight:600}
-#saveNotice:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(450px,92vw);padding:12px 18px;border-radius:8px;background:#123144;color:white;text-align:center}
 [hidden]{display:none!important}.load{display:inline-block}dialog{width:min(610px,92%);border:0;border-radius:10px;padding:25px;color:var(--ink)}dialog::backdrop{background:#102d42bb}
+/* CUSTOM STYLE */
 @media(max-width:1050px){.wrap{grid-template-columns:205px minmax(0,1fr)}nav{padding-left:10px}main{padding:24px 21px}.card{padding:12px}.cards{gap:10px}.card svg{width:29px}}
 @media(max-width:890px){.wrap{display:block}nav{display:none}#mobile{display:flex;padding:10px 18px;gap:12px;align-items:center}#mobile select{flex:1;min-width:0}.head{padding:13px 18px}.head button{font-size:14px;padding:8px 11px}main{border:0}.brand{font-size:16px;flex-wrap:nowrap}.brand svg{flex:none}}
-@media(max-width:660px){.cards{grid-template-columns:1fr}.card{padding:13px 15px}.card strong{margin:7px 0 4px;font-size:23px}.card .tag{font-size:15px}.bridge{display:none}.prompt{margin-top:12px;font-size:17px;padding:14px}.head,.actions{gap:9px}main{padding:21px 16px}.lead{font-size:16px}.box{padding:15px}.sources{gap:10px}figure{margin:15px 0}.head .row{width:100%;justify-content:space-between;gap:5px}.head button{padding:8px 7px}#mobile{padding:9px 15px}.actions button{flex:auto}textarea{font-size:16px}}
+@media(max-width:660px){.cards{grid-template-columns:1fr}.card{padding:13px 15px}.card strong{margin:7px 0 4px;font-size:23px}.card .tag{font-size:15px}.bridge{display:none}.prompt{margin-top:12px;font-size:17px;padding:14px}.head,.actions{gap:9px}main{padding:21px 16px}.lead{font-size:16px}.box{padding:15px}.sources{gap:10px}figure{margin:15px 0}.head .row{width:100%;justify-content:space-between;gap:5px}.head button{padding:8px 7px}#mobile{padding:9px 15px}.actions button{flex:auto}}
 </style>
 </head>
 <body>
 <header><div class="head">
 <div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="30" rx="3" stroke="#a8ddd3" stroke-width="2.5"/><path d="M10 13h12M10 19h8" stroke="white" stroke-width="2.5"/><path d="m15 27 6 6 15-17" stroke="#ffcf62" stroke-width="4" stroke-linejoin="round"/></svg><div>Procurement evidence<small>Independent exercise for Warwickshire practitioners</small></div></div>
-<div class="row"><button id="help">How to use</button><button id="results">My review</button><button class="strong" id="save">Save review</button></div></div></header>
+<div class="row"><button id="help">How to use</button><!-- ACTIONS --></div></div></header>
 <div id="mobile"><select aria-label="Choose a case" id="jump"></select><strong id="count"></strong></div>
 <div class="wrap"><nav aria-label="Workshop cases" id="nav"></nav>
 <main><noscript>JavaScript is off. <a href="Participant%20booklet.pdf">Open the participant booklet (PDF)</a> to try the cases on paper.</noscript><div id="page"></div>
-<footer>Independent research exercise • Evidence checked 27 December 2026 • <a href="#" id="about">Sources, licences and credits</a> • <a href="Participant%20booklet.pdf" rel="noopener noreferrer" target="_blank">Participant booklet (PDF)</a><p>Responses stay in this tab until you save a file. Use public information only. Save before closing or refreshing.</p></footer>
-</main></div><div id="saveNotice" role="status"></div><dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="info"></div><div class="actions"><button id="close" class="primary">Close</button></div></dialog>
-<input type="file" accept=".json,application/json" id="load" hidden>
+<footer>Independent research exercise • Evidence checked 27 December 2026 • <a href="#" id="about">Sources, licences and credits</a> • <a href="Participant%20booklet.pdf" rel="noopener noreferrer" target="_blank">Participant booklet (PDF)</a><!-- NOTICE --></footer>
+</main></div><!-- STATUS --><dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="info"></div><div class="actions"><button id="close" class="primary">Close</button></div></dialog>
+<!-- IMPORT -->
 <script>
 /* DATA */
 
@@ -87,10 +80,7 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
 const pin=s=>'https://github.com/'+D.repo+'/blob/'+D.branch+'/docs/evaluation/gold-questions.json#L'+s.line;
-/* REVIEW */
-let reviews=steps.map(empty), role='', dirty=false, pos=0;
-let reviewId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-function count(){return reviews.filter(complete).length}
+let pos=0;
 const pad=n=>String(n).padStart(2,'0');
 const shapes={
   file:'M7 3h13l6 6v20H7z M20 3v7h6 M11 15h11M11 20h11M11 25h6',
@@ -107,60 +97,28 @@ const shapes={
 };
 const icons=['pay file plan','pay code file','pay law law','plan file law','file search list','place layer layer','run run run','file list lock','layer list plan','law lock code'];
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+shapes[name]+'"/></svg>'}
-function nav(){
-  $('nav').innerHTML='<div class="prog"><strong id="progressText">'+count()+' of '+total+' reviewed</strong><progress aria-labelledby="progressText" value="'+count()+'" max="'+total+'"></progress></div>'+
-    D.layers.map(layer=>'<h3>'+esc(layer.name)+'</h3>'+nodes.map((n,i)=>n.layer!==layer.id?'':'<button data-go="'+i+'" '+(i===pos?'aria-current="step"':'')+'><b>'+pad(i+1)+'</b>'+esc(n.label)+(complete(reviews[i])?'<span aria-label="Reviewed">✓</span>':'')+'</button>').join('')).join('');
-  $('count').textContent=count()+' / '+total;
-  $('jump').innerHTML=nodes.map((n,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+esc(n.label)+(complete(reviews[i])?' ✓':'')+'</option>').join('');
-  $('jump').value=String(pos);
-}
-function field(id,label,value,placeholder){
-  return '<label for="'+id+'">'+label+'</label><textarea autocomplete="off" spellcheck="false" autocorrect="off" id="'+id+'" maxlength="4000" rows="2" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>';
-}
 function list(a){return '<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'}
-function render(focus='title'){
-  const i=pos, s=steps[i], g=s.gold, n=nodes[i], r=reviews[i];
-  nav();
+function evidence(s,n,intro){
+  const i=s.step-1;
   const diagram=s.rows.map(([label,figure,note],j)=>'<div class="card"><div class="tag">'+icon(icons[i].split(' ')[j])+esc(label)+'</div><strong>'+esc(figure)+'</strong><p>'+esc(note)+'</p></div>').join('');
-  $('page').innerHTML='<div class="casehead"><span class="eyebrow">Case '+pad(s.step)+' of '+total+' &nbsp; / &nbsp; '+s.focusNode+'</span><span class="small">'+esc(n.role)+'</span></div>'+
+  return '<div class="casehead"><span class="eyebrow">Case '+pad(s.step)+' of '+total+' &nbsp; / &nbsp; '+s.focusNode+'</span><span class="small">'+esc(n.role)+'</span></div>'+
     '<h1 tabindex="-1" id="title">'+esc(s.title)+'</h1>'+
-    ((i===0||i===4)&&!r.revealed?'<div class="brief"><b>Try cases 1 and 5 in about 20 minutes.</b> Give your own answer, then challenge the proposed “Gold” answer. Use the case buttons to stay in this tab.</div>':'')+
+    intro+
     '<p class="lead">'+esc(n.snippet)+'</p><figure aria-label="Three pieces of evidence"><div class="cards">'+diagram+'</div>'+
     '<svg class="bridge" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true"><path d="M144 0v6q0 6 6 6h600q6 0 6-6V0M450 0v27m-7-7 7 8 7-8" stroke="#73979e" stroke-width="2" fill="none"/></svg>'+
     '<figcaption class="prompt">'+esc(s.narration)+'</figcaption></figure>'+
-    '<div class="sources"><b>Check the sources</b>'+s.refs.map(a=>link(...a)).join('')+'</div>'+
-    (r.revealed?
-      '<div class="box"><h3>Your first answer</h3><p class="proof">'+esc(r.answer)+'</p><h3>Your evidence or uncertainty</h3><p class="proof">'+esc(r.evidence)+'</p></div>'+
-      '<section class="box gold"><span class="eyebrow">Proposed Gold answer • '+g.id+'</span><h2 id="gold" tabindex="-1">'+esc(g.question)+'</h2><p id="original">'+esc(g.gold_answer)+'</p>'+
+    '<div class="sources"><b>Check the sources</b>'+s.refs.map(a=>link(...a)).join('')+'</div>';
+}
+function goldPanel(s){
+  const g=s.gold;
+  return '<section class="box gold"><span class="eyebrow">Proposed Gold answer • '+g.id+'</span><h2 id="gold" tabindex="-1">'+esc(g.question)+'</h2><p id="original">'+esc(g.gold_answer)+'</p>'+
       link('Read the original on GitHub ↗',pin(s))+
       '<details><summary>Check the scope and assumptions</summary><p>'+esc(g.user_story)+'</p><h3>Evidence the answer should show</h3>'+list(g.must_show)+'<h3>Conclusions to avoid</h3>'+list(g.must_not_infer)+'</details>'+
       '<h3>How we applied it here</h3><p>'+esc(s.caseAnswer)+'</p>'+
       (g.id==='GQ-008'?'<div class="box"><label><input type="checkbox" id="wide"> Include item codes when looking for 48000000</label><p aria-live="polite" id="hits"></p><small>Local replay of the two examples only.</small></div>':'')+
-      '<h3>Challenge the answer</h3><p>'+esc(s.challenge)+'</p></section>'+
-      '<fieldset><legend>Would you use the original Gold answer in your work?</legend><div class="compact">'+labels.map(v=>'<label><input type="radio" name="verdict" value="'+v+'" '+(r.verdict===v?'checked':'')+'>'+v+'</label>').join('')+'</div></fieldset>'+
-      field('reason','Why? <span>Give your correction, supporting source or outstanding question.</span>',r.reason,'What should we keep or change?')+
-      '<p class="small" id="status" aria-live="polite"></p>':
-      '<h2>Your judgement</h2><p class="small" style="margin-bottom:9px"><b>Your answers stay in this tab.</b> Save review downloads a file to your device. Nothing is submitted. Leave out personal or unpublished information. <button class="link" id="privacy" type="button">Privacy and saving</button></p>'+
-      '<p class="small" style="margin-bottom:9px">Complete both boxes before revealing the answer. Your first response then stays fixed.</p>'+
-      field('answer','What would you tell your colleague?',r.answer,'Use your own words. Say if you cannot decide.')+
-      field('evidence','Which evidence did you use or what is missing?',r.evidence,'Name a record, field, rule or gap. Leave out names of staff and internal details.'))+
-    '<div class="actions"><div>'+(i>0?'<button data-go="'+(i-1)+'">Previous</button>':'')+
-    (i<total-1?'<button data-go="'+(i+1)+'">Next case</button>':'<button id="finish">My review</button>')+
-    (i===0?'<button id="to5" class="pair" data-go="4">Go to case 5</button>':i===4?'<button id="to1" class="pair" data-go="0">Go to case 1</button>':'')+'</div>'+
-    (!r.revealed?'<button class="primary" id="reveal">Reveal Gold answer</button>':'<button class="primary" id="report">Review and save</button>')+'</div>';
-  function update(){
-    if(!r.revealed) $('reveal').disabled=!ready(r);
-    else $('status').textContent=complete(r)?'Review recorded in this tab. Save to keep it.':'Choose a verdict and explain it to complete this review.';
-  }
-  function change(key,value){
-    const before=complete(r);
-    r[key]=value; dirty=true; update();
-    if(before!==complete(r)) nav();
-  }
-  $('page').querySelectorAll('textarea').forEach(t=>t.oninput=()=>change(t.id,t.value));
-  $('page').querySelectorAll('input[name=verdict]').forEach(t=>t.onchange=()=>change('verdict',t.value));
-  if($('privacy')) $('privacy').onclick=privacy;
-  if($('reveal')) $('reveal').onclick=()=>{if(ready(r)){r.revealed=true;dirty=true;render('gold')}};
+      '<h3>Challenge the answer</h3><p>'+esc(s.challenge)+'</p></section>';
+}
+function setupSearch(){
   if($('wide')){
     const records=[['010168-2025',['72000000'],[]],['020920-2025',[],['48000000','72222300','72260000']]];
     const replay=()=>{
@@ -169,9 +127,8 @@ function render(focus='title'){
     };
     $('wide').onchange=replay; replay();
   }
-  if($('finish')) $('finish').onclick=summary;
-  if($('report')) $('report').onclick=summary;
-  update();
+}
+function focusPage(focus){
   if(focus){$(focus).focus({preventScroll:true});if(focus==='title') window.scrollTo(0,0);else $(focus).closest('section').scrollIntoView()}
 }
 
@@ -195,32 +152,6 @@ function show(title,html){
   $('dialog').scrollTop=0;
 }
 $('close').onclick=()=>$('dialog').close();
-function privacy(){
-  show('Privacy and saving','<p>The walkthrough keeps your answers, reasons and optional perspective in this tab. It has no submission service or analytics. It does not put your answers in the web address, cookies or site storage.</p>'+
-    '<p>Save review downloads a plain JSON file containing your responses, a random review reference and a time stamp. Store it privately. Load saved review reads a file on your device. Check the download before closing this tab or refreshing.</p>'+
-    '<p>Use public information only. Leave out names and internal details. If you choose to share feedback, send it directly to the organiser using an agreed private channel. Keep review files out of GitHub.</p>'+
-    '<p>When you visit the public site, '+link('GitHub Pages','https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection')+' logs your IP address for security. Following a source link opens another site with its own privacy arrangements.</p>');
-}
-function controls(){
-  $('restore').onclick=()=>$('load').click();
-  $('download').onclick=download;
-}
-const buttons='<div class="row" style="margin:16px 0"><button class="primary" id="download">Download JSON</button><button id="restore">Load saved review</button></div><p role="alert" class="warn" id="error"></p><p id="saveDialog" role="status"></p>';
-function summary(){
-  show('My review','<p><strong>'+count()+' of '+total+' reviewed</strong>. A review needs your first answer, evidence, verdict and reason. Partial responses are saved too.</p>'+
-    '<p>'+labels.map(v=>v+' '+reviews.filter(r=>complete(r)&&r.verdict===v).length).join(' · ')+'</p>'+
-    '<p><label for="role">Your perspective</label> <select id="role"><option value="">Optional</option>'+roles.map(v=>'<option '+(role===v?'selected':'')+'>'+v+'</option>').join('')+'</select></p>'+
-    buttons+'<p class="small">Save to an approved location. Share feedback only through an agreed private WCC channel. Nothing is sent automatically. <button class="link" id="privacyReview">Privacy and saving</button></p>'+
-    nodes.map((n,i)=>'<div class="reviewrow"><button data-go="'+i+'">'+pad(i+1)+' · '+esc(n.label)+'</button><span>'+
-      (complete(reviews[i])?esc(reviews[i].verdict):reviews[i].revealed?'Awaiting decision':reviews[i].answer||reviews[i].evidence?'Draft':'Unanswered')+'</span></div>').join(''));
-  $('privacyReview').onclick=privacy;
-  $('role').onchange=e=>{role=e.target.value;dirty=true};
-  controls();
-}
-$('help').onclick=()=>{show('How to use this review',
-  '<p>For a 20-minute review, start with case 1 and use Go to case 5 in the same tab. Both answers will be in one file. You can also choose any other cases you know.</p>'+
-  '<ol><li>Read the three observations. Source links open in a new tab and require internet access.</li><li>Record your answer and evidence. To work independently across cases, use Next case before revealing any answers.</li><li>Reveal the proposed Gold answer. Compare the original wording with the example. Challenge either one.</li><li>Choose Accept if you would use it unchanged, Revise if a correction would make it usable, Reject if it could mislead or Unsure if you need evidence or advice. Explain why.</li><li>Use My review to add your perspective. Save before refreshing or closing. Load a file here to continue.</li></ol>'+
-  '<details><summary>Terms used in the cases</summary><p>CPV means Common Procurement Vocabulary. A buyer uses its codes to describe what they intend to buy. A finance account groups accounting entries. A pipeline lists plans. A notice reports a stage in a procurement. A release is a version of published data. A mapping records how two categories relate, with evidence and limits.</p></details><p>Use public information only. Keep saved responses private. No response is a formal decision on rights, compliance or release.</p>'+buttons);controls()};
 $('about').onclick=e=>{
   e.preventDefault();
   show('Sources, licences and credits','<p>Independent exercise for WCC practitioners. Candidate answers and interpretations remain open to challenge. The diagrams reconstruct selected fields. No endorsement is implied.</p>'+
@@ -229,31 +160,7 @@ $('about').onclick=e=>{
     '<p>We checked the case structure with Google Cloud’s '+link('Repo Walkthrough','https://github.com/GoogleCloudPlatform/devrel-demos/tree/686d74c467cdbb25cd57aed103c0d2f61d9f1f6a/agents/repo-walkthrough')+'. The review interface and illustrations were created for this exercise.</p>'+
     '<p>Workshop '+D.version+' · '+link('Gold revision '+D.branch.slice(0,7),pin(steps[pos]))+'</p>');
 };
-function download(){
-  const snapshot={reviewId,format:'wcc-gold-review.v1',version:D.version,goldRevision:D.branch,goldSha256:D.goldSha256,
-    savedUtc:new Date().toISOString(),role,completed:count(),cases:reviews.map((r,i)=>({...r,title:steps[i].title,source:pin(steps[i]),complete:complete(r)}))};
-  const a=document.createElement('a');
-  a.download='WCC-review-'+snapshot.savedUtc.replace(/\D/g,'').slice(0,14)+'.json';
-  const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)+'\n'],{type:'application/json'}));
-  a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  dirty=false;
-  const msg=$('dialog').open?$('saveDialog'):$('saveNotice');
-  if(msg){
-    msg.textContent='Check your downloads for the review file. Keep it private.';
-    setTimeout(()=>{msg.textContent=''},6000);
-  }
-}
-$('load').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{
-    const {checked,role:loadedRole,reviewId:loadedId}=await readReview(f);
-    if(dirty&&!confirm('Replace your unsaved responses with this review?'))return;
-    reviews=checked;role=loadedRole;reviewId=loadedId;dirty=false;render(null);summary();
-  }catch{if($('error'))$('error').textContent='Cannot load this review. Choose a JSON file saved by this version. Your current answers have been kept.'}
-};
-$('results').onclick=summary;
-$('save').onclick=download;
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
+/* JOURNEY */
 pos=readPosition();render(null);
 </script>
 </body>

@@ -1,6 +1,6 @@
 # Procurement evaluation questions
 
-Use the [WCC practitioner workshop](workshop/README.md) to test all ten proposed answers. Reviewers start with their own decisions on public examples, then challenge the original wording and give reasons for their verdicts.
+Use the [WCC practitioner workshop](workshop/README.md) to test all ten proposed answers. Reviewers first consider the public evidence, then challenge the proposed answer. The public walkthrough directs WCC colleagues to one Microsoft Form covering cases 1 and 5. The offline pack supports a separate, facilitated review of all ten cases.
 
 The [Gold question set](gold-questions.json) records seven candidate user personas and ten question-and-answer cases for a future procurement discovery graph. The cases focus on source boundaries, evidence and prohibited inferences, including local WCC payment codes versus CPV, GDS LGAM versus local models, merchant categories versus recommended SeRCOP, EU Vocabularies asset rights, OCDS and eForms reuse rights, and classifier parity in the fork.
 

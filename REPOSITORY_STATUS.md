@@ -8,8 +8,8 @@
 - `bundle/manifest.json` binds candidate output bytes.
 - Producer CI and semantic release remain disabled.
 - [Practitioner exercise](https://chris-page-gov.github.io/okf-gov-procurement/) and question booklet deployed from
-  [gh-pages at c1db9b6](https://github.com/chris-page-gov/okf-gov-procurement/commit/c1db9b6e691199615b5890bd664fd427f03f0848).
-  Responses stay local.
+  [gh-pages at e2db77b](https://github.com/chris-page-gov/okf-gov-procurement/commit/e2db77b34ac36f6cf7842795a6bc8f613911e88c).
+  WCC feedback goes to Microsoft Forms.
 - Owner, procurement, vocabulary and WCC data reviews remain open.
 
 ## BOOT-01 — Review the producer foundations

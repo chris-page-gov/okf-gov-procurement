@@ -73,16 +73,50 @@ def main():
     write_pages(opts.out, opts.map)
 
 
+def script_data(data):
+    return "window.WALKTHROUGH_DATA = " + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + ";\n"
+
+
+def template(name, inserts):
+    text = (BOOK / name).read_text(encoding="utf-8")
+    for key, value in inserts.items():
+        if text.count(key) != 1:
+            raise ValueError(f"Expected exactly one {key} in {name}")
+        text = text.replace(key, value)
+    return text
+
+
+def viewer(js, form_url=None):
+    # Only the offline workshop accepts, restores or exports written answers.
+    if form_url:
+        journey = template("forms.js", {"/* FORM_URL */": json.dumps(form_url)})
+        actions = '<button id="privacy">Privacy</button>'
+        notice = '<p>WCC colleagues give feedback once in Microsoft Forms. This page collects no answers.</p>'
+        file_input = status = ""
+        styles = (BOOK / "forms.css").read_text(encoding="utf-8")
+    else:
+        journey = "\n".join((BOOK / f).read_text(encoding="utf-8") for f in ("review.js", "offline.js"))
+        actions = '<button id="results">My review</button><button class="strong" id="save">Save review</button>'
+        notice = ('<p>Responses stay in this tab until you save a file. Use public information only. '
+                  'Save before closing or refreshing.</p>')
+        file_input = '<input type="file" accept=".json,application/json" id="load" hidden>'
+        status = '<div id="saveNotice" role="status"></div>'
+        styles = (BOOK / "offline.css").read_text(encoding="utf-8")
+    return template("viewer.tmpl", {
+        "<!-- ACTIONS -->": actions, "<!-- NOTICE -->": notice, "<!-- IMPORT -->": file_input,
+        "<!-- STATUS -->": status, "/* CUSTOM STYLE */": styles, "/* JOURNEY */": journey, "/* DATA */": js,
+    })
+
+
 def write_pages(out, export_map=False):
     data = build()
-    js = "window.WALKTHROUGH_DATA = " + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + ";\n"
+    js = script_data(data)
     out.mkdir(parents=True, exist_ok=True)
-    for source, name in [("viewer.tmpl", "Start here.html"), ("compare.tmpl", "Compare reviews.html")]:
-        template = (BOOK / source).read_text(encoding="utf-8")
-        if template.count("/* DATA */") != 1 or template.count("/* REVIEW */") != 1:
-            raise ValueError("Missing template insertion point")
-        page = template.replace("/* REVIEW */", (BOOK / "review.js").read_text(encoding="utf-8"))
-        (out / name).write_text(page.replace("/* DATA */", js), encoding="utf-8")
+    (out / "Start here.html").write_text(viewer(js), encoding="utf-8")
+    comparison = template("compare.tmpl", {
+        "/* REVIEW */": (BOOK / "review.js").read_text(encoding="utf-8"), "/* DATA */": js,
+    })
+    (out / "Compare reviews.html").write_text(comparison, encoding="utf-8")
     for source, name in [("participant.txt", "Read me.txt"), ("facilitation.txt", "Facilitation.txt")]:
         (out / name).write_bytes((BOOK / source).read_bytes())
     if export_map:

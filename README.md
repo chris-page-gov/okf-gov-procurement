@@ -7,8 +7,9 @@ OKF+ producer and research pack, not an official GDS Local, WCC or procurement
 standard.
 
 [Try the Warwickshire practitioner walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) on GitHub Pages.
-Cases 1 and 5 take about 20 minutes together. Responses stay in the browser
-unless you download them. Keep any review files private.
+Cases 1 and 5 take about 20 minutes together. WCC colleagues can review both
+and submit their verdicts once in Microsoft Forms. The public site collects
+no answers.
 
 The default branch contains the disabled producer bootstrap. This research
 branch contains a candidate graph and evaluation fixtures for review. Producer

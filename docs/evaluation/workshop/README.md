@@ -8,19 +8,34 @@ are public examples. We have no practitioner verdicts yet.
 ## Use the public exercise
 
 Open the [Warwickshire walkthrough](https://chris-page-gov.github.io/okf-gov-procurement/) without signing in.
-Complete case 1, then select **Go to case 5** in the same tab to retain both
-responses. [Case 5](https://chris-page-gov.github.io/okf-gov-procurement/#step=5) can also be opened on its own.
-Use the [participant booklet](https://chris-page-gov.github.io/okf-gov-procurement/participant-booklet.pdf)
-if you prefer to work on paper.
 
-The site keeps responses in memory. It has no analytics or submission service.
+1. Decide what you would tell a colleague about the spending figures. Select
+   **Reveal Gold answer** to compare your judgement with the proposal.
+2. Select **Go to case 5**. Check the search result with and without the item
+   codes. You can also [open case 5 directly](https://chris-page-gov.github.io/okf-gov-procurement/#step=5).
+3. Select **Give feedback in Microsoft Forms** after either reveal. The same
+   form opens in a new tab. Sign in with your WCC account and submit once for
+   both cases. Choose a verdict for each, including “I did not try this case”
+   if appropriate. Comments are optional. There is no file to send.
+
+The public page collects no answers. Ticks show which proposals you opened
+in this tab. They reset on refresh and do not indicate a submission.
+The link sends no case data or prefilled answers. The form owner receives
+the verdicts and optional comments in WCC Microsoft Forms. The form is set
+to omit names and email addresses from responses. Comments can identify
+people, so leave out personal details and internal information.
 [GitHub Pages records visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
-Source links open other sites. Use only public information. **Save review** downloads
-a plain JSON file with your free text, verdicts, optional perspective, a random
-reference and a time stamp. Keep it private. Never put responses in a GitHub issue,
-commit or public discussion. Agree a private return route with the organiser.
 
-## Run a session
+Only cases 1 and 5 have a WCC feedback link. Anyone can explore the other
+eight examples or use the [printable booklet](https://chris-page-gov.github.io/okf-gov-procurement/participant-booklet.pdf).
+Keep feedback out of GitHub. Count skipped cases separately from “Unsure”.
+An answer viewed on the site gives no evidence of agreement or completion.
+
+## Run a separate offline session
+
+Use the offline pack for a facilitated review that requires a written first
+answer or covers all ten cases. Keep this separate from the WCC form exercise.
+Nobody needs to provide the same feedback twice.
 
 1. Give participants the [instructions](participant.txt) and [case sheets](cases.md).
    For the offline version, unzip `WCC-participants.zip` and open `Start here.html`.
@@ -102,8 +117,16 @@ The workshop is a research exercise. It does not release the semantic bundle.
 With the checked pack above, use a clean, dedicated Pages worktree for `site`.
 The builder refuses unexpected files, checks the PDF against the questions and
 pins the inline script by hash. It blocks form submissions and connections from
-the script. Test with synthetic answers. Follow the repository’s approval process
-for any subsequent push. Run the final check after the Pages deployment completes.
+the script. The public reader and the offline workshop share the same evidence
+and Gold text but use separate controls. The public build excludes the offline
+response script. Only the WCC participant URL belongs on the public page.
+Never include an editor, collaboration or results link.
+
+The automated browser test intercepts the Forms click and checks the exact
+outbound address and absence of a referrer without submitting a response.
+Check the WCC audience and response settings in Forms separately. Follow
+the repository’s approval process for a subsequent push. Run the final check
+after the Pages deployment completes.
 
 ```sh
 python3 scripts/build_workshop_site.py "$site" "$out/Participant booklet.pdf"
@@ -112,12 +135,21 @@ git -C "$site" status --short
 python3 scripts/check_workshop_site.py "$site" "$out/live-test" --live
 ```
 
-On 27 December 2026 the [Pages deployment](https://github.com/chris-page-gov/okf-gov-procurement/actions/runs/52075187606)
+On 27 December 2026 the [WCC Forms deployment](https://github.com/chris-page-gov/okf-gov-procurement/actions/runs/52084175865)
+at `e2db77b` replaced the public download workflow. Chromium matched the live
+HTML and PDF to the reviewed files. It checked the two links, navigation on
+desktop and at 375 pixels, and all ten Gold answers. It observed no outbound
+requests during the exercise before the Forms click. The intercepted link
+sent no referrer. A separate check in WCC Edge followed the live link after
+both reveals and confirmed that the participant form showed both verdicts
+and the notice about names and email addresses. We submitted no test response.
+
+On 27 December 2026 the [earlier Pages deployment](https://github.com/chris-page-gov/okf-gov-procurement/actions/runs/52075187606)
 served the reviewed HTML and PDF from `c1db9b6` over HTTPS. The Chromium check
 confirmed the two case decisions survived a local download and restore. It
 observed no response requests, cookies or site storage during the review.
-A fresh load showed an empty exercise. WCC device policies and accessibility
-with assistive technology still require local testing.
+A fresh load showed an empty exercise. Wider testing on managed WCC devices
+and with assistive technology is still needed.
 
 ## Recheck the evidence
 
