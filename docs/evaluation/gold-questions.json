@@ -9,43 +9,71 @@
       "id": "PERSONA-WCC-PROCUREMENT",
       "role": "Warwickshire County Council procurement officer",
       "story": "I need to find relevant notices and check the classification recorded by the contracting authority before I prepare or review a procurement record.",
-      "needs": ["Source-native notice identifiers", "CPV code and version where supplied", "Evidence for any proposed crosswalk"]
+      "needs": [
+        "Source-native notice identifiers",
+        "CPV code and version where supplied",
+        "Evidence for any proposed crosswalk"
+      ]
     },
     {
       "id": "PERSONA-WCC-SPEND",
       "role": "Warwickshire County Council finance and spend analyst",
       "story": "I need to analyse published spend records without treating local ledger or payment categories as procurement notice classifications.",
-      "needs": ["The source and meaning of each local code", "Separate notice and spend populations", "Visible missing and conflicting classifications"]
+      "needs": [
+        "The source and meaning of each local code",
+        "Separate notice and spend populations",
+        "Visible missing and conflicting classifications"
+      ]
     },
     {
       "id": "PERSONA-DATA-STEWARD",
       "role": "Local government data steward",
       "story": "I need to understand whether a data model is an official source, a local adaptation or a draft, and see its version and provenance.",
-      "needs": ["Publisher and authority status", "Model version and change date", "Evidence for any claimed derivation"]
+      "needs": [
+        "Publisher and authority status",
+        "Model version and change date",
+        "Evidence for any claimed derivation"
+      ]
     },
     {
       "id": "PERSONA-TRANSPARENCY-LEAD",
       "role": "Local authority transparency lead",
       "story": "I need to prepare merchant-category reporting and distinguish the Code's requirements from local implementation choices and recommended guidance.",
-      "needs": ["The requirement as stated in the Code", "Local category definitions", "A clear boundary between required and recommended material"]
+      "needs": [
+        "The requirement as stated in the Code",
+        "Local category definitions",
+        "A clear boundary between required and recommended material"
+      ]
     },
     {
       "id": "PERSONA-SUPPLIER",
       "role": "Small supplier reviewing public opportunities",
       "story": "I need to search for relevant opportunities and understand why a notice was returned, without relying on a speculative equivalence.",
-      "needs": ["Searchable notice evidence", "The authority's original code", "An explanation when a result depends on an uncertain mapping"]
+      "needs": [
+        "Searchable notice evidence",
+        "The authority's original code",
+        "An explanation when a result depends on an uncertain mapping"
+      ]
     },
     {
       "id": "PERSONA-IG-RIGHTS",
       "role": "Information governance and licensing adviser",
       "story": "I need to check what can be copied, transformed and redistributed before a team builds a vocabulary or publishes a graph.",
-      "needs": ["Rights by artefact and version", "Separation of schema-owned and externally sourced terms", "An explicit unresolved state"]
+      "needs": [
+        "Rights by artefact and version",
+        "Separation of schema-owned and externally sourced terms",
+        "An explicit unresolved state"
+      ]
     },
     {
       "id": "PERSONA-RESIDENT-RESEARCHER",
       "role": "Resident, journalist or councillor researching public procurement",
       "story": "I need to follow a result back to its source and know what the dataset does not show before drawing a conclusion.",
-      "needs": ["Source links and observation dates", "Coverage boundaries", "No inference of absence or compliance from missing data"]
+      "needs": [
+        "Source links and observation dates",
+        "Coverage boundaries",
+        "No inference of absence or compliance from missing data"
+      ]
     }
   ],
   "gold_questions": [
@@ -53,11 +81,20 @@
       "id": "GQ-001",
       "persona_id": "PERSONA-WCC-PROCUREMENT",
       "user_story": "As a procurement officer, I want to know whether a local payment code means the same thing as a CPV code so I can avoid misclassifying a notice.",
-      "question": "Does this WCC payment code correspond to CPV 12345678?",
+      "question": "Does a WCC payment code correspond to a CPV code just because their numbers look alike?",
       "gold_answer": "The graph must not infer that they correspond. A WCC payment or ledger code and a CPV code belong to different source schemes and may describe different things. Return the source-native code and scheme separately. A mapping can be shown only as a qualified, reviewed assertion with both versions, scope, relation and evidence; otherwise report it as unresolved.",
-      "must_show": ["The original WCC code and its local source, if present", "The CPV code and its source/version", "No equivalence assertion absent a reviewed mapping"],
-      "must_not_infer": ["String, label or number similarity establishes equivalence", "A payment category is a procurement notice classification"],
-      "sources": ["SRC-CPV"],
+      "must_show": [
+        "The original WCC code and its local source, if present",
+        "The CPV code and its source/version",
+        "No equivalence assertion absent a reviewed mapping"
+      ],
+      "must_not_infer": [
+        "String, label or number similarity establishes equivalence",
+        "A payment category is a procurement notice classification"
+      ],
+      "sources": [
+        "SRC-CPV"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -66,9 +103,19 @@
       "user_story": "As a procurement officer, I want to know when CPV is expected so I can interpret a notice in the correct legal and procedural context.",
       "question": "Must every WCC procurement record have a CPV code?",
       "gold_answer": "The available evidence supports CPV as required in relevant public procurement notices, subject to the notice type and applicable regime. It does not establish that every local purchase, payment, contract record or other procurement-related row must carry CPV. The graph should identify the record family and the applicable source rule, or say that applicability has not been established.",
-      "must_show": ["Record family", "Applicable notice rule and date/version where established", "An unresolved applicability state where notice type or regime is unknown"],
-      "must_not_infer": ["A universal CPV requirement for every spend or procurement record", "Missing CPV means the transaction or procurement did not happen"],
-      "sources": ["SRC-CPV", "SRC-UK-RULES"],
+      "must_show": [
+        "Record family",
+        "Applicable notice rule and date/version where established",
+        "An unresolved applicability state where notice type or regime is unknown"
+      ],
+      "must_not_infer": [
+        "A universal CPV requirement for every spend or procurement record",
+        "Missing CPV means the transaction or procurement did not happen"
+      ],
+      "sources": [
+        "SRC-CPV",
+        "SRC-UK-RULES"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -77,9 +124,19 @@
       "user_story": "As a spend analyst, I want to compare spend categories with awarded contracts without conflating transaction reporting and procurement notices.",
       "question": "Can I add WCC payments together with contract notices under the same CPV category?",
       "gold_answer": "Not on the evidence of a shared or similar code alone. A spend row and a contract notice are different record families and may have different boundaries, dates and classification purposes. Keep them separate. Any crosswalk must state its use, source evidence and denominator, and must not be presented as a direct aggregation unless the underlying records and mapping have been reviewed.",
-      "must_show": ["Separate record-family labels", "Native classifications and source provenance", "Mapping status and evaluation denominator if a crosswalk exists"],
-      "must_not_infer": ["Spend totals and contract values are interchangeable", "A local merchant or payment category is a CPV classification"],
-      "sources": ["SRC-LGTC", "SRC-CPV"],
+      "must_show": [
+        "Separate record-family labels",
+        "Native classifications and source provenance",
+        "Mapping status and evaluation denominator if a crosswalk exists"
+      ],
+      "must_not_infer": [
+        "Spend totals and contract values are interchangeable",
+        "A local merchant or payment category is a CPV classification"
+      ],
+      "sources": [
+        "SRC-LGTC",
+        "SRC-CPV"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -88,9 +145,20 @@
       "user_story": "As a data steward, I want to distinguish GDS LGAM material from a local model so users can see who owns a definition and whether it is current.",
       "question": "Is this Warwickshire local government data model the GDS LGAM model?",
       "gold_answer": "The graph cannot answer yes from a shared title, subject or similar fields. It should identify the GDS publication as evolving government material, pin its observed version and cite its source. A WCC or other local model must retain its own owner and provenance. Claim derivation from LGAM only when an explicit source or documented mapping supports it; otherwise report the relationship as unknown. The GDS page footer states OGL v3.0, but that does not establish ownership or rights for every local or third-party component.",
-      "must_show": ["Publisher and authority status for each model", "Exact version or snapshot and observation date", "Evidence for any asserted derivation", "OGL v3.0 claim scoped to the GDS publication and third-party caveat"],
-      "must_not_infer": ["A local model is GDS-authored because it resembles LGAM", "OGL on GDS material automatically covers local or embedded third-party material", "An evolving model is a mandatory national standard"],
-      "sources": ["SRC-LGAM"],
+      "must_show": [
+        "Publisher and authority status for each model",
+        "Exact version or snapshot and observation date",
+        "Evidence for any asserted derivation",
+        "OGL v3.0 claim scoped to the GDS publication and third-party caveat"
+      ],
+      "must_not_infer": [
+        "A local model is GDS-authored because it resembles LGAM",
+        "OGL on GDS material automatically covers local or embedded third-party material",
+        "An evolving model is a mandatory national standard"
+      ],
+      "sources": [
+        "SRC-LGAM"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -99,9 +167,21 @@
       "user_story": "As a transparency lead, I want to know whether the Code prescribes a merchant-category vocabulary or recommends one so I can label local choices honestly.",
       "question": "Does the Local Government Transparency Code prescribe the national merchant-category list we use?",
       "gold_answer": "The Code requires a merchant category field but does not prescribe a single national controlled list. It recommends SeRCOP. The graph should distinguish the Code requirement, the recommendation and the local authority's own list. It must not label a local list as a national list or treat SeRCOP as a mandatory controlled vocabulary on this evidence.",
-      "must_show": ["England scope of the Code", "Merchant category field requirement", "SeRCOP described as recommended by the Code", "Local list owner/version if a local list is present"],
-      "must_not_infer": ["The Code mandates a particular merchant-category list", "SeRCOP is normative for this profile", "A merchant category is the same as a CPV code"],
-      "sources": ["SRC-LGTC", "SRC-SERCOP"],
+      "must_show": [
+        "England scope of the Code",
+        "Merchant category field requirement",
+        "SeRCOP described as recommended by the Code",
+        "Local list owner/version if a local list is present"
+      ],
+      "must_not_infer": [
+        "The Code mandates a particular merchant-category list",
+        "SeRCOP is normative for this profile",
+        "A merchant category is the same as a CPV code"
+      ],
+      "sources": [
+        "SRC-LGTC",
+        "SRC-SERCOP"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -110,9 +190,19 @@
       "user_story": "As a licensing adviser, I want to know which OCDS codelists can be reused and which need separate rights checks before a build.",
       "question": "Can we copy every codelist found in OCDS 1.1.5 into our procurement graph?",
       "gold_answer": "No blanket permission follows from finding a list in an OCDS directory. The versioned directory observed on 26 December 2026 contained 19 CSV files and 442 rows. OCDS schema codelists are Apache 2.0 under OCDS governance; externally sourced lists and extensions need separate rights care. The graph should record which artefact and version a term came from and keep unresolved rights blocked from copying or redistribution.",
-      "must_show": ["OCDS version and exact codelist artefact", "Schema codelist versus externally sourced list or extension", "Rights status and attribution requirements"],
-      "must_not_infer": ["Every list in the directory has identical provenance or rights", "Apache 2.0 applies to third-party terms merely because they appear in an OCDS release"],
-      "sources": ["SRC-OCDS", "SRC-OCDS-LICENSE"],
+      "must_show": [
+        "OCDS version and exact codelist artefact",
+        "Schema codelist versus externally sourced list or extension",
+        "Rights status and attribution requirements"
+      ],
+      "must_not_infer": [
+        "Every list in the directory has identical provenance or rights",
+        "Apache 2.0 applies to third-party terms merely because they appear in an OCDS release"
+      ],
+      "sources": [
+        "SRC-OCDS",
+        "SRC-OCDS-LICENSE"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -121,9 +211,19 @@
       "user_story": "As a licensing adviser, I want an eForms rights answer at component level so the team does not mistake a repository release for a uniform licence grant.",
       "question": "May we ingest and redistribute all terms from eForms SDK 1.16.1?",
       "gold_answer": "The current evidence says rights are mixed across eForms SDK artefacts, so the graph must not answer yes for the whole SDK. Pin version 1.16.1, identify each planned artefact, inspect its applicable licence and third-party terms, and record a separate decision for each intended operation. Until then, keep the full-term ingestion and redistribution decision unresolved and blocked.",
-      "must_show": ["SDK version 1.16.1", "Component-level rights status", "Planned operation: copy, transform, index or redistribute", "Unresolved state until artefact-level review"],
-      "must_not_infer": ["One repository-level or neighbouring-file licence governs every SDK artefact", "Public access means permission to redistribute"],
-      "sources": ["SRC-EFORMS"],
+      "must_show": [
+        "SDK version 1.16.1",
+        "Component-level rights status",
+        "Planned operation: copy, transform, index or redistribute",
+        "Unresolved state until artefact-level review"
+      ],
+      "must_not_infer": [
+        "One repository-level or neighbouring-file licence governs every SDK artefact",
+        "Public access means permission to redistribute"
+      ],
+      "sources": [
+        "SRC-EFORMS"
+      ],
       "evaluation_status": "candidate"
     },
     {
@@ -132,9 +232,42 @@
       "user_story": "As a resident researcher, I want to know whether the returned records prove that Warwickshire had no other relevant procurement so I do not mistake a partial dataset for a complete one.",
       "question": "There are no matching records in this result. Does that mean WCC made no such purchases?",
       "gold_answer": "No. An empty result only describes the declared snapshot and query. The graph should show its source, time period, authority coverage, record families, exclusions and known gaps. If those boundaries or denominators are unknown, say so. Do not infer that no purchase occurred from absence in an unverified or partial dataset.",
-      "must_show": ["Snapshot identity and date range", "Source and authority coverage", "Record-family boundaries and exclusions", "Unknown or partial coverage state"],
-      "must_not_infer": ["No matching record means no procurement or spend occurred", "A successful query proves national or authority-wide completeness"],
-      "sources": ["SRC-LGTC", "SRC-CPV"],
+      "must_show": [
+        "Snapshot identity and date range",
+        "Source and authority coverage",
+        "Record-family boundaries and exclusions",
+        "Unknown or partial coverage state"
+      ],
+      "must_not_infer": [
+        "No matching record means no procurement or spend occurred",
+        "A successful query proves national or authority-wide completeness"
+      ],
+      "sources": [
+        "SRC-LGTC",
+        "SRC-CPV"
+      ],
+      "evaluation_status": "candidate"
+    },
+    {
+      "id": "GQ-009",
+      "persona_id": "PERSONA-DATA-STEWARD",
+      "user_story": "As a WCC data steward evaluating the fork, I want to know whether its notice ingestion paths use the same LGAM rules before I trust comparisons across refreshes.",
+      "question": "Do the three fork FTS import and refresh paths use the same LGAM classifier?",
+      "gold_answer": "The pinned code does not use identical rule tables. A static audit finds 46 rule keys in fetch_contracts.php, 34 in import_fts.php and 32 in refresh_fts.php. All three use the same six CPV divisions as a gate, but different rule sets and regular expressions do not prove identical outcomes. Test the same fixed notice fixture through each path and keep the resulting classification as a derived local assertion, not a CPV-to-LGAM equivalence.",
+      "must_show": [
+        "Pinned commit and the three source paths",
+        "Static rule-key counts and the shared six CPV gate divisions",
+        "A remaining fixture-based behaviour check"
+      ],
+      "must_not_infer": [
+        "A shared CPV gate makes classifier behaviour identical",
+        "A regex-derived local label is an official GDS LGAM or CPV mapping"
+      ],
+      "sources": [
+        "SRC-LGTS-FETCH",
+        "SRC-LGTS-IMPORT",
+        "SRC-LGTS-REFRESH"
+      ],
       "evaluation_status": "candidate"
     }
   ],
@@ -165,7 +298,7 @@
     },
     {
       "id": "SRC-LGAM",
-      "title": "GDS Local Government Association Model (LGAM) collection",
+      "title": "GDS Local Government Architecture Model (LGAM) collection",
       "url": "https://www.gov.uk/government/collections/local-government-association-model",
       "scope_note": "Evolving GDS material; page footer states OGL v3.0. Check the exact version and embedded third-party material."
     },
@@ -186,6 +319,24 @@
       "title": "eForms SDK 1.16.1",
       "url": "https://github.com/OP-TED/eForms-SDK/releases/tag/1.16.1",
       "scope_note": "Rights are mixed across artefacts; identify and review the exact file and planned operation before reuse."
+    },
+    {
+      "id": "SRC-LGTS-FETCH",
+      "title": "Pinned fork FTS fetch classifier",
+      "url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/fetch_contracts.php",
+      "scope_note": "Pinned fork code for static rule-table comparison; no PHP was executed and actual notice outcomes are not established."
+    },
+    {
+      "id": "SRC-LGTS-IMPORT",
+      "title": "Pinned fork FTS import classifier",
+      "url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/import_fts.php",
+      "scope_note": "Pinned fork code for static rule-table comparison; no PHP was executed and actual notice outcomes are not established."
+    },
+    {
+      "id": "SRC-LGTS-REFRESH",
+      "title": "Pinned fork FTS refresh classifier",
+      "url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/refresh_fts.php",
+      "scope_note": "Pinned fork code for static rule-table comparison; no PHP was executed and actual notice outcomes are not established."
     }
   ]
 }

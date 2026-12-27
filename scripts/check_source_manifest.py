@@ -79,8 +79,8 @@ def main() -> None:
         fail("eForms snapshot must remain metadata and licence only")
     if counts.get("gds-lgam-2026-12-26") != 1:
         fail("LGAM snapshot must contain one dated HTML page")
-    if counts.get("lgts-fork-2bada8b") != 3:
-        fail("fork snapshot must contain only the reviewed two source files and licence")
+    if counts.get("lgts-fork-2bada8b") != 7:
+        fail("fork snapshot must contain the reviewed six source files and licence")
 
     ocds_rows = 0
     for path in (SOURCE / "ocds/1.1.5/codelists").glob("*.csv"):

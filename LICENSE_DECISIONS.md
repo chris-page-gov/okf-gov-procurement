@@ -28,7 +28,7 @@ semantic release.
 | eForms SDK 1.16.1 | 273 list metadata entries only; no `.gc` component lists | SDK root CC BY 4.0; review each component's source and rights before importing terms. |
 | ePO 5.2.0 | Pinned implementation tree and 42 Turtle modules under EUPL 1.2 | Retain [upstream notice](source/epo/5.2.0/LICENSE-EUPL-1.2); no claim of UK authority. |
 | GDS Local LGAM | Dated page snapshot and 100 extracted concepts under OGL v3.0 | [Page footer](https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html); model is evolving. |
-| LG Transparency Spend fork | Two pinned source files and 177 extracted local concepts under MIT | [MIT notice](source/lgts/2bada8b/LICENSE-MIT); source lineage and equivalence still need review. |
+| LG Transparency Spend fork | Six pinned source/schema/seed files and 177 extracted local concepts under MIT | [MIT notice](source/lgts/2bada8b/LICENSE-MIT); source lineage and equivalence still need review. |
 | CPV, CPC, UNSPSC, GPC and further external lists | Catalogue-only pending component rights and exact release | See [vocabulary register](docs/research/vocabulary-register.md). |
 
 No repository-wide licence is asserted for newly authored research prose or

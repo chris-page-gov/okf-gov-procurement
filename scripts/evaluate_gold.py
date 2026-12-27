@@ -16,6 +16,8 @@ import sys
 from rdflib import Dataset, Graph, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
+from audit_fork_classifiers import report as fork_classifier_report
+
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH_PATH = ROOT / "bundle/graph.nq"
@@ -67,8 +69,8 @@ def run_checks() -> dict:
                 linked_endpoints += 1
             elif str(endpoint).startswith(BASE + "field-candidate/"):
                 unresolved_field_endpoints.add(endpoint)
-                if "candidate" not in str(one(mapping, O.status)).casefold():
-                    raise ValueError(f"unresolved field endpoint is not labelled candidate: {mapping}")
+                if not any(word in str(one(mapping, O.status)).casefold() for word in ("candidate", "unverified", "unmapped")):
+                    raise ValueError(f"unresolved field endpoint lacks a review status: {mapping}")
             else:
                 raise ValueError(f"mapping endpoint has no graph description: {endpoint}")
         if not objects(mapping, DCTERMS.source):
@@ -161,6 +163,25 @@ def run_checks() -> dict:
                               "no eForms component term nodes are imported"],
                    "human_review": "Review the exact eForms component files, licences and third-party terms for each intended reuse operation."})
 
+    # GQ-009: compare the pinned code paths statically, without executing PHP.
+    fork_audit = fork_classifier_report()
+    audit_bytes = (json.dumps(fork_audit, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    if (ROOT / "bundle/fork-classifier-audit.json").read_bytes() != audit_bytes:
+        raise ValueError("fork classifier audit report is stale")
+    rule_counts = {name: row["rule_key_count"] for name, row in fork_audit["classification_paths"].items()}
+    if rule_counts != {"fetch_contracts.php": 46, "import_fts.php": 34, "refresh_fts.php": 32}:
+        raise ValueError(f"fork FTS classifier rule counts changed: {rule_counts}")
+    if fork_audit["all_rule_key_sets_identical"]:
+        raise ValueError("fork FTS classifier rule-key sets unexpectedly became identical")
+    gates = {tuple(row["cpv_divisions_used_as_gate"]) for row in fork_audit["classification_paths"].values()}
+    if gates != {("30", "32", "48", "64", "72", "73")}:
+        raise ValueError("fork FTS classifier CPV gates changed")
+    checks.append({"question_id": "GQ-009", "status": "machine_pass",
+                   "checks": ["three pinned PHP rule tables contain 46, 34 and 32 distinct keys",
+                              "all three have the same six CPV division gates",
+                              "rule-key sets differ; source files are hash checked and never executed"],
+                   "human_review": "Run a fixed notice fixture through each real import/refresh path before claiming behavioural differences or parity."})
+
     selected = {row["question_id"] for row in checks}
     all_ids = [row["id"] for row in gold["gold_questions"]]
     if len(all_ids) != len(set(all_ids)) or not selected <= set(all_ids):
@@ -171,6 +192,7 @@ def run_checks() -> dict:
         "status": "machine-structural-checks-passed",
         "graph_sha256": sha256(GRAPH_PATH),
         "gold_questions_sha256": sha256(GOLD_PATH),
+        "fork_audit_sha256": sha256(ROOT / "bundle/fork-classifier-audit.json"),
         "gold_schema": gold["schema"],
         "question_coverage": {"total": len(all_ids), "machine_checked": len(selected),
                               "human_review_only": len(human_only),

@@ -93,7 +93,7 @@ def main() -> None:
         "eforms-sdk-1.16.1-metadata": 2,
         "epo-5.2.0": 100,
         "gds-lgam-2026-12-26": 1,
-        "lgts-fork-2bada8b": 3,
+        "lgts-fork-2bada8b": 7,
     }
     for group_id, count in expected_files.items():
         files = groups[group_id]["files"]

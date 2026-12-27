@@ -7,33 +7,36 @@
       "source_ref": "cpv-main-2008",
       "target_ref": "uk-fts-notice-enums#notice-subject-matter-cpv",
       "relation": "used-as-classification-in",
-      "status": "candidate; notice applicability and production field name require verification",
+      "status": "evidenced in FTS UK notices release 7 guidance; current production schema and UK1 path unverified",
       "evidence_urls": [
         "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv",
         "https://www.find-tender.service.gov.uk/Developers/Documentation",
-        "https://www.gov.uk/government/publications/the-official-procurement-act-2023-e-learning/module-1-scope-definitions-and-general-principles"
+        "https://www.gov.uk/government/publications/the-official-procurement-act-2023-e-learning/module-1-scope-definitions-and-general-principles",
+        "https://www-tpp.find-tender.service.gov.uk/Notice/Attachment/A-1344#page=34",
+        "https://www.legislation.gov.uk/uksi/2024/692/regulation/14"
       ],
-      "rationale": "CPV is the procurement subject-matter classification used in relevant UK public procurement notices. This is a field-use relationship, not a term-by-term mapping. FTS notice applicability varies by regime and notice type; the current production schema is not pinned in the register, so no exact FTS property path is asserted.",
-      "scope": "UK FTS procurement notice subject matter; applicability depends on notice and regime.",
-      "review_required": "UK procurement and FTS schema specialist to pin the current production schema, field path, permitted CPV formats and notice applicability.",
+      "rationale": "FTS release 7 guidance places CPV classifications in tender/items/additionalClassifications for UK2, UK3, UK4, UK13 and UK15, and awards/items/additionalClassifications for UK5, UK6 and UK7, with scheme=CPV. This is a dated field-use relationship, not a term-level mapping or proof of the current production path. Procurement Regulations 2024 require relevant CPV codes for contract subject matter where known, including UK1, but the reviewed release-7 technical guide predates UK1.",
+      "scope": "FTS release-7 notice paths as listed; UK1 legal applicability without a pinned current technical path.",
+      "review_required": "FTS schema and procurement specialist to pin the current XSD/OpenAPI, confirm notice type and field applicability including UK1, and verify code formats.",
       "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
-      "target_version": "Current production schema and notice release not pinned"
+      "target_version": "FTS UK notices release 7 guidance (31 July 2024); current production submission schema not pinned"
     },
     {
       "id": "CW-CPV-FTS-SUPPLEMENT",
       "source_ref": "cpv-supplement-2008",
-      "target_ref": "uk-fts-notice-enums#supplementary-cpv-field",
-      "relation": "used-as-supplementary-classification-in",
-      "status": "candidate; availability, field name and notice applicability require verification",
+      "target_ref": "uk-fts-notice-enums",
+      "relation": "no-mapping-asserted",
+      "status": "unmapped; no FTS CPVS field identified in reviewed release-7 guidance",
       "evidence_urls": [
         "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl",
-        "https://www.find-tender.service.gov.uk/Developers/Documentation"
+        "https://www.find-tender.service.gov.uk/Developers/Documentation",
+        "https://www-tpp.find-tender.service.gov.uk/Notice/Attachment/A-1344#page=34"
       ],
-      "rationale": "CPV supplementary codes add qualitative detail to a main CPV classification. This assertion records a candidate relationship to any corresponding FTS supplementary-code field only; the current FTS production schema is not pinned, so no field path or universal notice use is claimed.",
-      "scope": "Potential supplementary CPV field in UK FTS notices; distinct from the main CPV subject classification.",
-      "review_required": "UK procurement and FTS schema specialist to confirm whether the live schema exposes supplementary CPV codes, exact property path, syntax and notice applicability.",
+      "rationale": "OCDS names CPVS as a supplementary CPV scheme, but the reviewed FTS release-7 guidance specifies scheme=CPV and main CPV IDs. No CPVS field or acceptance rule was identified there. This records the evidence gap, not a claim that every current FTS path rejects CPVS.",
+      "scope": "Reviewed FTS release-7 guidance only; current production submission schema remains unpinned.",
+      "review_required": "FTS schema specialist to inspect the current XSD/OpenAPI and live notice rules for supplementary CPV support before asserting a field relationship.",
       "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
-      "target_version": "Current production schema and notice release not pinned"
+      "target_version": "FTS UK notices release 7 guidance; current production submission schema not pinned"
     },
     {
       "id": "CW-CPV-MAIN-OCDS",

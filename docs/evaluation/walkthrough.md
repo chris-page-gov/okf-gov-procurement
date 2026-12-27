@@ -1,4 +1,4 @@
-# Walk through three decisions
+# Walk through four decisions
 
 This illustrated walkthrough uses the [candidate Gold questions](gold-questions.json)
 to show how a reviewer should challenge the graph. It is a research exercise,
@@ -10,7 +10,7 @@ task successfully. Each answer points to a source or an explicit gap.
 **Persona:** WCC spending data analyst. **Story:** I want to compare published
 supplier payments with procurement notices without presenting a misleading
 technology-spend total. **Gold question:** [GQ-001](gold-questions.json),
-“Does this WCC payment code correspond to CPV 12345678?”
+“Does a WCC payment code correspond to a CPV code just because their numbers look alike?”
 
 ```mermaid
 flowchart LR
@@ -88,6 +88,29 @@ contributes list metadata, with no `.gc` term files. Read the
 **Code check:** The source manifest check rejects a currency CSV or eForms
 term file in the snapshot. The graph check requires metadata-only status and
 zero currency and eForms term nodes.
+
+## 4. Test whether the fork's classifiers agree
+
+**Persona:** WCC data steward. **Story:** I need to know whether the same
+notice can receive comparable labels after different import and refresh
+paths. **Gold question:** [GQ-009](gold-questions.json), “Do the three fork FTS
+paths use the same LGAM classifier?”
+
+```mermaid
+flowchart LR
+    N[One fixed notice fixture] --> F[Fetch: 46 rule keys]
+    N --> I[Import: 34 rule keys]
+    N --> R[Refresh: 32 rule keys]
+    F --> C[Compare outputs and first matches]
+    I --> C
+    R --> C
+```
+
+**Gold answer:** The pinned tables differ, even though all three use the same
+six CPV divisions as a gate. The [static audit](../research/fork-code-audit.md)
+checks their source hashes and structure without executing PHP. It does not
+show how a particular notice will be labelled. Use a permitted, frozen notice
+fixture to test all three paths before drawing an operational conclusion.
 
 ## Evaluate with people
 

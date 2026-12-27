@@ -1,6 +1,6 @@
 # Candidate procurement vocabulary register
 
-**As of:** 26 December 2026
+**As of:** 27 December 2026
 **Branch:** `research/procurement-domain-profile`
 **Machine register:** [vocabulary-register.json](vocabulary-register.json)
 
@@ -14,7 +14,7 @@ The source URLs point to official or primary publisher pages where identified. T
 
 ## Candidate coverage
 
-The 37 records include:
+The 52 records include:
 
 - CPV main and supplementary vocabularies, both identified as the 2008 edition;
 - UK Find a Tender Service notice enums, with the current package still to pin, and OCDS 1.1.5 codelists;
@@ -24,6 +24,8 @@ The 37 records include:
 - UN CPC 2.1, NAICS 2022, UNSPSC and GS1 GPC;
 - Canada’s GSIN; historical Russian OKDP and OKPD; Mexico’s CUCOP; US PSC; the customs HS classification; UN/CEFACT Recommendation 20, QUDT and ISO 4217, all recorded as external references from OCDS rather than UK adoption claims;
 - UK local-government ProClass, plus international ECLASS, ETIM, COFOG and NIGP. ProClass is discussed in [LGA 2025 transparency guidance](https://www.local.gov.uk/sites/default/files/documents/Updated%20guidance%202025%20-%20publishing%20spending%20and%20procurement%20information%20-%20final%20for%20publishing.pdf); none is asserted to be used by WCC. COFOG classifies government functions rather than procured products;
+- LGA publication schema guidance and its separately described ProClass-to-CPV mapping resource, the historical Cabinet Office Common Areas of Spend procurement definition, WCC's In-Tend supplier-alert classification field and a WCC-hosted historical ProClass C17.1 reference. The historical WCC document does not establish current adoption;
+- six named EU eProcurement authority lists, the OCDS bids extension, UBL 2.3, OpenPeppol eDelivery code lists and the OCDS-for-eForms profile, all retained as catalogue-only pending exact component/version/rights checks;
 - WTO GPA 2012 coverage schedules, Scotland PCS/OCDS, Sell2Wales and eTendersNI;
 - WCC's local supplier-payment code fields and its December 2025 pipeline, recorded as source surfaces rather than national code lists.
 
@@ -31,7 +33,7 @@ The `fork-*` records point at the reviewed `lg-transparency-spend` commit `2bada
 
 ## Reconciliation
 
-The JSON declares 37 records and 37 unique IDs. Import states are 31 `none`, 1 `partial`, 4 `full` and 1 `metadata-only`. Applicability counts are 1 normative, 11 source-native, 2 projection and 23 reference-only. Fifteen records have an explicit unresolved release/version flag under the register's text rule; the count is a triage signal. Five records have a clear top-level reuse licence with attribution or notice conditions; 32 still need source-specific rights work. A cleared source-family licence is not permission to copy every externally sourced term it references. In particular, the 302-row ISO 4217 currency collection is excluded; the graph retains its catalogue record and observed count.
+The JSON declares 52 records and 52 unique IDs. Import states are 46 `none`, 1 `partial`, 4 `full` and 1 `metadata-only`. Applicability counts are 1 normative, 12 source-native, 2 projection and 37 reference-only. Seventeen records have an explicit unresolved release/version flag under the register's text rule; the count is a triage signal. Five records have a clear top-level reuse licence with attribution or notice conditions; 47 still need source-specific rights work. A cleared source-family licence is not permission to copy every externally sourced term it references. In particular, the 302-row ISO 4217 currency collection is excluded; the graph retains its catalogue record and observed count.
 
 For each further import, verify the exact authoritative release and asset, preserve source-native identifiers and language, record licence evidence and retrieval date, then review the relevance to the target procurement/spend question. The [candidate crosswalk](crosswalk.md) records direction, scope, evidence and outstanding review. It does not publish direct SKOS equivalence triples.
 

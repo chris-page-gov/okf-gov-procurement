@@ -6,8 +6,8 @@ The machine-readable assertions are in [crosswalk.json](crosswalk.json). Each as
 
 | Assertion | Relationship | Status and boundary |
 | --- | --- | --- |
-| `CW-CPV-FTS-MAIN` | CPV main vocabulary → UK FTS notice subject matter | Relevant notices use CPV, but the FTS production schema and exact property path are not pinned. This is field use, not term mapping. |
-| `CW-CPV-FTS-SUPPLEMENT` | CPV supplementary vocabulary → possible FTS supplementary field | Candidate only. Confirm that the live FTS schema exposes this field and in which notices. |
+| `CW-CPV-FTS-MAIN` | CPV main vocabulary → UK FTS notice subject matter | The dated release-7 guidance identifies `tender/items/additionalClassifications` and `awards/items/additionalClassifications` for specified notice types, with `scheme=CPV`. Current production schema and UK1 path need verification. This is field use, not term mapping. |
+| `CW-CPV-FTS-SUPPLEMENT` | CPV supplementary vocabulary → FTS | Explicitly unmapped: the reviewed release-7 guide did not identify a CPVS field or rule. Check the current production schema before asserting support. |
 | `CW-CPV-MAIN-OCDS` | CPV main vocabulary → OCDS `itemClassificationScheme/CPV` | Scheme-level identifier relationship. It does not map individual codes. |
 | `CW-CPV-SUPP-OCDS` | CPV supplementary vocabulary → OCDS `itemClassificationScheme/CPVS` | Scheme-level identifier relationship, kept distinct from main CPV. |
 | `CW-CPV-EFORMS-SDK` | CPV → eForms SDK `cpv` codelist reference | The pinned SDK metadata identifies `cpv` / `cpv.gc`; this does not establish term-level mappings or blanket rights. |
@@ -25,6 +25,6 @@ The machine-readable assertions are in [crosswalk.json](crosswalk.json). Each as
 
 ## Evidence and review limits
 
-The CPV scheme-level assertions are supported by the register’s CPV source records and the versioned OCDS 1.1.5 `itemClassificationScheme` codelist. The eForms assertion is limited to the `cpv` codelist metadata in SDK 1.16.1. UK FTS assertions are deliberately provisional because the register says its current production schema and notice release are not pinned. The LGAM comparison uses the dated 26 December 2026 GDS page snapshot and the fork commit in the register; same wording is not enough to establish a formal mapping. WCC account and cost code semantics remain local and version-unresolved. ePO and OCDS need concept-by-concept review before any lifecycle mapping is proposed.
+The CPV scheme-level assertions are supported by the register’s CPV source records and the versioned OCDS 1.1.5 `itemClassificationScheme` codelist. The eForms assertion is limited to the `cpv` codelist metadata in SDK 1.16.1. The [official FTS release-7 guide](https://www-tpp.find-tender.service.gov.uk/Notice/Attachment/A-1344#page=34) supports the dated main-CPV field path, while [Procurement Regulations 2024 regulation 14](https://www.legislation.gov.uk/uksi/2024/692/regulation/14) provides the legal subject-matter context. Neither source pins the current production submission schema or proves CPVS support. The LGAM comparison uses the dated 26 December 2026 GDS page snapshot and the fork commit in the register; same wording is not enough to establish a formal mapping. WCC account and cost code semantics remain local and version-unresolved. ePO and OCDS need concept-by-concept review before any lifecycle mapping is proposed.
 
 Required reviewers are named per assertion. In particular, validate live FTS fields and notice rules, ask the LGAM steward and fork maintainer to compare the Booking concepts, and have ePO/OCDS semantic reviewers assess any proposed lifecycle concepts. Until then, candidate links must remain visibly provisional.

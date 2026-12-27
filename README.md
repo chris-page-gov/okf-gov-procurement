@@ -15,10 +15,10 @@ records the next decisions.
 
 - [Need assessment](docs/research/assessment.md): UK policy, international work,
   WCC relevance and evidence limits, including the observed LinkedIn discussion.
-- [Vocabulary register](docs/research/vocabulary-register.md): 37 candidate
+- [Vocabulary register](docs/research/vocabulary-register.md): 52 candidate
   records with version, role, rights and import state. It is a dated research
   boundary, not a census of every international code set.
-- [Source and rights boundary](source/README.md): 124 pinned source files from
+- [Source and rights boundary](source/README.md): 128 pinned source files from
   five families. The graph admits licensed material and records excluded terms.
 - [Candidate crosswalk](docs/research/crosswalk.md): eight qualified assertions,
   with a [coverage matrix](docs/research/crosswalk-coverage.md) for every
@@ -30,6 +30,8 @@ records the next decisions.
   for testing decisions and prohibited inferences, with an
   [illustrated walkthrough](docs/evaluation/walkthrough.md) and
   [machine report](bundle/evaluation.json), awaiting practitioner review.
+- [Static fork code audit](docs/research/fork-code-audit.md): compares three
+  pinned FTS classification paths and records their differing rule tables.
 - [Domain profile](domain-profile/README.md): draft adoption and release
   questions, with no owner or expert approval recorded.
 
@@ -42,6 +44,7 @@ From the repository root, run:
 uv run --locked python scripts/check_source_manifest.py
 uv run --locked python scripts/build_graph.py --check
 uv run --locked python scripts/check_graph.py
+uv run --locked python scripts/audit_fork_classifiers.py --check
 uv run --locked python scripts/evaluate_gold.py --check
 ```
 

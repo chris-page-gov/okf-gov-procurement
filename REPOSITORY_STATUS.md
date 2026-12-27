@@ -32,3 +32,10 @@ The ISO 4217 currency collection, CPV terms, eForms component lists and other
 unlicensed external sets remain catalogue-only. Confirm rights, attribution,
 versions and assets before importing their full term lists. The
 [licensing decisions](LICENSE_DECISIONS.md) describe the current boundary.
+
+## CODE-01 — Test classifier parity in the fork
+
+The [static audit](docs/research/fork-code-audit.md) found different local
+LGAM rule tables in three FTS ingestion paths. Freeze a permitted notice
+fixture, run all three paths in isolation and compare outputs and first-match
+evidence. Static code differences alone do not establish production impact.

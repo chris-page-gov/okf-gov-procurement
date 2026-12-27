@@ -657,9 +657,33 @@
           "sha256": "7bc05c22a5f880fc905e063366631ca23d23e33505635a973970464619e87fcb"
         },
         {
+          "path": "source/lgts/2bada8b/fetch_contracts.php",
+          "bytes": 47942,
+          "sha256": "cbcbe2bb0935d3eb6e06d28cd1e8b3e100dcadb554e27de3aed7b8629ab30bb1",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/fetch_contracts.php"
+        },
+        {
+          "path": "source/lgts/2bada8b/import_fts.php",
+          "bytes": 14822,
+          "sha256": "b46363a9a3abb97566af8e0df9fed049347f084bc27e65b0c0da6daa648ed263",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/import_fts.php"
+        },
+        {
           "path": "source/lgts/2bada8b/lgam_classify.php",
           "bytes": 28031,
           "sha256": "d7507ca185e7b9a350d979214b38e7a9f9c538aaf3e02dba68be363dc94fb45e"
+        },
+        {
+          "path": "source/lgts/2bada8b/refresh_fts.php",
+          "bytes": 17546,
+          "sha256": "fad809f3cede801b9bb95def5094109c1b5aaa32312013559fe9de73b9d15dcc",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/refresh_fts.php"
+        },
+        {
+          "path": "source/lgts/2bada8b/schema.sql",
+          "bytes": 29723,
+          "sha256": "67782e34d28f1285c1a2ad0815eb2f5393b792626aae7ca2f210e6af25822a5f",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/db/schema.sql"
         }
       ]
     }

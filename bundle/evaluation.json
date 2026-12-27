@@ -39,18 +39,29 @@
       "human_review": "Review the exact eForms component files, licences and third-party terms for each intended reuse operation.",
       "question_id": "GQ-007",
       "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "three pinned PHP rule tables contain 46, 34 and 32 distinct keys",
+        "all three have the same six CPV division gates",
+        "rule-key sets differ; source files are hash checked and never executed"
+      ],
+      "human_review": "Run a fixed notice fixture through each real import/refresh path before claiming behavioural differences or parity.",
+      "question_id": "GQ-009",
+      "status": "machine_pass"
     }
   ],
+  "fork_audit_sha256": "8fa2a991e34b3de66bfc52a0545d8a4668b07adc0e83964f60690d4ddfba06e3",
   "global_invariants": {
     "all_mapping_assertions_have_source_links": true,
-    "described_mapping_endpoints": 14,
-    "explicit_unresolved_field_candidates": 2,
+    "described_mapping_endpoints": 15,
+    "explicit_unresolved_field_candidates": 1,
     "mapping_assertions": 8,
-    "nquads": 39483
+    "nquads": 39706
   },
-  "gold_questions_sha256": "0d60ff2fa41d6e222a4e1102cfa345032f60cb22f3c9832ad188fd9d3df27337",
+  "gold_questions_sha256": "cebcdf45aa799246af3940b50d82edf1efeaad0a6e2a97673dc4cbef3bca22c6",
   "gold_schema": "okf-procurement-gold-questions.v1",
-  "graph_sha256": "6d4775ad3e89b78d88b3dc8ea2cd8cc3de8853d11eee9230c67836523e24d382",
+  "graph_sha256": "fd7e4e413de0e5c0d441045b88af9237aa311738e6c9bd25c8034267dd773016",
   "limitations": [
     "These checks validate graph structure and explicit safeguards only.",
     "They do not establish policy correctness, legal applicability, source completeness, rights permission or user utility.",
@@ -64,8 +75,8 @@
       "GQ-005",
       "GQ-008"
     ],
-    "machine_checked": 4,
-    "total": 8
+    "machine_checked": 5,
+    "total": 9
   },
   "schema": "okf-procurement-gold-evaluation.v1",
   "status": "machine-structural-checks-passed"

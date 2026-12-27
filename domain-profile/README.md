@@ -31,4 +31,4 @@ uv run --locked python scripts/check_domain_profile.py \
   --repository-root ../okf-gov-procurement
 ```
 
-Run from an `okf-explorer` checkout at `e106cefedb8568c709c1de840ef7a08a34f8abb7`, with the repositories as siblings. Result on 26 December 2026: `domain profile validation passed`; canonical SHA-256 `fa5d2b0dc6bde669a0965e4e31989b9c7fe86434bbc747e15272ace2ec6ef90f`. This verifies schema, declared cross-references, profile consistency and JSON/YAML equivalence. It does not independently verify the cited source contents, rights, procurement interpretation, corpus coverage, actual-consumer journeys or expert approval.
+Run from an `okf-explorer` checkout at `e106cefedb8568c709c1de840ef7a08a34f8abb7`, with the repositories as siblings. Result on 27 December 2026: `domain profile validation passed`; canonical SHA-256 `cacef0032930c33c57be236754d6ccd9a098a13675c70c99280c2f991517dc91`. This verifies schema, declared cross-references, profile consistency and JSON/YAML equivalence. It does not independently verify the cited source contents, rights, procurement interpretation, corpus coverage, actual-consumer journeys or expert approval.

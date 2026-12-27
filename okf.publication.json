@@ -1,6 +1,6 @@
 {
   "schema": "okf-repository-publication-contract.v1",
-  "modified": "2026-12-26",
+  "modified": "2026-12-27",
   "locale": "en-GB",
   "time_zone": "Europe/London",
   "repository": {
@@ -246,7 +246,7 @@
     {
       "id": "lgts-fork-2bada8b",
       "label": "LG Transparency Spend local classification snapshot",
-      "description": "Two selected files from the pinned LG Transparency Spend fork, retained as a local analytical classification with provenance.",
+      "description": "Six selected code, schema and seed files from the pinned fork, retained as local analytical source material with provenance.",
       "kind": "mixed",
       "paths": [
         "source/lgts/2bada8b/**"
@@ -279,7 +279,7 @@
       },
       "sensitivity": {
         "status": "public-no-personal-data",
-        "assessment": "Selected code/seed files only; no WCC transaction rows are included."
+        "assessment": "Selected public code, schema and seed files only; no WCC transaction rows are included."
       },
       "extraction": {
         "mode": "deterministic-local",
@@ -287,7 +287,9 @@
         "command_ids": [
           "check-source-manifest",
           "build-graph",
-          "check-graph"
+          "check-graph",
+          "audit-fork-classifiers",
+          "check-fork-classifiers"
         ],
         "limitations": [
           "PHP and SQL are parsed as source material, not executed."
@@ -393,6 +395,10 @@
       {
         "path": "generated/README.md",
         "role": "documentation"
+      },
+      {
+        "path": "scripts/audit_fork_classifiers.py",
+        "role": "test"
       }
     ],
     "generated": [
@@ -446,6 +452,19 @@
         "check_command_ids": [
           "check-gold"
         ]
+      },
+      {
+        "path": "bundle/fork-classifier-audit.json",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "audit-fork-classifiers"
+        ],
+        "check_command_ids": [
+          "check-fork-classifiers",
+          "check-gold"
+        ]
       }
     ]
   },
@@ -454,10 +473,13 @@
       "id": "source",
       "depends_on": [],
       "paths": [
-        "source/**"
+        "source/**",
+        "scripts/audit_fork_classifiers.py"
       ],
       "command_ids": [
-        "check-source-manifest"
+        "check-source-manifest",
+        "audit-fork-classifiers",
+        "check-fork-classifiers"
       ]
     },
     {
@@ -472,7 +494,9 @@
         "bundle/graph.nq",
         "bundle/manifest.json",
         "scripts/evaluate_gold.py",
-        "bundle/evaluation.json"
+        "bundle/evaluation.json",
+        "scripts/audit_fork_classifiers.py",
+        "bundle/fork-classifier-audit.json"
       ],
       "command_ids": [
         "build-graph",
@@ -480,7 +504,9 @@
         "check-graph",
         "check-source-manifest",
         "evaluate-gold",
-        "check-gold"
+        "check-gold",
+        "audit-fork-classifiers",
+        "check-fork-classifiers"
       ]
     },
     {
@@ -503,14 +529,17 @@
         "scripts/**",
         "bundle/evaluation.json",
         "LICENSE_DECISIONS.md",
-        "LICENSE-CODE.md"
+        "LICENSE-CODE.md",
+        "bundle/fork-classifier-audit.json",
+        "scripts/audit_fork_classifiers.py"
       ],
       "command_ids": [
         "check-source-manifest",
         "check-build",
         "check-graph",
         "check-docs",
-        "check-gold"
+        "check-gold",
+        "check-fork-classifiers"
       ]
     }
   ],
@@ -623,6 +652,35 @@
         ],
         "command": "uv run --locked python scripts/evaluate_gold.py --check",
         "source": "scripts/evaluate_gold.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "audit-fork-classifiers",
+        "kind": "build",
+        "planes": [
+          "source",
+          "semantic"
+        ],
+        "command": "uv run --locked python scripts/audit_fork_classifiers.py --write",
+        "source": "scripts/audit_fork_classifiers.py",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-fork-classifiers",
+        "kind": "check",
+        "planes": [
+          "source",
+          "semantic",
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/audit_fork_classifiers.py --check",
+        "source": "scripts/audit_fork_classifiers.py",
         "review_status": "reviewed-local-guidance",
         "network": "none",
         "mutates": "none",

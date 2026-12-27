@@ -13,7 +13,7 @@ make a legal rights determination.
 | [eForms SDK 1.16.1](https://github.com/OP-TED/eForms-SDK/tree/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists) | Catalogue metadata for all 273 declared lists; no `.gc` term files | The SDK repository carries CC BY 4.0. Component-level term reuse remains to be reviewed, particularly CPV and authority tables. |
 | [ePO 5.2.0](https://github.com/OP-TED/ePO/tree/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation) | Pinned 100-file implementation snapshot, including 42 Turtle files, restrictions and shapes | [EUPL 1.2](epo/5.2.0/LICENSE-EUPL-1.2); the local manifest checks these bytes but does not prove the upstream tree is complete. This is a separate upstream ontology, not an official UK procurement profile. |
 | [GDS Local LGAM](https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html) | HTML snapshot observed 26 December 2026 | Page footer states [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The model is explicitly evolving; this date and digest identify the extracted terms. |
-| [LG Transparency Spend fork](https://github.com/chris-page-gov/lg-transparency-spend/tree/2bada8b63e5f4abaf8610e3544000bf19118ae0c) | Two selected code/seed files at commit `2bada8b` | [MIT](lgts/2bada8b/LICENSE-MIT) applies to repository code. The fork's categories remain a local analytical classification; inspect any upstream-derived term provenance before declaring equivalence to LGAM. |
+| [LG Transparency Spend fork](https://github.com/chris-page-gov/lg-transparency-spend/tree/2bada8b63e5f4abaf8610e3544000bf19118ae0c) | Six selected code/schema/seed files at commit `2bada8b` | [MIT](lgts/2bada8b/LICENSE-MIT) applies to repository code. The fork's categories remain a local analytical classification; inspect any upstream-derived term provenance before declaring equivalence to LGAM. |
 
 CPV main and supplementary term lists, the ISO 4217 currency collection, UN CPC, UNSPSC, GS1 GPC and WCC
 transaction rows are **not** copied here. The public
@@ -22,7 +22,7 @@ identifiers, source links and gaps. The owner asked for full international
 coverage where licensed, with catalogue records and source-linked mappings
 where redistribution is unresolved. This snapshot implements that boundary.
 
-The acquired HTML and PHP are treated as data. The build must never execute
+The acquired HTML, PHP and SQL are treated as data. The build must never execute
 them, follow remote contexts or infer term equivalence from similar labels.
 
 The OCDS `itemClassificationScheme` list contains CPV and CPVS scheme

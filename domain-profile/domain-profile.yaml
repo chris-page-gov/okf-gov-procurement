@@ -135,7 +135,7 @@ claims:
     gap_refs:
       - GAP-LOCAL-COVERAGE
   - id: CLAIM-LGAM
-    statement: GDS Local Government Association Model (LGAM) work is evolving and published material is under
+    statement: GDS Local Government Architecture Model (LGAM) work is evolving and published material is under
       the Open Government Licence.
     claim_status: corroborated
     workflow_status: proposed
@@ -255,7 +255,7 @@ sources:
     evidence_refs:
       - EV-SERCOP
   - id: SRC-LGAM
-    title: Local Government Association Model (LGAM)
+    title: Local Government Architecture Model (LGAM)
     owner: Government Digital Service
     authority_role: authoritative
     url: https://www.gov.uk/government/collections/local-government-association-model
@@ -1058,7 +1058,7 @@ evidence:
     supports:
       - SeRCOP is recommended guidance.
   - id: EV-LGAM
-    title: GDS Local Government Association Model publication
+    title: GDS Local Government Architecture Model publication
     evidence_type: Government publication
     authority: Government Digital Service
     location: https://www.gov.uk/government/collections/local-government-association-model
