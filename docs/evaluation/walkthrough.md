@@ -1,5 +1,7 @@
 # Walk through five decisions
 
+For a facilitated review of all ten Gold answers, use the [Warwickshire practitioner workshop](workshop/README.md).
+
 This illustrated walkthrough uses the [candidate Gold questions](gold-questions.json)
 to show how a reviewer should challenge the graph. It is a research exercise,
 not evidence that WCC has adopted the profile or that users have completed a

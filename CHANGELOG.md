@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added the Warwickshire practitioner workshop for all ten Gold proposals at
+  `a610fe2`. It includes public case evidence, illustrated offline and print
+  exercises, private review comparison and checks for source observations,
+  saved responses and pack contents. Practitioner decisions remain open.
+
 - Checked the licence triples in all 42 pinned ePO Turtle modules; each carries
   the same EUPL v1.2 statement. The graph now records that file-level licence
   and the builder rejects a missing or changed statement.

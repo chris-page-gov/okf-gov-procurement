@@ -22,22 +22,24 @@ against an exact commit. The semantic contract remains in migration.
 Ask WCC finance, procurement and technology owners, Phil Rumens and GDS Local
 to review the [Gold questions](docs/evaluation/README.md),
 `docs/research/crosswalk.md` and `docs/research/assessment.md`.
-Pin current FTS fields, check local codes and LGAM lineage, and record disagreements.
+Use the workshop in the evaluation guide to test all ten proposals at
+`a610fe2`. Check local code meanings and LGAM lineage. Record the reviewed
+revision, disagreement, corrections and relevant owner decisions before closure.
 
 ## RIGHTS-01 — Confirm component permissions
 
 ISO 4217, CPV and eForms component terms remain excluded. Confirm their asset
 rights before import. The 42 ePO Turtle modules have explicit EUPL v1.2
-statements; review obligations and exceptions before semantic release.
+statements. Review obligations and exceptions before semantic release.
 See the [licensing decisions](LICENSE_DECISIONS.md) and
 [rights review](docs/research/rights-review.md).
 
 ## RIGHTS-02 — Clarify EU vocabulary asset terms
 
-The EU catalogue at `docs/research/eu-eprocurement-catalogue.md` lists 75 assets:
-seven pages displayed a licence field and 68 did not. Clarify CPV,
-supplementary CPV and any planned import with the rights owner. No enquiry
-has been sent.
+Of 75 assets in `docs/research/eu-eprocurement-catalogue.md`, seven pages
+displayed a licence field and 68 did not. The project lead is handling the
+CPV and supplementary CPV enquiry separately.
+Record any decision from the rights owner before import.
 
 ## VOCAB-01 — Test the expanded crosswalk and glossary
 
@@ -48,5 +50,5 @@ source rights and a review decision before adding term mappings.
 ## CODE-01 — Test classifier parity in the fork
 
 The [static audit](docs/research/fork-code-audit.md) found different LGAM
-rule tables in three FTS paths. Run a fixed permitted notice through all
-three before inferring production impact.
+rule tables in three FTS paths. The workshop checks individual Booking patterns.
+Run a fixed permitted notice through all three before inferring production impact.

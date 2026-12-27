@@ -33,7 +33,8 @@ records the next decisions.
 - [Personas and Gold questions](docs/evaluation/README.md): research fixtures
   for testing decisions and prohibited inferences, with an
   [illustrated walkthrough](docs/evaluation/walkthrough.md) and
-  [machine report](bundle/evaluation.json), awaiting practitioner review.
+  [machine report](bundle/evaluation.json). The [WCC practitioner workshop](docs/evaluation/workshop/README.md)
+  tests all ten proposals against public evidence. No practitioner verdicts are recorded.
 - [Static fork code audit](docs/research/fork-code-audit.md): compares three
   pinned FTS classification paths and records their differing rule tables.
 - [Domain profile](domain-profile/README.md): draft adoption and release

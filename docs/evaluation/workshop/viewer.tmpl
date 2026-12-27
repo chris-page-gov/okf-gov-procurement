@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Procurement evidence | Warwickshire practitioner review</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123144;--muted:#46606c;--line:#c6d6da;--teal:#00695c;--sea:#e4f4ee;--paper:#fff;--gold:#ffcf62}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f6f5}
+a{color:#005f80;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:4px solid #efa900;outline-offset:3px} h1:focus,h2:focus{outline:none}
+button,select,input,textarea{font:inherit;color:inherit}button,select,.load{cursor:pointer}
+button,select,.load{border:1px solid #819ca4;border-radius:6px;padding:9px 15px;background:white;font-weight:620;min-height:44px}
+button:hover,.load:hover{background:#e8f2f3}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#004a42}
+button:disabled{background:#e3e9e9;color:#59717a;cursor:default;border-color:#d3dfdf}
+h1,h2,h3,p,ul,figure{margin:0}p+p{margin-top:10px}h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(32px,3.3vw,43px);margin:8px 0 12px}h2{font-size:27px;margin-bottom:12px}h3{font-size:17px}
+.small,small{font-size:14px;color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:760;text-transform:uppercase;color:var(--teal)}
+header{background:var(--ink);color:white}.head,.row,.actions,.brand,.casehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head{max-width:1420px;margin:auto;justify-content:space-between;padding:15px 32px}
+.brand{font-weight:700;font-size:18px}.brand svg{width:38px;height:38px}.brand small{font-weight:450;color:#d2e3ec;display:block;font-size:13px}
+.head button{background:none;border-color:#84a4b0;color:white}.head button:hover{background:#24506a}
+.head .strong{background:var(--gold);color:var(--ink);border-color:var(--gold)}.head .strong:hover{background:#ffe294}
+.wrap{display:grid;grid-template-columns:247px minmax(0,1fr);max-width:1420px;margin:auto}
+nav{padding:26px 12px 24px 26px}nav h3{letter-spacing:.9px;font-size:11px;text-transform:uppercase;color:#516976;margin:21px 8px 6px}
+nav button{width:100%;text-align:left;border:0;background:none;font-size:14px;display:flex;gap:9px;align-items:center;font-weight:520;min-height:39px;padding:8px;line-height:1.3}
+nav button[aria-current]{font-weight:680;background:#d3ece4;color:#045449;box-shadow:inset 3px 0 var(--teal)}
+nav b{font-size:12px;font-variant-numeric:tabular-nums;color:#44626c}nav span{margin-left:auto;font-weight:bold;color:var(--teal)}
+progress{width:100%;height:10px;accent-color:var(--teal)}.prog{padding:0 8px}.prog strong{font-size:14px}
+main{padding:30px clamp(22px,3vw,48px) 45px;background:var(--paper);border-left:1px solid var(--line);min-height:calc(100vh - 82px);min-width:0}
+.casehead{justify-content:space-between;gap:8px}.casehead .small{font-weight:550}
+.lead{max-width:83ch;font-size:17px}.brief{border-left:4px solid #e9ab27;background:#fff7df;padding:12px 16px;font-size:15px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;position:relative}
+figure{margin:22px 0 14px}.card{border-radius:10px;border:1px solid var(--line);border-top:4px solid var(--tone);padding:15px 16px 17px;background:linear-gradient(150deg,var(--wash),white 85%);position:relative}
+.card:nth-child(1){--tone:#116b63;--wash:#e5f4ef}.card:nth-child(2){--tone:#24558a;--wash:#eaf1fb}.card:nth-child(3){--tone:#845527;--wash:#fcf0de}
+.card .tag{display:flex;align-items:center;gap:9px;line-height:1.2;font-size:14px;color:var(--tone);font-weight:700}
+.card svg{width:34px;height:34px;flex:none;color:var(--tone)}
+.card strong{display:block;font: bold clamp(21px,2.05vw,29px)/1.2 Georgia,serif;letter-spacing:-.02em;margin:14px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.card p{font-size:15px}.card,.proof,.sources,main{overflow-wrap:anywhere}
+.bridge{width:100%;height:29px;display:block}.prompt{font-size:18px;line-height:1.42;font-weight:650;padding:15px 20px;background:var(--ink);color:white;border-radius:8px}
+.sources{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:14px;margin:10px 0 20px}
+textarea{display:block;width:100%;padding:12px;margin:7px 0 12px;min-height:98px;resize:vertical;border-radius:6px;border:1.5px solid #63838f;background:white}
+label{font-weight:650}label span{font-weight:400}select{max-width:100%;font-size:15px;font-weight:500}
+.actions{justify-content:space-between;margin:19px 0 10px}.actions>div{display:flex;flex-wrap:wrap;gap:10px}
+.box{border-radius:9px;border:1px solid var(--line);padding:19px 21px;margin:16px 0}.gold{background:#f1f9f6;border-color:#9bc7bd;border-top:4px solid #057065}
+.gold .eyebrow{display:block;margin-bottom:9px}.gold h3{margin:19px 0 6px}.gold a{display:inline-block;margin-top:12px}
+.proof{white-space:pre-wrap}.compact{display:flex;gap:9px;flex-wrap:wrap;margin:9px 0 14px}
+.compact label{padding:9px 12px;border:1px solid #7f9ca6;font-size:15px;border-radius:6px;font-weight:550;cursor:pointer}
+.compact label:has(:checked){background:var(--sea);outline:2px solid var(--teal)}
+input[type=radio]{accent-color:var(--teal);margin-right:5px}fieldset{padding:0;border:0;margin:0}legend{font-weight:700}
+details{margin:12px 0}summary{cursor:pointer;font-weight:650}ul,ol{padding-left:21px}li{margin:5px 0}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+#mobile{display:none}.warn{color:#9b2816;font-weight:650;margin:10px 0}
+.reviewrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.reviewrow span{font-size:14px}.reviewrow button{border:0;color:#006475;text-decoration:underline;text-align:left;font-weight:600}
+[hidden]{display:none!important}.load{display:inline-block}dialog{width:min(610px,92%);border:0;border-radius:10px;padding:25px;color:var(--ink)}dialog::backdrop{background:#102d42bb}
+@media(max-width:1050px){.wrap{grid-template-columns:205px minmax(0,1fr)}nav{padding-left:10px}main{padding:24px 21px}.card{padding:12px}.cards{gap:10px}.card svg{width:29px}}
+@media(max-width:890px){.wrap{display:block}nav{display:none}#mobile{display:flex;padding:10px 18px;gap:12px;align-items:center}#mobile select{flex:1;min-width:0}.head{padding:13px 18px}.head button{font-size:14px;padding:8px 11px}main{border:0}.brand{font-size:16px;flex-wrap:nowrap}.brand svg{flex:none}}
+@media(max-width:660px){.cards{grid-template-columns:1fr}.card{padding:13px 15px}.card strong{margin:7px 0 4px;font-size:23px}.card .tag{font-size:15px}.bridge{display:none}.prompt{margin-top:12px;font-size:17px;padding:14px}.head,.actions{gap:9px}main{padding:21px 16px}.lead{font-size:16px}.box{padding:15px}.sources{gap:10px}figure{margin:15px 0}.head .row{width:100%;justify-content:space-between;gap:5px}.head button{padding:8px 7px}#mobile{padding:9px 15px}.actions button{flex:auto}textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="30" rx="3" stroke="#a8ddd3" stroke-width="2.5"/><path d="M10 13h12M10 19h8" stroke="white" stroke-width="2.5"/><path d="m15 27 6 6 15-17" stroke="#ffcf62" stroke-width="4" stroke-linejoin="round"/></svg><div>Procurement evidence<small>Warwickshire County Council • Practitioner exercise</small></div></div>
+<div class="row"><button id="help">How to use</button><button id="results">My review</button><button class="strong" id="save">Save review</button></div></div></header>
+<div id="mobile"><select aria-label="Choose a case" id="jump"></select><strong id="count"></strong></div>
+<div class="wrap"><nav aria-label="Workshop cases" id="nav"></nav>
+<main><noscript>Open the participant booklet if your browser blocks JavaScript.</noscript><div id="page"></div>
+<footer>Independent research exercise • Evidence checked 27 December 2026 • <a href="#" id="about">Sources, licences and credits</a><p>Responses stay in this tab until you save a file. Use public information only. Save before closing or refreshing.</p></footer>
+</main></div><dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="info"></div><form method="dialog" class="actions"><button class="primary">Close</button></form></dialog>
+<input type="file" accept=".json,application/json" id="load" hidden>
+<script>
+/* DATA */
+
+'use strict';
+const D=window.WALKTHROUGH_DATA, steps=D.walkthrough, nodes=D.nodes, total=steps.length;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+const pin=s=>'https://github.com/'+D.repo+'/blob/'+D.branch+'/docs/evaluation/gold-questions.json#L'+s.line;
+/* REVIEW */
+let reviews=steps.map(empty), role='', dirty=false, pos=0;
+let reviewId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+function count(){return reviews.filter(complete).length}
+const pad=n=>String(n).padStart(2,'0');
+const shapes={
+  file:'M7 3h13l6 6v20H7z M20 3v7h6 M11 15h11M11 20h11M11 25h6',
+  plan:'M4 7h24v21H4zM4 13h24M10 3v8M22 3v8M9 18h5M18 18h5M9 23h5',
+  pay:'M3 7h26v18H3z M6 11h2M24 21h2 M19 12c-5-4-7 1-5 5l-2 4h8M11 16h7',
+  code:'M3 5h15l11 11-13 13L3 16z M9 11a2 2 0 1 0 0-4 2 2 0 1 0 0 4M12 18l6-6M16 22l6-6',
+  law:'M2 10l14-7 14 7H2z M5 25h22M3 29h26 M7 14v7m6 0v-7m6 0v7m6 0v-7',
+  list:'M4 6h3v3H4zM4 14h3v3H4zM4 22h3v3H4z M12 7h16M12 16h16M12 24h16',
+  search:'M23 14a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 21l9 9 M9 14h8',
+  layer:'M3 10l13-7 13 7-13 7z M3 16l13 7 13-7M3 22l13 7 13-7',
+  run:'M13 6l-10 10 10 10M23 6l-6 20M25 10l5 6-5 6',
+  lock:'M6 14h20v14H6z M10 14V9a6 6 0 0 1 12 0v5M16 19v4',
+  place:'M5 29V5h16v24M21 12h6v17M2 29h28M10 10h1m4 0h1m-6 5h1m4 0h1m-6 5h1m4 0h1M12 29v-5h3v5'
+};
+const icons=['pay file plan','pay code file','pay law law','plan file law','file search list','place layer layer','run run run','file list lock','layer list plan','law lock code'];
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+shapes[name]+'"/></svg>'}
+function nav(){
+  $('nav').innerHTML='<div class="prog"><strong id="progressText">'+count()+' of '+total+' reviewed</strong><progress aria-labelledby="progressText" value="'+count()+'" max="'+total+'"></progress></div>'+
+    D.layers.map(layer=>'<h3>'+esc(layer.name)+'</h3>'+nodes.map((n,i)=>n.layer!==layer.id?'':'<button data-go="'+i+'" '+(i===pos?'aria-current="step"':'')+'><b>'+pad(i+1)+'</b>'+esc(n.label)+(complete(reviews[i])?'<span aria-label="Reviewed">✓</span>':'')+'</button>').join('')).join('');
+  $('count').textContent=count()+' / '+total;
+  $('jump').innerHTML=nodes.map((n,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+esc(n.label)+(complete(reviews[i])?' ✓':'')+'</option>').join('');
+  $('jump').value=String(pos);
+}
+function field(id,label,value,placeholder){
+  return '<label for="'+id+'">'+label+'</label><textarea id="'+id+'" maxlength="4000" rows="2" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>';
+}
+function list(a){return '<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'}
+function render(focus='title'){
+  const i=pos, s=steps[i], g=s.gold, n=nodes[i], r=reviews[i];
+  nav();
+  const diagram=s.rows.map(([label,figure,note],j)=>'<div class="card"><div class="tag">'+icon(icons[i].split(' ')[j])+esc(label)+'</div><strong>'+esc(figure)+'</strong><p>'+esc(note)+'</p></div>').join('');
+  $('page').innerHTML='<div class="casehead"><span class="eyebrow">Case '+pad(s.step)+' of '+total+' &nbsp; / &nbsp; '+s.focusNode+'</span><span class="small">'+esc(n.role)+'</span></div>'+
+    '<h1 tabindex="-1" id="title">'+esc(s.title)+'</h1>'+
+    (i===0&&!r.revealed?'<div class="brief"><b>Give your answer first.</b> Then test the proposed “Gold” answer. You can challenge it, skip a case or save a partial review.</div>':'')+
+    '<p class="lead">'+esc(n.snippet)+'</p><figure aria-label="Three pieces of evidence"><div class="cards">'+diagram+'</div>'+
+    '<svg class="bridge" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true"><path d="M144 0v6q0 6 6 6h600q6 0 6-6V0M450 0v27m-7-7 7 8 7-8" stroke="#73979e" stroke-width="2" fill="none"/></svg>'+
+    '<figcaption class="prompt">'+esc(s.narration)+'</figcaption></figure>'+
+    '<div class="sources"><b>Check the sources</b>'+s.refs.map(a=>link(...a)).join('')+'</div>'+
+    (r.revealed?
+      '<div class="box"><h3>Your first answer</h3><p class="proof">'+esc(r.answer)+'</p><h3>Your evidence or uncertainty</h3><p class="proof">'+esc(r.evidence)+'</p></div>'+
+      '<section class="box gold"><span class="eyebrow">Proposed Gold answer • '+g.id+'</span><h2 id="gold" tabindex="-1">'+esc(g.question)+'</h2><p id="original">'+esc(g.gold_answer)+'</p>'+
+      link('Read the original on GitHub ↗',pin(s))+
+      '<details><summary>Check the scope and assumptions</summary><p>'+esc(g.user_story)+'</p><h3>Evidence the answer should show</h3>'+list(g.must_show)+'<h3>Conclusions to avoid</h3>'+list(g.must_not_infer)+'</details>'+
+      '<h3>How we applied it here</h3><p>'+esc(s.caseAnswer)+'</p>'+
+      (g.id==='GQ-008'?'<div class="box"><label><input type="checkbox" id="wide"> Include item codes when looking for 48000000</label><p aria-live="polite" id="hits"></p><small>Local replay of the two examples only.</small></div>':'')+
+      '<h3>Challenge the answer</h3><p>'+esc(s.challenge)+'</p></section>'+
+      '<fieldset><legend>Would you use the original Gold answer in your work?</legend><div class="compact">'+labels.map(v=>'<label><input type="radio" name="verdict" value="'+v+'" '+(r.verdict===v?'checked':'')+'>'+v+'</label>').join('')+'</div></fieldset>'+
+      field('reason','Why? <span>Give your correction, supporting source or outstanding question.</span>',r.reason,'What should we keep or change?')+
+      '<p class="small" id="status" aria-live="polite"></p>':
+      '<h2>Your judgement</h2><p class="small" style="margin-bottom:9px">Use public information only. Both boxes are required to reveal the answer. Your first response then stays fixed.</p>'+
+      field('answer','What would you tell your colleague?',r.answer,'Use your own words. Say if you cannot decide.')+
+      field('evidence','Which evidence did you use or what is missing?',r.evidence,'Name a record, field, rule or gap. Leave out names of staff and internal details.'))+
+    '<div class="actions"><div>'+(i>0?'<button data-go="'+(i-1)+'">Previous</button>':'')+
+    (i<total-1?'<button data-go="'+(i+1)+'">Next case</button>':'<button id="finish">My review</button>')+'</div>'+
+    (!r.revealed?'<button class="primary" id="reveal">Reveal Gold answer</button>':'<button class="primary" id="report">Review and save</button>')+'</div>';
+  function update(){
+    if(!r.revealed) $('reveal').disabled=!ready(r);
+    else $('status').textContent=complete(r)?'Review recorded in this tab. Save to keep it.':'Choose a verdict and explain it to complete this review.';
+  }
+  function change(key,value){
+    const before=complete(r);
+    r[key]=value; dirty=true; update();
+    if(before!==complete(r)) nav();
+  }
+  $('page').querySelectorAll('textarea').forEach(t=>t.oninput=()=>change(t.id,t.value));
+  $('page').querySelectorAll('input[name=verdict]').forEach(t=>t.onchange=()=>change('verdict',t.value));
+  if($('reveal')) $('reveal').onclick=()=>{if(ready(r)){r.revealed=true;dirty=true;render('gold')}};
+  if($('wide')){
+    const records=[['010168-2025',['72000000'],[]],['020920-2025',[],['48000000','72222300','72260000']]];
+    const replay=()=>{
+      const matches=records.filter(([name,head,items])=>head.concat($('wide').checked?items:[]).includes('48000000'));
+      $('hits').textContent=matches.length+' of 2 releases match'+(matches.length?' · '+matches.map(a=>a[0]).join(', '):'');
+    };
+    $('wide').onchange=replay; replay();
+  }
+  if($('finish')) $('finish').onclick=summary;
+  if($('report')) $('report').onclick=summary;
+  update();
+  if(focus){$(focus).focus({preventScroll:true});if(focus==='title') window.scrollTo(0,0);else $(focus).closest('section').scrollIntoView()}
+}
+
+function readPosition(){
+  const step=Number(new URLSearchParams(location.hash.slice(1)).get('step')||new URLSearchParams(location.search).get('step'));
+  return Number.isInteger(step)&&step>=1&&step<=total?step-1:0;
+}
+function go(i){
+  if($('dialog').open)$('dialog').close();
+  pos=i;
+  if(location.hash!=='#step='+(i+1)) location.hash='step='+(i+1);
+  render();
+}
+addEventListener('hashchange',()=>{if(pos!==readPosition()){pos=readPosition();render()}});
+document.addEventListener('click',e=>{const btn=e.target.closest('button[data-go]');if(btn) go(Number(btn.dataset.go))});
+$('jump').onchange=e=>go(Number(e.target.value));
+function show(title,html){
+  $('dialogTitle').textContent=title;
+  $('info').innerHTML=html;
+  if(!$('dialog').open) $('dialog').showModal();
+  $('dialog').scrollTop=0;
+}
+function controls(){
+  $('restore').onclick=()=>$('load').click();
+  $('download').onclick=download;
+}
+const buttons='<div class="row" style="margin:16px 0"><button class="primary" id="download">Download JSON</button><button id="restore">Load saved review</button></div><p role="alert" class="warn" id="error"></p>';
+function summary(){
+  show('My review','<p><strong>'+count()+' of '+total+' reviewed</strong>. A review needs your first answer, evidence, verdict and reason. Partial responses are saved too.</p>'+
+    '<p>'+labels.map(v=>v+' '+reviews.filter(r=>complete(r)&&r.verdict===v).length).join(' · ')+'</p>'+
+    '<p><label for="role">Your perspective</label> <select id="role"><option value="">Optional</option>'+roles.map(v=>'<option '+(role===v?'selected':'')+'>'+v+'</option>').join('')+'</select></p>'+
+    buttons+'<p class="small">Save to an approved location. Share the downloaded file with the facilitator through an agreed WCC channel. Nothing is sent automatically.</p>'+
+    nodes.map((n,i)=>'<div class="reviewrow"><button data-go="'+i+'">'+pad(i+1)+' · '+esc(n.label)+'</button><span>'+
+      (complete(reviews[i])?esc(reviews[i].verdict):reviews[i].revealed?'Awaiting decision':reviews[i].answer||reviews[i].evidence?'Draft':'Unanswered')+'</span></div>').join(''));
+  $('role').onchange=e=>{role=e.target.value;dirty=true};
+  controls();
+}
+$('help').onclick=()=>{show('How to use this review',
+  '<p>Choose cases you know. Allow about 20 minutes for two or three. Use the same role for a single review.</p>'+
+  '<ol><li>Read the three observations. Source links open in a new tab and require internet access.</li><li>Record your answer and evidence. To work independently across cases, use Next case before revealing any answers.</li><li>Reveal the proposed Gold answer. Compare the original wording with the example. Challenge either one.</li><li>Choose Accept if you would use it unchanged, Revise if a correction would make it usable, Reject if it could mislead or Unsure if you need evidence or advice. Explain why.</li><li>Use My review to add your perspective. Save before refreshing or closing. Load a file here to continue.</li></ol>'+
+  '<details><summary>Terms used in the cases</summary><p>CPV means Common Procurement Vocabulary. A buyer uses its codes to describe what they intend to buy. A finance account groups accounting entries. A pipeline lists plans. A notice reports a stage in a procurement. A release is a version of published data. A mapping records how two categories relate, with evidence and limits.</p></details><p>Use public information only. Keep saved responses private. No response is a formal decision on rights, compliance or release.</p>'+buttons);controls()};
+$('about').onclick=e=>{
+  e.preventDefault();
+  show('Sources, licences and credits','<p>Independent exercise for WCC practitioners. Candidate answers and interpretations remain open to challenge. The diagrams reconstruct selected fields. No endorsement is implied.</p>'+
+    '<p>Contains '+link('Warwickshire County Council payments for December 2025','https://www.warwickshire.gov.uk/directory-record/8916/payments-to-suppliers-december-2025')+', selected, reformatted and aggregated under '+link('CC BY-SA 2.0 UK','https://creativecommons.org/licenses/by-sa/2.0/uk/')+'. The same licence applies to those adaptations.</p>'+
+    '<p>Contains public sector information licensed under the '+link('Open Government Licence v3.0','https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/')+', including the two Find a Tender releases. Other material retains its own terms.</p>'+
+    '<p>We checked the case structure with Google Cloud’s '+link('Repo Walkthrough','https://github.com/GoogleCloudPlatform/devrel-demos/tree/686d74c467cdbb25cd57aed103c0d2f61d9f1f6a/agents/repo-walkthrough')+'. The offline review interface and illustrations were created for this exercise.</p>'+
+    '<p>Workshop '+D.version+' · '+link('Gold revision '+D.branch.slice(0,7),pin(steps[pos]))+'</p>');
+};
+function download(){
+  const snapshot={reviewId,format:'wcc-gold-review.v1',version:D.version,goldRevision:D.branch,goldSha256:D.goldSha256,
+    savedUtc:new Date().toISOString(),role,completed:count(),cases:reviews.map((r,i)=>({...r,title:steps[i].title,source:pin(steps[i]),complete:complete(r)}))};
+  const a=document.createElement('a');
+  a.download='WCC-review-'+snapshot.savedUtc.replace(/\D/g,'').slice(0,14)+'.json';
+  const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)+'\n'],{type:'application/json'}));
+  a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  dirty=false;
+}
+$('load').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const {checked,role:loadedRole,reviewId:loadedId}=await readReview(f);
+    if(dirty&&!confirm('Replace your unsaved responses with this review?'))return;
+    reviews=checked;role=loadedRole;reviewId=loadedId;dirty=false;render(null);summary();
+  }catch{if($('error'))$('error').textContent='Cannot load this review. Choose a JSON file saved by this version. Your current answers have been kept.'}
+};
+$('results').onclick=summary;
+$('save').onclick=download;
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
+pos=readPosition();render(null);
+</script>
+</body>
+</html>
