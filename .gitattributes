@@ -1,0 +1,2 @@
+# Preserve exact, hash-pinned upstream bytes. Their formatting is not edited.
+source/** -whitespace

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Compare reviews | Warwickshire practitioner exercise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#123144;font:16px/1.5 system-ui,sans-serif}
+header{background:#123144;color:white}header div,main{max-width:1100px;padding:25px;margin:auto}
+header b{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:#a8ddd3}h1,h2{font:normal 37px/1.1 Georgia,serif;margin:10px 0}h2{font-size:26px}
+p{margin:10px 0;max-width:86ch}.tools,.panel{padding:18px 22px;border-radius:10px;background:white;border:1px solid #bfd3d6;margin-bottom:20px}
+label{font-weight:bold;display:block}button,input{font:inherit;max-width:100%}button,input::file-selector-button{cursor:pointer;padding:10px 13px;border:1px solid #276471;border-radius:5px;background:white;color:#00594e;font:inherit;font-weight:bold;margin:6px 12px 6px 0}
+button:hover{background:#d5ede7}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #efa900}
+strong{color:#06594e}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px;border-bottom:1px solid #b9ced3;text-align:center;min-width:48px}th:first-child{text-align:left}
+thead{background:#123144;color:white}td.test{background:#fff3d7;color:#74420c;font-weight:bold}td.ok{background:#ddf3ec;color:#075849;font-weight:bold}
+#issue{color:#872f10}summary{cursor:pointer;font-weight:650;padding:10px 0}
+details{border-bottom:1px solid #c4d7d9}article{border-left:4px solid #397387;padding:4px 16px;margin:18px 0;background:#f4f8fa}
+article p{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#475d6a}a{color:#005778}
+@media print{body{background:white;font-size:10pt}.tools,button{display:none}header div,main{padding:0}header,header b,thead{background:white;color:#123144}table{font-size:9pt}th,td{min-width:0;padding:4px}.table{overflow:visible}.panel{border:0;padding:0}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><b>Warwickshire · Facilitator copy</b><h1>Compare the reviews</h1>Keep the first answers and any disagreements visible.</div></header>
+<main>
+<div class="tools">
+<label for="files">Choose the latest JSON file from each participant together</label>
+<input multiple type="file" id="files" accept=".json,application/json"><button id="clear">Clear</button>
+<p>Each selection replaces the previous set in this tab. Files stay on this device. Compare privately. Free text and roles may identify people. Use approved storage for any printout.</p>
+<small>A random review reference distinguishes saves from the same session. A new session has a new reference. Check manually for multiple attempts by one person.</small>
+</div>
+<div id="issue" role="alert"></div>
+<div class="panel"><h2 id="summary" aria-live="polite">No reviews loaded</h2>
+<p>Only a decision with a reason counts as reviewed. Keep unfinished and unanswered cases separate from “Unsure”. A majority cannot settle a factual or legal dispute.</p>
+<div class="table"><table><thead><tr><th>Case</th><th>Reviewed</th><th>Accept</th><th>Revise</th><th>Reject</th><th>Unsure</th><th>Partial</th><th>Blank</th></tr></thead><tbody id="counts"></tbody></table></div>
+</div>
+<div class="panel"><h2>Compare wording and evidence</h2>
+<p>Ask which words caused the difference. Record a proposed correction, its evidence and who will check it. Re-test any changed answer with a fresh case.</p>
+<button id="expand">Expand all</button><button id="print">Print open sections</button>
+<div id="details"></div></div>
+<small id="version"></small>
+</main>
+<script>
+'use strict';
+/* DATA */
+const D=window.WALKTHROUGH_DATA, steps=D.walkthrough, total=steps.length;
+/* REVIEW */
+const $=id=>document.getElementById(id);
+const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('version').textContent='Independent exercise • Workshop '+D.version+' • Gold '+D.branch.slice(0,7)+' • 27 December 2026';
+function display(group){
+  $('summary').textContent=group.length?group.length+(group.length===1?' review file':' review files')+' included':'No reviews loaded';
+  $('counts').replaceChildren();$('details').replaceChildren();
+  steps.forEach((s,i)=>{
+    const rows=group.map(x=>x.checked[i]);
+    const done=rows.filter(complete);
+    const decisions=labels.map(v=>done.filter(r=>r.verdict===v).length);
+    const blank=rows.filter(r=>!r.answer.trim()&&!r.evidence.trim()).length;
+    const title=String(i+1).padStart(2,'0')+' · '+escapeText(s.title);
+    $('counts').insertAdjacentHTML('beforeend','<tr><th scope="row">'+title+'</th><td>'+done.length+' / '+rows.length+'</td>'+
+      decisions.map((n,j)=>'<td class="'+(n?(j?'test':'ok'):'')+'">'+n+'</td>').join('')+
+      '<td>'+(rows.length-done.length-blank)+'</td><td>'+blank+'</td></tr>');
+    const split=decisions.filter(n=>n>0).length>1;
+    const notes=rows.map((r,j)=>!r.answer.trim()&&!r.evidence.trim()?'':'<article><p><strong>Review '+(j+1)+' · '+escapeText(group[j].role||'Role unspecified')+' · '+(complete(r)?escapeText(r.verdict):'Partial')+'</strong></p>'+
+      '<p><b>First answer</b> '+escapeText(r.answer||'—')+'</p><p><b>Evidence or uncertainty</b> '+escapeText(r.evidence||'—')+'</p><p><b>Reason or correction</b> '+escapeText(r.reason||'—')+'</p></article>').join('');
+    $('details').insertAdjacentHTML('beforeend','<details><summary>'+title+' · '+s.focusNode+(split?' · Different verdicts':'')+'</summary>'+
+      '<p><b>'+escapeText(s.gold.question)+'</b></p><p>'+escapeText(s.gold.gold_answer)+'</p><a href="https://github.com/'+D.repo+'/blob/'+D.branch+'/docs/evaluation/gold-questions.json#L'+s.line+'" target="_blank" rel="noreferrer">Check the Gold source</a>'+
+      (notes||'<p>No response yet.</p>')+'</details>');
+  });
+  $('expand').textContent='Expand all';
+}
+let round=0;
+$('files').onchange=async e=>{
+  const batch=++round, files=Array.from(e.target.files);
+  const valid=[], errors=[], seen=new Set(), repeats=new Set();
+  for(const [j,file] of files.entries()){
+    try{
+      const input=await readReview(file);
+      if(seen.has(input.reviewId))repeats.add(input.reviewId);
+      seen.add(input.reviewId); valid.push(input);
+    }catch{errors.push(j+1)}
+  }
+  if(batch!==round)return;
+  $('issue').textContent=(errors.length?'Excluded incompatible or damaged files at selection positions '+errors.join(', ')+'. ':'')+
+    (repeats.size?'Excluded every copy of '+repeats.size+' repeated review reference(s). Select only the latest save for each.':'');
+  display(valid.filter(x=>!repeats.has(x.reviewId)));
+};
+$('expand').onclick=()=>{
+  const open=$('expand').textContent==='Expand all';
+  document.querySelectorAll('details').forEach(d=>d.open=open);
+  $('expand').textContent=open?'Collapse all':'Expand all';
+};
+$('print').onclick=()=>window.print();
+$('clear').onclick=()=>{round++;$('files').value='';$('issue').textContent='';display([])};
+display([]);
+</script>
+</body>
+</html>

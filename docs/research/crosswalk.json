@@ -1,0 +1,1212 @@
+{
+  "schema": "urn:okf-gov-procurement:crosswalk:0.1",
+  "as_of": "2026-12-27",
+  "assertions": [
+    {
+      "id": "CW-CPV-EFORMS-SDK",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/cpv",
+      "relation": "referenced-codelist",
+      "status": "evidenced in pinned SDK metadata; term-level reuse not asserted",
+      "evidence_urls": [
+        "https://github.com/OP-TED/eForms-SDK/releases/tag/1.16.1",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "The eForms SDK 1.16.1 codelist metadata includes a codelist with id `cpv` and filename `cpv.gc`. This establishes a CPV reference in the SDK, not a mapping from every SDK entry to a CPV term, nor blanket reuse rights for codelist contents.",
+      "scope": "eForms SDK codelist metadata; the `social-service-cpv` child list is outside this assertion.",
+      "review_required": "eForms SDK maintainer to confirm release status, codelist provenance and whether a distinct supplementary CPV list is in scope.",
+      "source_version": "CPV 2008; source release/reuse terms to confirm",
+      "target_version": "eForms SDK 1.16.1"
+    },
+    {
+      "id": "CW-CPV-FTS-MAIN",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "uk-fts-notice-enums#notice-subject-matter-cpv",
+      "relation": "used-as-classification-in",
+      "status": "evidenced in FTS UK notices release 7 guidance; current production schema and UK1 path unverified",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv",
+        "https://www.find-tender.service.gov.uk/Developers/Documentation",
+        "https://www.gov.uk/government/publications/the-official-procurement-act-2023-e-learning/module-1-scope-definitions-and-general-principles",
+        "https://www-tpp.find-tender.service.gov.uk/Notice/Attachment/A-1344#page=34",
+        "https://www.legislation.gov.uk/uksi/2024/692/regulation/14"
+      ],
+      "rationale": "FTS release 7 guidance places CPV classifications in tender/items/additionalClassifications for UK2, UK3, UK4, UK13 and UK15, and awards/items/additionalClassifications for UK5, UK6 and UK7, with scheme=CPV. This is a dated field-use relationship, not a term-level mapping or proof of the current production path. Procurement Regulations 2024 require relevant CPV codes for contract subject matter where known, including UK1, but the reviewed release-7 technical guide predates UK1.",
+      "scope": "FTS release-7 notice paths as listed; UK1 legal applicability without a pinned current technical path.",
+      "review_required": "FTS schema and procurement specialist to pin the current XSD/OpenAPI, confirm notice type and field applicability including UK1, and verify code formats.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
+      "target_version": "FTS UK notices release 7 guidance (31 July 2024); current production submission schema not pinned"
+    },
+    {
+      "id": "CW-CPV-FTS-SUPPLEMENT",
+      "source_ref": "cpv-supplement-2008",
+      "target_ref": "uk-fts-notice-enums",
+      "relation": "no-mapping-asserted",
+      "status": "unmapped; no FTS CPVS field identified in reviewed release-7 guidance",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl",
+        "https://www.find-tender.service.gov.uk/Developers/Documentation",
+        "https://www-tpp.find-tender.service.gov.uk/Notice/Attachment/A-1344#page=34"
+      ],
+      "rationale": "OCDS names CPVS as a supplementary CPV scheme, but the reviewed FTS release-7 guidance specifies scheme=CPV and main CPV IDs. No CPVS field or acceptance rule was identified there. This records the evidence gap, not a claim that every current FTS path rejects CPVS.",
+      "scope": "Reviewed FTS release-7 guidance only; current production submission schema remains unpinned.",
+      "review_required": "FTS schema specialist to inspect the current XSD/OpenAPI and live notice rules for supplementary CPV support before asserting a field relationship.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); source release/reuse terms remain to be confirmed",
+      "target_version": "FTS UK notices release 7 guidance; current production submission schema not pinned"
+    },
+    {
+      "id": "CW-CPV-MAIN-OCDS",
+      "source_ref": "cpv-main-2008",
+      "target_ref": "ocds-1.1.5-codelists#itemClassificationScheme/CPV",
+      "relation": "declared-classification-scheme-for",
+      "status": "evidenced at scheme level; no term-level mapping asserted",
+      "evidence_urls": [
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/",
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/itemClassificationScheme.csv",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "OCDS 1.1.5 itemClassificationScheme identifies CPV as the main vocabulary for classifying the subject of a contract. `itemClassificationScheme: CPV` labels the scheme used by an item classification; it does not map any individual CPV code to another code.",
+      "scope": "OCDS item classification scheme identifier only.",
+      "review_required": "OCDS steward to confirm intended implementation and whether code/check-digit normalisation is handled separately.",
+      "source_version": "2008 (Regulation (EC) No 213/2008)",
+      "target_version": "OCDS 1.1.5"
+    },
+    {
+      "id": "CW-CPV-SUPP-OCDS",
+      "source_ref": "cpv-supplement-2008",
+      "target_ref": "ocds-1.1.5-codelists#itemClassificationScheme/CPVS",
+      "relation": "declared-classification-scheme-for",
+      "status": "evidenced at scheme level; separate from main CPV",
+      "evidence_urls": [
+        "https://standard.open-contracting.org/schema/1__1__5/codelists/itemClassificationScheme.csv",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpvsuppl"
+      ],
+      "rationale": "OCDS 1.1.5 uses CPVS for CPV supplementary codelists, which add qualitative detail to the main classification. Keep this scheme distinct from CPV; do not merge supplemental identifiers into the main vocabulary.",
+      "scope": "OCDS item classification scheme identifier for supplementary CPV only.",
+      "review_required": "OCDS steward and CPV specialist to confirm any target publisher's use of supplementary codes and validation rules.",
+      "source_version": "2008 (Regulation (EC) No 213/2008); term reuse rights unresolved",
+      "target_version": "OCDS 1.1.5"
+    },
+    {
+      "id": "CW-EPO-OCDS-LIFECYCLE-UNMAPPED",
+      "source_ref": "eu-epo-5.2.0",
+      "target_ref": "ocds-1.1.5-codelists",
+      "relation": "candidate-conceptual-alignment",
+      "status": "unmapped pending concept-level evidence",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Feprocurement-ontology",
+        "https://standard.open-contracting.org/1.1/en/"
+      ],
+      "rationale": "ePO models procurement lifecycle concepts and OCDS structures contracting disclosure across stages, but the sources and versions alone do not establish class/property equivalence. This candidate is deliberately unmapped; no exactMatch, closeMatch or term-copy is asserted.",
+      "scope": "High-level lifecycle interoperability only; no specific class, property or codelist term is mapped.",
+      "review_required": "ePO and OCDS semantic reviewers to select specific concepts, compare definitions, domains, ranges, lifecycle boundaries and provenance before proposing any mapping.",
+      "source_version": "ePO 5.2.0",
+      "target_version": "OCDS 1.1.5"
+    },
+    {
+      "id": "CW-EU-EFORMS-ACCESSIBILITY",
+      "source_ref": "eu-nal-accessibility",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/accessibility",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/accessibility",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-APPLICABILITY",
+      "source_ref": "eu-nal-applicability",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/applicability",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/applicability",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-AWARD-CRITERION-TYPE",
+      "source_ref": "eu-nal-award-criterion-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/award-criterion-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/award-criterion-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-BUYER-LEGAL-TYPE",
+      "source_ref": "eu-nal-buyer-legal-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/buyer-legal-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/buyer-legal-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250618-0",
+      "target_version": "20250618-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CHANGE-CORRIG-JUSTIFICATION",
+      "source_ref": "eu-nal-change-corrig-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/change-corrig-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/change-corrig-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260318-0",
+      "target_version": "20260318-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-COMMUNICATION-JUSTIFICATION",
+      "source_ref": "eu-nal-communication-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/communication-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/communication-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CONTRACT-DETAIL",
+      "source_ref": "eu-nal-contract-detail",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/contract-detail",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-detail",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CONTRACT-NATURE",
+      "source_ref": "eu-nal-contract-nature",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/contract-nature",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-nature",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CORPORATE-BODY",
+      "source_ref": "eu-nal-corporate-body",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/corporate-body",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/corporate-body",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20260923-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-COUNTRY",
+      "source_ref": "eu-nal-country",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/country",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/country",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20260923-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CRITERION",
+      "source_ref": "eu-nal-criterion",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/criterion",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/criterion",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CURRENCY",
+      "source_ref": "eu-nal-currency",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/currency",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/currency",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20260105-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CUSTOMER-SERVICE",
+      "source_ref": "eu-nal-customer-service",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/customer-service",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/customer-service",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20230927-0",
+      "target_version": "1.0"
+    },
+    {
+      "id": "CW-EU-EFORMS-CVD-CONTRACT-TYPE",
+      "source_ref": "eu-nal-cvd-contract-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/cvd-contract-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/cvd-contract-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-DIRECT-AWARD-JUSTIFICATION",
+      "source_ref": "eu-nal-direct-award-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/direct-award-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/direct-award-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240925-0",
+      "target_version": "20240925-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-DOCUMENT-USED-IN-PUBLIC-PROCUREMENT",
+      "source_ref": "eu-nal-document-used-in-public-procurement",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/document-used-in-public-procurement",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/document-used-in-public-procurement",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250319-0",
+      "target_version": "20250319-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-DPS-USAGE",
+      "source_ref": "eu-nal-dps-usage",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/dps-usage",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dps-usage",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-ECONOMIC-OPERATOR-SIZE",
+      "source_ref": "eu-nal-economic-operator-size",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/economic-operator-size",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/economic-operator-size",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260617-0",
+      "target_version": "20260617-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-BASIS",
+      "source_ref": "eu-nal-energy-efficiency-basis",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/energy-efficiency-basis",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-basis",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-ITEM",
+      "source_ref": "eu-nal-energy-efficiency-item",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/energy-efficiency-item",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-item",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-ENERGY-EFFICIENCY-LABEL",
+      "source_ref": "eu-nal-energy-efficiency-label",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/energy-efficiency-label",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-label",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-ENVIRONMENTAL-IMPACT",
+      "source_ref": "eu-nal-environmental-impact",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/environmental-impact",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/environmental-impact",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-EU-PROGRAMME",
+      "source_ref": "eu-nal-eu-programme",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/eu-programme",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-programme",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20250618-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-EXCLUSION-GROUND",
+      "source_ref": "eu-nal-exclusion-ground",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/exclusion-ground",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/exclusion-ground",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250618-0",
+      "target_version": "20250618-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-FOREIGN-SUBSIDY-MEASURE-CONCLUSION",
+      "source_ref": "eu-nal-foreign-subsidy-measure-conclusion",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/foreign-subsidy-measure-conclusion",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/foreign-subsidy-measure-conclusion",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240925-0",
+      "target_version": "20240925-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-FORM-TYPE",
+      "source_ref": "eu-nal-form-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/form-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/form-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-FRAMEWORK-AGREEMENT",
+      "source_ref": "eu-nal-framework-agreement",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/framework-agreement",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/framework-agreement",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-GPP-CRITERIA",
+      "source_ref": "eu-nal-gpp-criteria",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/gpp-criteria",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/gpp-criteria",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "1.0"
+    },
+    {
+      "id": "CW-EU-EFORMS-INNOVATIVE-ACQUISITION",
+      "source_ref": "eu-nal-innovative-acquisition",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/innovative-acquisition",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/innovative-acquisition",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-APPLICATION",
+      "source_ref": "eu-nal-international-procurement-instrument-application",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/international-procurement-instrument-application",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-application",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250618-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-INTERNATIONAL-PROCUREMENT-INSTRUMENT-MEASURE",
+      "source_ref": "eu-nal-international-procurement-instrument-measure",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/international-procurement-instrument-measure",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-measure",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20251210-0",
+      "target_version": "20251210-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-IRREGULARITY-TYPE",
+      "source_ref": "eu-nal-irregularity-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/irregularity-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/irregularity-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-LANGUAGE",
+      "source_ref": "eu-nal-language",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/language",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/language",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20260923-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-LEGAL-BASIS",
+      "source_ref": "eu-nal-legal-basis",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/legal-basis",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legal-basis",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250319-0",
+      "target_version": "20250319-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-MAIN-ACTIVITY",
+      "source_ref": "eu-nal-main-activity",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/main-activity",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/main-activity",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-MEASUREMENT-UNIT",
+      "source_ref": "eu-nal-measurement-unit",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/measurement-unit",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/measurement-unit",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-MISSING-INFO-SUBMISSION",
+      "source_ref": "eu-nal-missing-info-submission",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/missing-info-submission",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/missing-info-submission",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-MODIFICATION-JUSTIFICATION",
+      "source_ref": "eu-nal-modification-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/modification-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/modification-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NON-AWARD-JUSTIFICATION",
+      "source_ref": "eu-nal-non-award-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/non-award-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-award-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NON-PUBLICATION-JUSTIFICATION",
+      "source_ref": "eu-nal-non-publication-justification",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/non-publication-justification",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-publication-justification",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NOTICE-TYPE",
+      "source_ref": "eu-nal-notice-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/notice-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/notice-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NUMBER-FIXED",
+      "source_ref": "eu-nal-number-fixed",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/number-fixed",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-fixed",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NUMBER-THRESHOLD",
+      "source_ref": "eu-nal-number-threshold",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/number-threshold",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-threshold",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NUMBER-WEIGHT",
+      "source_ref": "eu-nal-number-weight",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/number-weight",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-weight",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-NUTS",
+      "source_ref": "eu-nal-nuts",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/nuts",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/nuts",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "2027",
+      "target_version": "2024"
+    },
+    {
+      "id": "CW-EU-EFORMS-ORGANISATION-ROLE",
+      "source_ref": "eu-nal-organisation-role",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/organisation-role",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organisation-role",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260318-0",
+      "target_version": "20260318-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-OTHER-PLACE-SERVICE",
+      "source_ref": "eu-nal-other-place-service",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/other-place-service",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/other-place-service",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-PERMISSION",
+      "source_ref": "eu-nal-permission",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/permission",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/permission",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260318-0",
+      "target_version": "20260318-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-PROCUREMENT-PROCEDURE-TYPE",
+      "source_ref": "eu-nal-procedure-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/procurement-procedure-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procurement-procedure-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-RECEIVED-SUBMISSION-TYPE",
+      "source_ref": "eu-nal-received-submission-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/received-submission-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/received-submission-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260923-0",
+      "target_version": "20260923-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-REMEDY-TYPE",
+      "source_ref": "eu-nal-remedy-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/remedy-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/remedy-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-REQUIREMENT-STAGE",
+      "source_ref": "eu-nal-requirement-stage",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/requirement-stage",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/requirement-stage",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20260318-0",
+      "target_version": "20260318-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-RESERVED-PROCUREMENT",
+      "source_ref": "eu-nal-reserved-procurement",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/reserved-procurement",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/reserved-procurement",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-REVIEW-BODY-TYPE",
+      "source_ref": "eu-nal-review-body-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/review-body-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-body-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-REVIEW-DECISION-TYPE",
+      "source_ref": "eu-nal-review-decision-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/review-decision-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-decision-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-REVIEW-INFORMATION-TYPE",
+      "source_ref": "eu-nal-review-information-type",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/review-information-type",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-information-type",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20241211-0",
+      "target_version": "20241211-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-SELECTION-CRITERION",
+      "source_ref": "eu-nal-selection-criterion",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/selection-criterion",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/selection-criterion",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "1.0"
+    },
+    {
+      "id": "CW-EU-EFORMS-SOCIAL-OBJECTIVE",
+      "source_ref": "eu-nal-social-objective",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/social-objective",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/social-objective",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-STRATEGIC-PROCUREMENT",
+      "source_ref": "eu-nal-strategic-procurement",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/strategic-procurement",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/strategic-procurement",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-SUBCONTRACTING-INDICATION",
+      "source_ref": "eu-nal-subcontracting-indication",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/subcontracting-indication",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-indication",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-SUBCONTRACTING-OBLIGATION",
+      "source_ref": "eu-nal-subcontracting-obligation",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/subcontracting-obligation",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-obligation",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-TIMEPERIOD",
+      "source_ref": "eu-nal-timeperiod",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/timeperiod",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/timeperiod",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240313-0",
+      "target_version": "20240313-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-TRANSPORT-SERVICE",
+      "source_ref": "eu-nal-transport-service",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/transport-service",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/transport-service",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "1.0"
+    },
+    {
+      "id": "CW-EU-EFORMS-UNDISCLOSED-DATA-GROUP",
+      "source_ref": "eu-nal-undisclosed-data-group",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/undisclosed-data-group",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-aligned; displayed versions differ; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/undisclosed-data-group",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions differ, so this is not release identity. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20261209-0",
+      "target_version": "20260923-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-USAGE",
+      "source_ref": "eu-nal-usage",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/usage",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/usage",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-VEHICLE-CATEGORY",
+      "source_ref": "eu-nal-vehicle-category",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/vehicle-category",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/vehicle-category",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20240612-0",
+      "target_version": "20240612-0"
+    },
+    {
+      "id": "CW-EU-EFORMS-WINNER-SELECTION-STATUS",
+      "source_ref": "eu-nal-winner-selection-status",
+      "target_ref": "eu-eforms-sdk-1.16.1#codelist/winner-selection-status",
+      "relation": "same-codelist-identifier-in-sdk-catalogue",
+      "status": "identifier-and-version-aligned; metadata only",
+      "evidence_urls": [
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/winner-selection-status",
+        "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists/codelists.json"
+      ],
+      "rationale": "The official asset URI suffix and the pinned SDK codelist ID match. The displayed versions also match. No source terms, semantic match or component reuse rights are asserted.",
+      "scope": "Official EU eProcurement asset metadata compared with eForms SDK 1.16.1 catalogue metadata only.",
+      "review_required": "EU Publications Office and eForms steward to confirm asset lineage, release compatibility, component rights and field use before accepting a term-level mapping.",
+      "source_version": "20250924-0",
+      "target_version": "20250924-0"
+    },
+    {
+      "id": "CW-LGTS-BOOKING-GDS-LGAM",
+      "source_ref": "lgts:booking",
+      "target_ref": "gds-local-lgam#Booking",
+      "relation": "closeMatch",
+      "status": "candidate only; reified assertion, not a published SKOS mapping",
+      "evidence_urls": [
+        "https://github.com/chris-page-gov/lg-transparency-spend/tree/2bada8b63e5f4abaf8610e3544000bf19118ae0c/db/seed",
+        "https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html"
+      ],
+      "rationale": "The fork has a local `booking` capability node, and the 26 December 2026 GDS LGAM page snapshot contains a Booking entry. Similar wording supports a review candidate only: source lineage, definitions, hierarchy and intended scope have not been reconciled. No direct SKOS triple or exactMatch is asserted, and no source terms are copied here.",
+      "scope": "One local capability identifier against the GDS LGAM page snapshot; not all booking-related application types or products.",
+      "review_required": "LGAM steward and fork maintainer to compare definitions, hierarchy, provenance and intended use against the dated source snapshot.",
+      "source_version": "lg-transparency-spend commit 2bada8b63e5f4abaf8610e3544000bf19118ae0c; local node id `booking`",
+      "target_version": "GDS LGAM page snapshot dated 2026-12-26; page does not state a version"
+    },
+    {
+      "id": "CW-WCC-CODES-CPV-NEGATIVE-CONTROL",
+      "source_ref": "wcc-payment-local-codes",
+      "target_ref": "cpv-main-2008",
+      "relation": "no-mapping-asserted",
+      "status": "explicit unmapped negative control",
+      "evidence_urls": [
+        "https://www.warwickshire.gov.uk/directory/42/warwickshire-open-data/category/290",
+        "https://api.warwickshire.gov.uk/documents/WCCC-910441259-844",
+        "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fdataset%2Fcpv"
+      ],
+      "rationale": "WCC supplier-payment account and cost codes are local accounting identifiers. Similar or descriptive labels do not establish product/service classification; retain the codes as supplied and do not infer CPV. The December 2025 procurement pipeline is also a distinct source and does not supply a basis for translating payment codes.",
+      "scope": "WCC published supplier-payment local code fields; no code values or labels are reproduced.",
+      "review_required": "WCC finance/data owner to identify local code semantics and provenance before any future individually evidenced mapping.",
+      "source_version": "Monthly publication; file and local code-list versions not established",
+      "target_version": "CPV 2008 (Regulation (EC) No 213/2008)"
+    }
+  ]
+}

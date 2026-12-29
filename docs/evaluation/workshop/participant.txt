@@ -1,0 +1,30 @@
+Warwickshire procurement review
+Independent exercise for Warwickshire County Council practitioners
+
+Unzip the pack. Double-click “Start here.html” and use a current browser.
+If local web pages are blocked, use “Participant booklet.pdf” instead.
+You need internet access only to follow the links to original sources.
+
+Allow about 20 minutes for two or three cases. Start with case 1 on spend
+and case 5 on search, or choose cases you know. A Gold answer is the
+proposed answer we want you to test. It may be wrong or incomplete.
+
+1. Read the three observations. Write your own answer and evidence first.
+   You can use Next case to do this for all your cases before any reveal.
+2. Select Reveal Gold answer. Your first answer is now fixed. Check the
+   original wording against the case. Explain anything you would change.
+3. Choose Accept, Revise, Reject or Unsure. Give your reason and any
+   suggested correction. Skip cases outside your experience.
+4. Use My review to add your perspective if you wish. Use Save review to
+   download a JSON file. Check the download before closing or refreshing.
+   Use How to use, then Load saved review to resume with the same pack.
+5. Return only your latest file or completed sheets to the facilitator
+   through the agreed private channel. The tool sends nothing.
+
+Use only public information. Leave out staff names, personal details and
+unpublished council information. Keep the saved file private. Each review
+has a random reference to help identify repeated saves.
+
+This is an independent research exercise. No council approval is implied.
+Source credits and licence links are in the walkthrough and on page 1 of
+the booklet. We checked the structure using Google Cloud’s Repo Walkthrough.

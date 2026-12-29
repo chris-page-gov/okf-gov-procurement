@@ -1,0 +1,702 @@
+{
+  "schema": "okf-gov-procurement-source-manifest.v1",
+  "observed_at": "2026-12-26T23:30:00Z",
+  "status": "experimental-source-snapshot",
+  "groups": [
+    {
+      "id": "ocds-1.1.5",
+      "source_url": "https://standard.open-contracting.org/schema/1__1__5/codelists/",
+      "rights_evidence_url": "https://standard.open-contracting.org/latest/en/governance/",
+      "rights_summary": "Apache-2.0",
+      "files": [
+        {
+          "path": "source/ocds/1.1.5/codelists/awardCriteria.csv",
+          "bytes": 1534,
+          "sha256": "6776393922bfc6adc3fcbb6fa033761c6587ba36d9a57783c0a6219c8a2ca14d"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/awardStatus.csv",
+          "bytes": 669,
+          "sha256": "5818077c8cd6e8678fa4d64e0b49be70144eb36bae4b500d257e15da92e9171a"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/contractStatus.csv",
+          "bytes": 516,
+          "sha256": "44cf2919c4912819af130d8805dab840186e35710848cec0d76aeb5c09a60791"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/documentType.csv",
+          "bytes": 8525,
+          "sha256": "2d409b9a3b16cb2bb118c1d7f07b966c56c4870ef22316f2a4ab3dd2cb46740a"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/extendedProcurementCategory.csv",
+          "bytes": 738,
+          "sha256": "eb8964719383ac40a3d16a4ac0376ee6bf317645d9e5e615b070978b4e0eeedf"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/initiationType.csv",
+          "bytes": 235,
+          "sha256": "1fdb672ae765cfa93413240028cbce32a836d95450e9e03cbe7cdd5fc85dfeba"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/itemClassificationScheme.csv",
+          "bytes": 5146,
+          "sha256": "8692802129e9768002909fa418c2b7999ba5f4545145df850be8974557ef71ad"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/method.csv",
+          "bytes": 319,
+          "sha256": "8a956d41ead70abe583c6d0121729ec8a0ffb4f1c9aa18017d587ff794d8a589"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/milestoneStatus.csv",
+          "bytes": 573,
+          "sha256": "f94f77b2e02f232e0167e0c6d554b72bfd7b8f1bbd0aaa92b8c26be395634ac7"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/milestoneType.csv",
+          "bytes": 1178,
+          "sha256": "29facf51886a1b2dba870583cbedde2a2d5ce70ca1ad2050f26057ee92fed94d"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/partyRole.csv",
+          "bytes": 1105,
+          "sha256": "a620f9b75533d55212cf28c6fd65ebaa92b688f173e85baee66c2f7b33aaef72"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/procurementCategory.csv",
+          "bytes": 515,
+          "sha256": "4a9690b192de0c07a67c97114c0f3005c25a029af1a9cdb277e50fbacdddb295"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/relatedProcess.csv",
+          "bytes": 990,
+          "sha256": "771f7a562576e1d23c306add087de2f481de590a8afba301bb9219f3f1a2f3b6"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/relatedProcessScheme.csv",
+          "bytes": 95,
+          "sha256": "48fc471501f47d38c20b3876dc18182eec42139f93cca125aff68e3ab2608e2c"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/releaseTag.csv",
+          "bytes": 3809,
+          "sha256": "93715540f04370186106503672ad8f3336e1afb08d98be94237652fd081e2aec"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/submissionMethod.csv",
+          "bytes": 534,
+          "sha256": "602446eab2b27ae780f2294df8d5f8c7f60ded7bbd2b3c41eb3b3d016eb2bb04"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/tenderStatus.csv",
+          "bytes": 807,
+          "sha256": "5737af013aad1d11fa21c48adede7e528b7fe4e56b5d64f220dce360a24728f0"
+        },
+        {
+          "path": "source/ocds/1.1.5/codelists/unitClassificationScheme.csv",
+          "bytes": 351,
+          "sha256": "5865b72764974981bf0a647fe3381066f0b73aa5ece9972a0db0ece8b009d9d6"
+        }
+      ]
+    },
+    {
+      "id": "eforms-sdk-1.16.1-metadata",
+      "source_url": "https://github.com/OP-TED/eForms-SDK/tree/1ee66d305497d8848b7dd66d205e19e9bb1db958/codelists",
+      "rights_evidence_url": "https://github.com/OP-TED/eForms-SDK/blob/1ee66d305497d8848b7dd66d205e19e9bb1db958/LICENSE",
+      "rights_summary": "CC-BY-4.0 metadata only; component term rights unresolved",
+      "files": [
+        {
+          "path": "source/eforms/1.16.1/LICENSE-CC-BY-4.0",
+          "bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "path": "source/eforms/1.16.1/codelists.json",
+          "bytes": 76446,
+          "sha256": "7b5d7b441f5964f9412e973c9776ac72cd0c632dc06dbeb0c5b530236ed3b760"
+        }
+      ]
+    },
+    {
+      "id": "epo-5.2.0",
+      "source_url": "https://github.com/OP-TED/ePO/tree/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation",
+      "rights_evidence_url": "https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation/ePO_core/owl_ontology/ePO_core.ttl",
+      "rights_summary": "All 42 pinned Turtle modules have an embedded EUPL v1.2 statement; retain the root notice. The README separately assigns CC BY 4.0 to documents. Review EUPL obligations and any exceptions before semantic release.",
+      "files": [
+        {
+          "path": "source/epo/5.2.0/LICENSE-EUPL-1.2",
+          "bytes": 13827,
+          "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/README.md",
+          "bytes": 1100,
+          "sha256": "615c07553d35e63db593f25789d5023d2f191b1e2058464894a2f4b56935af75"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/README.md",
+          "bytes": 580,
+          "sha256": "e1278c90b0bffd876621bd3edd23edd1a4d74008af5499785aae3e7e76744350"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/owl_ontology/eAccess.rdf",
+          "bytes": 6836,
+          "sha256": "093dba3ad99c62d8661fd631a2ab814dcbe0c9c0b4d0976825abb262ccd60c94"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/owl_ontology/eAccess.ttl",
+          "bytes": 4060,
+          "sha256": "839df0a6324ec0964b576ad2e9eee94e3dd945ce9a6c45083b01f1b006eeef5f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/owl_ontology/eAccess_restrictions.rdf",
+          "bytes": 6349,
+          "sha256": "8e5fcb909ced7abb2f79472569792081ade44ba8d0952aa0c852184085c78953"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/owl_ontology/eAccess_restrictions.ttl",
+          "bytes": 3247,
+          "sha256": "8b06a4b0c380863ab0acd3ff21174f13127d3f470113ce20e6281437a53c881f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/shacl_shapes/eAccess_shapes.rdf",
+          "bytes": 11865,
+          "sha256": "49100e5518329ac9b50e740fded5e4cb9a409a8e37355145f57714443bef2dae"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAccess/shacl_shapes/eAccess_shapes.ttl",
+          "bytes": 6359,
+          "sha256": "7d14b15e1366e1f89fa5d8b08659ab5a0beb5618d0717db4065da247eac55507"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/README.md",
+          "bytes": 716,
+          "sha256": "e2b9ad8b6f509f7468aa6dbac9bab856b83308e681197f8dcdfd882e19e79b04"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/owl_ontology/eAwarding.rdf",
+          "bytes": 6039,
+          "sha256": "c3b1e07b7a9728af6fd74b40d1a7b637f5d4fa9d1dfd1c74ef0c9c9c9ef41dea"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/owl_ontology/eAwarding.ttl",
+          "bytes": 3814,
+          "sha256": "90781265304f150c4817255067f613a355e5fe2bcccf942d366b820afa8d1ae9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/owl_ontology/eAwarding_restrictions.rdf",
+          "bytes": 6216,
+          "sha256": "6ee9b33c6ab26407ac89bc5b60028c7f3d96227072a62c4cf5f18d2cea8cab6f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/owl_ontology/eAwarding_restrictions.ttl",
+          "bytes": 3185,
+          "sha256": "94013d1adefc170c02876f74a80a83a786ee259fa9c37918ec79628724f63b1a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/shacl_shapes/eAwarding_shapes.rdf",
+          "bytes": 8886,
+          "sha256": "6d889930167b7b9aaa53201a497129544b07bc18c888fcdea78cb4781ecbeafc"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eAwarding/shacl_shapes/eAwarding_shapes.ttl",
+          "bytes": 5060,
+          "sha256": "0a4fa9f39934960f3ecadd2f8f276686b7f7972bafa26a624c0489a4cf4f6fa3"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/README.md",
+          "bytes": 669,
+          "sha256": "c66cc027c290e47afb2ef7508dbda9ec95407665995e0e2a3363ee4b27443353"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/owl_ontology/eCatalogue.rdf",
+          "bytes": 77039,
+          "sha256": "9a8ac92a60febb9b3c0e4236e9aa621cf353237ca49e17885027102f62aaf606"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/owl_ontology/eCatalogue.ttl",
+          "bytes": 41452,
+          "sha256": "727d4cd332b6fcc1f01d56edad563e7ed2115dd0ce2aae05a74aa46e88c3c727"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/owl_ontology/eCatalogue_restrictions.rdf",
+          "bytes": 85106,
+          "sha256": "6f02aab8227fd48873a084b2f32d3d30d543bbbc4c54ed23ef4e7b7e34e63f68"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/owl_ontology/eCatalogue_restrictions.ttl",
+          "bytes": 24662,
+          "sha256": "f83b61c4a51021339c1c18b187f155772de324cc0f7641596eadfe1147ff7af3"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/shacl_shapes/eCatalogue_shapes.rdf",
+          "bytes": 166178,
+          "sha256": "3137d8c15e55bc24075e4b435585baffbecec629aa58e63f3274f68e9efbe597"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eCatalogue/shacl_shapes/eCatalogue_shapes.ttl",
+          "bytes": 82749,
+          "sha256": "69a40f277d4713eec403e562b224133a6dc5e76888cf55ee32e178c832e6abe6"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/README.md",
+          "bytes": 592,
+          "sha256": "6f4f3e4058435c005c56abb22cef7f4cd11cbfc5b1ca11acc3e1150b89f61a5d"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/owl_ontology/eContract.rdf",
+          "bytes": 11182,
+          "sha256": "888455b563f0204866d512e5de0ce63e7b1edd4d036a27930b404450fc5ffb60"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/owl_ontology/eContract.ttl",
+          "bytes": 6371,
+          "sha256": "d9f0dc41bd409440143cf8b299f616fa0e9e552cb0ab59931d231c31630df146"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/owl_ontology/eContract_restrictions.rdf",
+          "bytes": 10506,
+          "sha256": "8c65ab3795ea542fe01e4267c88b70fbb2ff67d31874a26929142224eadf0720"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/owl_ontology/eContract_restrictions.ttl",
+          "bytes": 4682,
+          "sha256": "8a520320d0ae7173919316ccf1d7930ffb4e24c705eb1e9c055be3a4635cb637"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/shacl_shapes/eContract_shapes.rdf",
+          "bytes": 19523,
+          "sha256": "0820cf06decda0bec4586cf09a6243b9a6b177b0fad989fd6724710eb759a908"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eContract/shacl_shapes/eContract_shapes.ttl",
+          "bytes": 9876,
+          "sha256": "d551f73db95b024aeafe8eba73655c82d545d6a78aa3e221fc38f0463e650bb9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/README.md",
+          "bytes": 845,
+          "sha256": "fd08ddd7d09d77be411192496fed4c7303d6ce1d142ad4b3bb81e7de6439dd51"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/owl_ontology/eEvaluation.rdf",
+          "bytes": 17339,
+          "sha256": "b877a282c0a2e7477a4a2e45faa06d5e7c67e677123642eb5cfb59239c392d9e"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/owl_ontology/eEvaluation.ttl",
+          "bytes": 9545,
+          "sha256": "1f62d21ab0be989c5a879d8cf4057a629f3d27f972fa56b99a157a73621a11f0"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/owl_ontology/eEvaluation_restrictions.rdf",
+          "bytes": 16743,
+          "sha256": "399910feec73addb64503caaf197ff57971ac8ef63bda8142b563c08ec8e7e1b"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/owl_ontology/eEvaluation_restrictions.ttl",
+          "bytes": 6520,
+          "sha256": "b3579c02280885aea24115229866b60665c746e540593ce367f47ac52fc95430"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/shacl_shapes/eEvaluation_shapes.rdf",
+          "bytes": 31842,
+          "sha256": "7944c4a5e1561d45bbac8e816f075587565d409f113ab8f5608f766227852144"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eEvaluation/shacl_shapes/eEvaluation_shapes.ttl",
+          "bytes": 16043,
+          "sha256": "f1e001e13eb87b81bdd1a271fb0251db858d99d2ce4e0c5cc21f79d4e92d33f5"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/README.md",
+          "bytes": 627,
+          "sha256": "6166e5a4b2b3f848e6e24b33e86a4bd206f017f8633c7773b7073cb8d4d5f938"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/owl_ontology/eFulfilment.rdf",
+          "bytes": 69002,
+          "sha256": "becce7c548ebecf6cdedf87e34719b58df86e2f1cd2818f867eb357578c669ec"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/owl_ontology/eFulfilment.ttl",
+          "bytes": 36177,
+          "sha256": "05ec63332c340af72a0b1da3614fad4a7322f330bfa7417bc162904dee722a5a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/owl_ontology/eFulfilment_restrictions.rdf",
+          "bytes": 82525,
+          "sha256": "552f08e7ca956e63d27a4b8fcfd90483a8be1a83d199ae4d48273b0212eaed95"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/owl_ontology/eFulfilment_restrictions.ttl",
+          "bytes": 24061,
+          "sha256": "b83b08054016ef85d5d9c187e5805308a61fdeb242ac70af8b94f5f9310bda21"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/shacl_shapes/eFulfilment_shapes.rdf",
+          "bytes": 150491,
+          "sha256": "fb8b6364513557f1e36811e16d193d63b705720c7d8903060a73207bc4a3873a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eFulfilment/shacl_shapes/eFulfilment_shapes.ttl",
+          "bytes": 75066,
+          "sha256": "628c3ea3e818fdf5115692a2a0861a77f2181b99001e7ccf155989d23b48f0f6"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/README.md",
+          "bytes": 640,
+          "sha256": "38303eff60fbf4decd9bc55ab7e2c2e138e2ef74e9b252c20983ab4bf2aff7d9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/owl_ontology/eInvoicing.rdf",
+          "bytes": 44305,
+          "sha256": "65a80796d201b3d09066761249ced5f1a89863395d3ad45f2a9d710077bc9f9c"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/owl_ontology/eInvoicing.ttl",
+          "bytes": 23668,
+          "sha256": "71011461d2220103f6ad83727922d460701e85e343e716603f7036f03db04de0"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/owl_ontology/eInvoicing_restrictions.rdf",
+          "bytes": 49939,
+          "sha256": "779d21e98996df85b4db1282c456121b1b22578d287b99509e35413d08f1a241"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/owl_ontology/eInvoicing_restrictions.ttl",
+          "bytes": 15774,
+          "sha256": "e272a6b89b19015691d576c6a26956d15a084c926dad58a7498a5c3620e6ba1c"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/shacl_shapes/eInvoicing_shapes.rdf",
+          "bytes": 97041,
+          "sha256": "966b39ce94602eef0c12bef632c14bf8ba8e6d0918903690468328ea709dcba5"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eInvoicing/shacl_shapes/eInvoicing_shapes.ttl",
+          "bytes": 47588,
+          "sha256": "70766a1c0384caa8c4ab346ced5ad3dc3b01277dd4914a0b698b079af988c8c3"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/README.md",
+          "bytes": 923,
+          "sha256": "ef3690b21f1efdceb2ee429b7bf9786b1d300ad0303b4bf6bb1cdf0059d17941"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/owl_ontology/eNotice.rdf",
+          "bytes": 94030,
+          "sha256": "256020a04a825bc2d47cb34938f939081e4ad7f89fe887ae3deeb7f9e79a7d53"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/owl_ontology/eNotice.ttl",
+          "bytes": 46901,
+          "sha256": "d52ef551fe10fc2cc70b77695ba267fc2fe8f915a2dea1525a313c3ff353c529"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/owl_ontology/eNotice_restrictions.rdf",
+          "bytes": 84785,
+          "sha256": "d0b1ca6fc236893ad4ff2fa090da03c8b33c75a8ddd33c31428c066724d73bd9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/owl_ontology/eNotice_restrictions.ttl",
+          "bytes": 13829,
+          "sha256": "d67f0d909d9b6e149e2ca295b7133120bd91e62645c156d78d911b66877d9001"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/shacl_shapes/eNotice_shapes.rdf",
+          "bytes": 124450,
+          "sha256": "382389a2c475d3f9b67dad5e9ed611f5aae947922d12b233edd5e414d5c0f7c9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eNotice/shacl_shapes/eNotice_shapes.ttl",
+          "bytes": 66069,
+          "sha256": "228b6e8709e53048444944dd58fc8213e1fbe0752eb7c8e347207ade2930754a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/README.md",
+          "bytes": 601,
+          "sha256": "60851a2965b0b6a2f1e218ab1ade054ae02ac32ccfd63c6007b54e650269dc71"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/owl_ontology/eOrdering.rdf",
+          "bytes": 62628,
+          "sha256": "8a583eb1d1097e06b4849099d6bb85f887840745a8422ee472b13d838c473cec"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/owl_ontology/eOrdering.ttl",
+          "bytes": 33365,
+          "sha256": "eb0d543c9c9e4e2a3660e8a01af8dbadb37e339c00f3fc67365cdc1c5f3d8f60"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/owl_ontology/eOrdering_restrictions.rdf",
+          "bytes": 91925,
+          "sha256": "d1d532e77c9ed95e35bd7259fb06e38e68a983fd7f8ac3dd7ae92071a6b5ea4d"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/owl_ontology/eOrdering_restrictions.ttl",
+          "bytes": 23947,
+          "sha256": "2cdf212e3cdb07cd61ac30a2e5e632a98a73646e58c6b99a6924e4965ee7ca7d"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/shacl_shapes/eOrdering_shapes.rdf",
+          "bytes": 169620,
+          "sha256": "30bcc2005142077e6573c35e182ee2fa372e17daf74f8e57fede919811ad5025"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eOrdering/shacl_shapes/eOrdering_shapes.ttl",
+          "bytes": 83823,
+          "sha256": "ef2371245e7589ac859c87d57d12ad2a45bfc487c20bfdf479072d4d71c716e5"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/README.md",
+          "bytes": 600,
+          "sha256": "1ec1f118a27f208b43d93ff434cac99bea48c6786bdf128b4420c3fe237a771c"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/owl_ontology/ePO_core.rdf",
+          "bytes": 460889,
+          "sha256": "e7dc9851e1a1def063c0109f8d7a97c9f76663f07737dafee937adbd6295b309"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/owl_ontology/ePO_core.ttl",
+          "bytes": 258492,
+          "sha256": "a9e1e8d6a482df087d3df863241b9d5ecee540069d6fbd5503da038f160cf69e"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/owl_ontology/ePO_core_restrictions.rdf",
+          "bytes": 517190,
+          "sha256": "24cb2550b639ede45824356d30b3c0b99575e361f8942cc8bc2654637e4a2ec8"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/owl_ontology/ePO_core_restrictions.ttl",
+          "bytes": 140450,
+          "sha256": "ae6efd55b6a93deace41face3f5cdb1556af9bb304961ee924baa4f31edceb97"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/shacl_shapes/ePO_core_shapes.rdf",
+          "bytes": 1000491,
+          "sha256": "dd9444053fe0838a1b04488faf8cb30771db651899ed4e111039a5a00ad817cd"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePO_core/shacl_shapes/ePO_core_shapes.ttl",
+          "bytes": 503574,
+          "sha256": "c6f9ca8c278fb3d1267181afcef59d54923076c196fd07e4a28c6fea9f45cae9"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/README.md",
+          "bytes": 597,
+          "sha256": "ff0591d7a11e131b7f836c5037f0ba5baee7d1ea106145799f7ad6f4e2d08613"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/owl_ontology/ePayment.rdf",
+          "bytes": 13894,
+          "sha256": "d853e63a31f7349d027cd4c1d8e89535adda0b560da423f6fe1822e102234892"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/owl_ontology/ePayment.ttl",
+          "bytes": 7546,
+          "sha256": "4169349bbe94c5e5ca64b3b49a93e09c6ba4acbd358c0685ff081424c499131a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/owl_ontology/ePayment_restrictions.rdf",
+          "bytes": 15895,
+          "sha256": "6ebe7d07e13318c9bb1a4566d1fd56c72716aefaaa3e90eee4d814596f6f5233"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/owl_ontology/ePayment_restrictions.ttl",
+          "bytes": 6180,
+          "sha256": "ad388dd4a51e56d49e6c30904f9a66207c0f3b183df6284c2f538fbfdd5cc46c"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/shacl_shapes/ePayment_shapes.rdf",
+          "bytes": 27412,
+          "sha256": "98b2ae4ed075adf2e7fc1566a5aeb5e65851acbe380a0a879566c4105a53f2d8"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/ePayment/shacl_shapes/ePayment_shapes.ttl",
+          "bytes": 13367,
+          "sha256": "464ef9c3f043c507aca054943489f1bf4219c3d45d0113e07f5065e15b6c631f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/README.md",
+          "bytes": 900,
+          "sha256": "fc7cdc149648ae9537fb8b4f67cd57b2a5b9081cc528f364b5a51fb2e7190cc8"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/owl_ontology/eQualification.rdf",
+          "bytes": 13530,
+          "sha256": "028fd44a46334bace4c0a6af13fa0b104c6606199d21fa8f91807949b64f2d93"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/owl_ontology/eQualification.ttl",
+          "bytes": 7438,
+          "sha256": "50aa4ed67847c9c6f5f7684848a2dbd8fefc180f75bfd0fb2c528b5d17172ff4"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/owl_ontology/eQualification_restrictions.rdf",
+          "bytes": 19204,
+          "sha256": "b3655ac1898a62eefb21fd6cfe6e375e67d4fa12081c9789cc80d7170dcee6d8"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/owl_ontology/eQualification_restrictions.ttl",
+          "bytes": 6522,
+          "sha256": "00c9ea064bf94cf6dd51cb90d4c473fb58273945f12cdeaa54b33a55cc2d7208"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/shacl_shapes/eQualification_shapes.rdf",
+          "bytes": 28930,
+          "sha256": "7a926830f77f51e5c394b1b4bfb7005a2c555550a05822827b8fcd277cbdfd56"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eQualification/shacl_shapes/eQualification_shapes.ttl",
+          "bytes": 14941,
+          "sha256": "42d542bf100f0ab28c6f659ee11e788a812ef73cbdb01feb1e4dda43067923d3"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/README.md",
+          "bytes": 737,
+          "sha256": "42e6910a667b69234b06249e0e4508640ef00c1948e5fc9319baf4a5c9a16e18"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/owl_ontology/eRequest.rdf",
+          "bytes": 11378,
+          "sha256": "11324dc82d40b6e6982f6dfef585606a55e77f4be1d5840a5a1ad43c43587cbb"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/owl_ontology/eRequest.ttl",
+          "bytes": 6381,
+          "sha256": "6869d3aa2f0bba15aa51793f48cc3fbfecba60aaf4e282187013c68307f86230"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/owl_ontology/eRequest_restrictions.rdf",
+          "bytes": 10635,
+          "sha256": "0fa68c7e748bb82e5391597999d7efa53a58a416eaef11ef4a96d0c19ea8305f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/owl_ontology/eRequest_restrictions.ttl",
+          "bytes": 4625,
+          "sha256": "d5e159b8a49cbb24ca75a0298eb5e6ee7124e4746f2810fe530e5b4edf76d196"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/shacl_shapes/eRequest_shapes.rdf",
+          "bytes": 19368,
+          "sha256": "93d562212d1166f7f55f3f2d23da435f1b0d6206d55b043f202e5c7c6763cbcc"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eRequest/shacl_shapes/eRequest_shapes.ttl",
+          "bytes": 10558,
+          "sha256": "6df4462caa146d0860b5709b2faf024f119582fc1686dbbb791f6a220582de5f"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/README.md",
+          "bytes": 603,
+          "sha256": "eaa10fca0aa2787dad775d183ad0e8f6a040582c6828828d5a10422fd4f26cb6"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/owl_ontology/eSubmission.rdf",
+          "bytes": 17724,
+          "sha256": "41fffc42800fa5a9ca8a916c46d246ab21d05e15f266358c52d54b14c574ea90"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/owl_ontology/eSubmission.ttl",
+          "bytes": 10000,
+          "sha256": "40bfe98d55401014c05edbf3faf6fc6945ed41dbc6235cf531ba35c8a8bfdbb1"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/owl_ontology/eSubmission_restrictions.rdf",
+          "bytes": 15508,
+          "sha256": "81e5f8138c1494589d514ff6974c37760cf0b743d2e49eed28215278785ec15b"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/owl_ontology/eSubmission_restrictions.ttl",
+          "bytes": 6013,
+          "sha256": "43ca5d6fe08fd1ce4c9e3b63f3f60bbe2260da66867924855075b69712f5c96a"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/shacl_shapes/eSubmission_shapes.rdf",
+          "bytes": 29609,
+          "sha256": "d25ea364d22338d7841f2d4508a94bed07c7bbcf326339eee338f7535c5ca073"
+        },
+        {
+          "path": "source/epo/5.2.0/implementation/eSubmission/shacl_shapes/eSubmission_shapes.ttl",
+          "bytes": 15779,
+          "sha256": "dc58f6efb2deead3a2de1c2ca6ca03d46208d4e6c78512e6448e8e5f8e2c00a8"
+        }
+      ]
+    },
+    {
+      "id": "gds-lgam-2026-12-26",
+      "source_url": "https://architecture.cddo.cabinetoffice.gov.uk/gds-local/index.html",
+      "rights_evidence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "rights_summary": "OGL-3.0",
+      "files": [
+        {
+          "path": "source/gds-local/lgam/2026-12-26/index.html",
+          "bytes": 90145,
+          "sha256": "c6aba733a5e9fc630c33afdfdd33cb1d6b75952475f4d1fea832af79210cee57"
+        }
+      ]
+    },
+    {
+      "id": "lgts-fork-2bada8b",
+      "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/tree/2bada8b63e5f4abaf8610e3544000bf19118ae0c",
+      "rights_evidence_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/LICENSE",
+      "rights_summary": "MIT code/seed; upstream taxonomy provenance requires review",
+      "files": [
+        {
+          "path": "source/lgts/2bada8b/LICENSE-MIT",
+          "bytes": 1078,
+          "sha256": "6303c7a566e59f0b6708c68334b2c526b0c5486798de16863c16ee354b535a6f"
+        },
+        {
+          "path": "source/lgts/2bada8b/ct_lgam_app_types.sql",
+          "bytes": 22882,
+          "sha256": "7bc05c22a5f880fc905e063366631ca23d23e33505635a973970464619e87fcb"
+        },
+        {
+          "path": "source/lgts/2bada8b/fetch_contracts.php",
+          "bytes": 47942,
+          "sha256": "cbcbe2bb0935d3eb6e06d28cd1e8b3e100dcadb554e27de3aed7b8629ab30bb1",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/fetch_contracts.php"
+        },
+        {
+          "path": "source/lgts/2bada8b/import_fts.php",
+          "bytes": 14822,
+          "sha256": "b46363a9a3abb97566af8e0df9fed049347f084bc27e65b0c0da6daa648ed263",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/import_fts.php"
+        },
+        {
+          "path": "source/lgts/2bada8b/lgam_classify.php",
+          "bytes": 28031,
+          "sha256": "d7507ca185e7b9a350d979214b38e7a9f9c538aaf3e02dba68be363dc94fb45e"
+        },
+        {
+          "path": "source/lgts/2bada8b/refresh_fts.php",
+          "bytes": 17546,
+          "sha256": "fad809f3cede801b9bb95def5094109c1b5aaa32312013559fe9de73b9d15dcc",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/contracts/refresh_fts.php"
+        },
+        {
+          "path": "source/lgts/2bada8b/schema.sql",
+          "bytes": 29723,
+          "sha256": "67782e34d28f1285c1a2ad0815eb2f5393b792626aae7ca2f210e6af25822a5f",
+          "source_url": "https://github.com/chris-page-gov/lg-transparency-spend/blob/2bada8b63e5f4abaf8610e3544000bf19118ae0c/db/schema.sql"
+        }
+      ]
+    }
+  ],
+  "excluded_components": [
+    {
+      "id": "ocds-currency-iso-4217",
+      "source_url": "https://standard.open-contracting.org/schema/1__1__5/codelists/currency.csv",
+      "source_sha256": "c9c53f5367d44f4893610e01ccd03c513d41b094824263f2f0d25eb8133cdef5",
+      "source_bytes": 6647,
+      "observed_rows": 302,
+      "publication": "metadata-only",
+      "reason": "OCDS identifies this as an ISO 4217 currency list; full collection redistribution terms need confirmation from ISO/SIX."
+    }
+  ]
+}

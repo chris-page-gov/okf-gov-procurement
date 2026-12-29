@@ -1,0 +1,50 @@
+Facilitator notes for the Warwickshire procurement review
+
+Share just the participant pack or the three participant files
+“Start here.html”, “Participant booklet.pdf” and “Read me.txt”.
+For an exercise with the proposed answers entirely withheld, give out only
+the booklet. The interactive version contains the answers for local use.
+
+Before the session, agree a private return route and how long to keep the
+files. Give each reviewer a fresh copy. Ask them to use public evidence only.
+Choose a mix of people who use the information and people who maintain it.
+
+A suggested 20-minute session
+
+  2 minutes   Pick two cases. Ask what decision the person needs to make.
+  7 minutes   Collect individual answers and sources before revealing either.
+  6 minutes   Reveal the original wording, then the worked example. Ask
+              what could go wrong if a colleague followed that advice.
+  5 minutes   Record verdicts independently. Agree which facts to check,
+              who will check them and how to test a revision.
+
+Useful pairings
+
+  Finance and transparency        1 and 3       2 for the payment code
+  Procurement and suppliers       4 and 5       2 for the proposed mapping
+  Architecture and digital         6 and 7       5 for a missing search hit
+  Information governance           8 and 10      9 for conflicting editions
+
+The case numbers follow the booklet. Keep each GQ identifier with the
+response. “Facilitator key.pdf” gives the original answer, reasoning and
+challenge on the same page number as the question in the booklet.
+
+Compare responses
+
+Open “Compare reviews.html”. Select one latest JSON file per participant
+together. Every selection replaces the previous one. The tool flags files
+from other versions. It excludes all copies of a repeated review reference.
+A fresh browser session starts a new reference, so check for repeat attempts.
+A reference does not prove identity. Review privately before projecting or
+printing anything. Use the same categories for paper returns and note their
+separate counts. Do not invent electronic answers for paper reviewers.
+
+For each GQ, record the Gold revision, number invited, completed responses,
+partial and skipped cases, verdict counts, evidence, proposed correction,
+responsible role and next check. Preserve minority concerns. Recheck facts
+against the original records. Test revised wording with a new case. Record
+explicit owner decisions separately from workshop opinions. Keep unresolved
+rights questions with the rights owner. Nothing here authorises publication.
+
+Only share an agreed, anonymised summary. Keep review files, notes and
+printouts out of public repositories. Clear the comparison and close the tab.

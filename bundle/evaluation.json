@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "checks": [
+        "negative-control mapping retains no-mapping-asserted",
+        "WCC and CPV endpoints resolve to described graph nodes",
+        "no direct equivalence/mapping predicate joins the endpoints"
+      ],
+      "human_review": "Confirm source-code meaning and any future mapping with WCC finance/data owners and CPV experts.",
+      "question_id": "GQ-001",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "GDS snapshot has 100 concepts and pinned GDS source links",
+        "local fork has 177 concepts and pinned fork source links",
+        "no direct equivalence/mapping triple joins the two sets"
+      ],
+      "human_review": "Verify publisher/authority status, snapshot date, derivation evidence and the scope of the GDS OGL statement.",
+      "question_id": "GQ-004",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "19 OCDS schemes and 140 admitted terms reconcile",
+        "currency scheme is metadata-only with 302 observed source rows",
+        "no currency term nodes are imported and manifest retains rights gap"
+      ],
+      "human_review": "Confirm licence scope and component provenance with rights holders; machine presence cannot grant reuse permission.",
+      "question_id": "GQ-006",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "273 eForms lists are present as metadata schemes",
+        "every list carries metadata-only and component-review markers",
+        "no eForms component term nodes are imported"
+      ],
+      "human_review": "Review the exact eForms component files, licences and third-party terms for each intended reuse operation.",
+      "question_id": "GQ-007",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "three pinned PHP rule tables contain 46, 34 and 32 distinct keys",
+        "all three have the same six CPV division gates",
+        "rule-key sets differ; source files are hash checked and never executed"
+      ],
+      "human_review": "Run a fixed notice fixture through each real import/refresh path before claiming behavioural differences or parity.",
+      "question_id": "GQ-009",
+      "status": "machine_pass"
+    },
+    {
+      "checks": [
+        "75 EU assets are catalogue entries with no imported terms",
+        "seven asset pages display a licence field; the remainder are unresolved",
+        "67 new EU-to-SDK links remain reified metadata relationships",
+        "each of 42 ePO Turtle modules carries its file-evidenced EUPL 1.2 licence"
+      ],
+      "human_review": "Confirm each desired EU authority-list asset with the Publications Office rights team before importing terms; review ePO attribution and EUPL obligations before a reusable release.",
+      "question_id": "GQ-010",
+      "status": "machine_pass"
+    }
+  ],
+  "fork_audit_sha256": "3af0865aed7e3fa69bb9b532417a7017a364fe4df3044e2524c9dfa742cd7e04",
+  "global_invariants": {
+    "all_mapping_assertions_have_source_links": true,
+    "described_mapping_endpoints": 149,
+    "explicit_unresolved_field_candidates": 1,
+    "mapping_assertions": 75,
+    "nquads": 42248
+  },
+  "gold_questions_sha256": "db4b4b6b6c3f4f0d0d28e11e3af926a7e38cded3ba3a7c489aac06b608c2f5d4",
+  "gold_schema": "okf-procurement-gold-questions.v1",
+  "graph_sha256": "898a010d2b82ed90a97840d80478d3e01b343167eea161496aa79281f0631a53",
+  "limitations": [
+    "These checks validate graph structure and explicit safeguards only.",
+    "They do not establish policy correctness, legal applicability, source completeness, rights permission or user utility.",
+    "Gold answers remain draft fixtures and require subject-matter and user review."
+  ],
+  "question_coverage": {
+    "human_review_only": 4,
+    "human_review_only_ids": [
+      "GQ-002",
+      "GQ-003",
+      "GQ-005",
+      "GQ-008"
+    ],
+    "machine_checked": 6,
+    "total": 10
+  },
+  "schema": "okf-procurement-gold-evaluation.v1",
+  "status": "machine-structural-checks-passed"
+}

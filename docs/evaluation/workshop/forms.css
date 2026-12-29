@@ -1,0 +1,26 @@
+nav .chosen{margin:15px 0 0;border-bottom:1px solid var(--line);padding-bottom:14px}
+nav h3{margin-top:18px}
+nav .prog strong{font-size:17px}
+nav progress{display:block;margin:9px 0 5px}
+.head .row{width:auto}
+#mobile #count{font-size:14px;white-space:nowrap}
+.brief p{margin:2px 0 0}
+.reflect,.handover{border:1px solid var(--line);padding:18px 20px;border-radius:10px;background:#f5f9fa}
+.reflect{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.reflect p{font-size:15px;margin-top:3px}
+.reflect button{flex-shrink:0}
+.handover h2{margin-bottom:7px}
+.handover .row{margin:16px 0 12px}
+.formLink{display:inline-flex;text-align:center;justify-content:center;align-items:center;gap:9px;border:1px solid var(--teal);padding:9px 15px;border-radius:6px;font-weight:650;background:white;color:var(--teal);min-height:44px}
+.formLink:hover{background:var(--sea)}
+.formLink.primary{background:var(--teal);color:white;text-decoration:none}
+.formLink.primary:hover{background:#004a42;text-decoration:underline}
+.formLink span{font-size:20px;line-height:1}
+@media(max-width:660px){
+  .reflect{display:block}
+  .reflect button{margin-top:14px}
+  .reflect button,.formLink,.handover button{width:100%}
+  .handover,.reflect{padding:15px}
+  .head .row{width:100%;gap:12px}
+  .head button{flex:1}
+}

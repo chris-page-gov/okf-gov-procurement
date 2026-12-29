@@ -1,0 +1,1174 @@
+$schema: https://chris-page-gov.github.io/okf-explorer/profile/authoring/v2/domain-profile.schema.json
+schema: okf-domain-profile.v2
+profile_id: urn:okf-domain-profile:uk-local-government-procurement:v2
+version: 0.1-draft
+status: draft
+prepared_at: '2026-12-26T23:31:41Z'
+research_cutoff: '2026-12-26'
+title: UK local government procurement domain profile
+description: A draft handoff for bounded, source-linked discovery of local government procurement information.
+  It records candidate standards, evidence limits and evaluation needs; it does not authorise a build or
+  publication.
+intent:
+  problem: People need to discover and compare local government procurement information while understanding
+    its source, meaning, date and rights.
+  desired_outcomes:
+    - Support bounded procurement questions with source-linked records and explicit classification provenance.
+    - Make gaps, ambiguous mappings and unresolved rights visible.
+  non_goals:
+    - This profile does not establish legal advice, procurement compliance, completeness or an official
+      government service.
+    - This profile does not authorise acquiring restricted vocabulary terms or building a graph.
+  target_okf_version: '0.3'
+  risk_level: high
+input_snapshot:
+  locations:
+    - Public source specifications and guidance identified in this profile; no procurement-record corpus is
+      included.
+  snapshot_id: research-snapshot-2026-12-26
+  inventory_sha256: unknown
+  item_count:
+  byte_count:
+  sampling_method: Source and standard inventory from bounded desk research; this is not a census of
+    procurement notices or local authority spend records.
+  exclusions:
+    - Notice-level procurement data and local authority datasets were not acquired or inventoried.
+    - Full vocabulary term lists are excluded where rights remain unresolved.
+collection_profile:
+  document_families:
+    - Procurement notices
+    - Local authority expenditure and transparency records
+    - Procurement standards and guidance
+  formats:
+    - Structured notice data
+    - CSV or spreadsheet extracts
+    - HTML guidance and specifications
+  languages:
+    - en-GB
+  date_ranges: []
+  representation_relationships:
+    - A notice may have source-native classifications and one or more proposed cross-standard mappings.
+  duplicate_policy: Preserve source records and identifiers; deduplicate only with explicit source identity
+    evidence.
+  extraction_constraints:
+    - No live dataset inventory or extraction has been performed.
+  sensitivity_findings:
+    - No personal or commercially sensitive records were assessed; do not infer their absence.
+scope:
+  record_definition: One source-native procurement notice, spend record or authoritative standard/guidance
+    document, with record family kept explicit.
+  included:
+    - UK procurement standards and guidance relevant to local government discovery, within the sources listed
+      below.
+    - Candidate public procurement and transparency records only after a separately declared source snapshot
+      is reviewed.
+  excluded:
+    - Uninventoried records and authorities.
+    - Full terms from CPV, CPC, UNSPSC or GPC while reuse rights remain unresolved.
+  boundary_status: discovery-only
+  denominators:
+    - id: DEN-NOTICES
+      description: Eligible notice and spend records in a future fixed source snapshot
+      value:
+      as_of: '2026-12-26'
+      basis: No records acquired or inventoried; denominator intentionally unknown.
+      evidence_refs:
+        - EV-SCOPE
+  unexplained_omissions:
+    - No source-population census exists; geographic, temporal and authority coverage cannot be claimed.
+  snapshot_policy: snapshot-bounded
+authority_model:
+  source_authorities:
+    - The issuing authority is authoritative for its own notices, identifiers and guidance.
+  semantic_authorities:
+    - Each standard governs only its stated scope and version; a crosswalk is a separately evidenced research
+      assertion.
+  operational_authorities:
+    - No producer or consumer implementation is in scope for this draft.
+  decision_authorities:
+    - A named domain owner and relevant procurement experts must review mappings and release decisions;
+      neither is assigned here.
+claims:
+  - id: CLAIM-CPV
+    statement: UK public procurement notices require CPV classification where the relevant notice rules apply.
+    claim_status: corroborated
+    workflow_status: proposed
+    derivation: expert-asserted
+    authority: UK procurement notice requirements; exact applicability must be checked for each notice type
+      and regime.
+    confidence:
+      level: medium
+      score:
+      calibrated: false
+      method: Desk-research summary; applicability not exhaustively tested.
+      basis:
+        - EV-CPV
+      limitations:
+        - This statement is deliberately scoped to relevant notices and is not a claim about every procurement
+          record.
+    evidence_refs:
+      - EV-CPV
+    decision_refs: []
+    gap_refs:
+      - GAP-APPLICABILITY
+  - id: CLAIM-LGTC
+    statement: The Local Government Transparency Code for England requires a merchant category field but does
+      not prescribe a national controlled list; it recommends SeRCOP.
+    claim_status: corroborated
+    workflow_status: proposed
+    derivation: expert-asserted
+    authority: MHCLG Local Government Transparency Code and CIPFA SeRCOP materials.
+    confidence:
+      level: medium
+      score:
+      calibrated: false
+      method: Desk-research summary; local implementation variation not enumerated.
+      basis:
+        - EV-LGTC
+        - EV-SERCOP
+      limitations:
+        - England scope; no authority-by-authority compliance assessment.
+    evidence_refs:
+      - EV-LGTC
+      - EV-SERCOP
+    decision_refs: []
+    gap_refs:
+      - GAP-LOCAL-COVERAGE
+  - id: CLAIM-LGAM
+    statement: GDS Local Government Architecture Model (LGAM) work is evolving and published material is under
+      the Open Government Licence.
+    claim_status: corroborated
+    workflow_status: proposed
+    derivation: expert-asserted
+    authority: GDS LGAM publication.
+    confidence:
+      level: medium
+      score:
+      calibrated: false
+      method: Desk-research summary; recheck version and licence at use.
+      basis:
+        - EV-LGAM
+      limitations:
+        - Evolution means version-specific review is required.
+    evidence_refs:
+      - EV-LGAM
+    decision_refs: []
+    gap_refs:
+      - GAP-LGAM-VERSION
+  - id: CLAIM-SOCIAL
+    statement: Public LinkedIn comments provide qualitative signals about practitioner language and pain
+      points.
+    claim_status: hypothesis
+    workflow_status: proposed
+    derivation: expert-asserted
+    authority: Public comments; not representative or normative evidence.
+    confidence:
+      level: low
+      score:
+      calibrated: false
+      method: Qualitative signals only; not a sampled study.
+      basis:
+        - EV-LINKEDIN
+      limitations:
+        - Not suitable to establish requirements, prevalence or official terminology.
+    evidence_refs:
+      - EV-LINKEDIN
+    decision_refs: []
+    gap_refs:
+      - GAP-USER-RESEARCH
+sources:
+  - id: SRC-UK-CPV
+    title: Common Procurement Vocabulary (CPV)
+    owner: European Union Publications Office / UK procurement authorities
+    authority_role: official-reference
+    url: https://simap.ted.europa.eu/cpv
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Procurement classification standard
+    access_methods:
+      - Public specification and catalogue reference
+    formats:
+      - Web pages and code lists
+    schemas: []
+    identifier_model: Preserve CPV code and version exactly as supplied.
+    version_model: Record the CPV edition or source snapshot with every code.
+    update_cadence: Check issuing source for current version.
+    coverage: Relevant UK public procurement notices use CPV; applicability depends on notice and regime.
+    known_omissions:
+      - No full CPV terms included pending rights review.
+    acquisition_method: Catalogue identifier reference only; no term-list acquisition authorised.
+    rights_ref: RIGHT-VOCAB
+    freshness_policy: Record version and observation date; recheck before operational use.
+    evidence_refs:
+      - EV-CPV
+  - id: SRC-LGTC
+    title: Local Government Transparency Code 2015
+    owner: Ministry of Housing, Communities and Local Government
+    authority_role: authoritative
+    url: https://www.gov.uk/government/publications/local-government-transparency-code-2015
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Government transparency guidance
+    access_methods:
+      - Public guidance
+    formats:
+      - HTML
+      - PDF
+    schemas: []
+    identifier_model: Use source title and publication/version metadata.
+    version_model: Pin publication and amendments.
+    update_cadence: Review official publication page for updates.
+    coverage: England local authorities within the Code scope.
+    known_omissions:
+      - No authority-level reporting inventory.
+    acquisition_method: Link and cite guidance; no dataset acquisition.
+    rights_ref: RIGHT-OGL
+    freshness_policy: Record version and observation date.
+    evidence_refs:
+      - EV-LGTC
+  - id: SRC-SERCOP
+    title: Service Reporting Code of Practice (SeRCOP)
+    owner: Chartered Institute of Public Finance and Accountancy
+    authority_role: official-reference
+    url: https://www.cipfa.org/policy-and-guidance/publications/service-reporting-code-of-practice
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Recommended accounting and reporting guidance
+    access_methods:
+      - Public catalogue reference
+    formats:
+      - Publication
+    schemas: []
+    identifier_model: Preserve edition and source reference.
+    version_model: Edition-specific.
+    update_cadence: Check CIPFA catalogue.
+    coverage: Recommended reference for service expenditure reporting; not a prescribed national
+      merchant-category list.
+    known_omissions:
+      - Full publication access/rights not assessed.
+    acquisition_method: Catalogue reference only.
+    rights_ref: RIGHT-SERCOP
+    freshness_policy: Recheck edition and access terms.
+    evidence_refs:
+      - EV-SERCOP
+  - id: SRC-LGAM
+    title: Local Government Architecture Model (LGAM)
+    owner: Government Digital Service
+    authority_role: authoritative
+    url: https://www.gov.uk/government/collections/local-government-association-model
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Evolving government data model
+    access_methods:
+      - Public publication
+    formats:
+      - HTML
+      - machine-readable artefacts where offered
+    schemas: []
+    identifier_model: Preserve model identifiers and version.
+    version_model: Pin release/snapshot; evolving.
+    update_cadence: Review publication for changes.
+    coverage: Model scope and maturity vary by release.
+    known_omissions:
+      - No field-level conformance assessment.
+    acquisition_method: Published LGAM material is stated under OGL v3.0; review embedded third-party
+      material.
+    rights_ref: RIGHT-OGL
+    freshness_policy: Record exact publication/version date.
+    evidence_refs:
+      - EV-LGAM
+  - id: SRC-OCDS
+    title: Open Contracting Data Standard
+    owner: Open Contracting Partnership
+    authority_role: official-reference
+    url: https://standard.open-contracting.org/1.1.5/en/
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Procurement data standard
+    access_methods:
+      - Public documentation and codelists
+    formats:
+      - JSON
+    schemas: []
+    identifier_model: Preserve OCDS release and compiled release identifiers.
+    version_model: Pin OCDS 1.1.5.
+    update_cadence: Versioned standard.
+    coverage: Broad contracting process data model; mapping to local government records needs field-level
+      review.
+    known_omissions: []
+    acquisition_method: Standard and full core codelists may be used under Apache 2.0; verify included
+      extensions separately.
+    rights_ref: RIGHT-OCDS
+    freshness_policy: Pin version and capture retrieval date.
+    evidence_refs:
+      - EV-OCDS
+  - id: SRC-EPO
+    title: eProcurement Ontology (ePO)
+    owner: European Commission
+    authority_role: official-reference
+    url: https://github.com/OP-TED/ePO
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Procurement ontology
+    access_methods:
+      - Public repository and release reference
+    formats:
+      - OWL/RDF
+    schemas: []
+    identifier_model: Preserve ontology IRIs and release.
+    version_model: Pin ePO 5.2.0.
+    update_cadence: Versioned releases.
+    coverage: EU procurement ontology; applicability to UK local government requires mapping review.
+    known_omissions: []
+    acquisition_method: Pin version 5.2.0; check the embedded EUPL v1.2 statements in each Turtle module and retain upstream notices.
+    rights_ref: RIGHT-EU
+    freshness_policy: Record release tag and retrieval date.
+    evidence_refs:
+      - EV-EPO
+  - id: SRC-EFORMS
+    title: eForms SDK
+    owner: European Commission / Publications Office
+    authority_role: official-reference
+    url: https://github.com/OP-TED/eForms-SDK
+    access_status: documented-not-tested
+    access_tested_at: '2026-12-26T23:31:41Z'
+    source_families:
+      - Procurement notice schema and codelists
+    access_methods:
+      - Public SDK repository
+    formats:
+      - XML
+      - JSON
+    schemas: []
+    identifier_model: Preserve SDK version and source identifiers.
+    version_model: Pin SDK 1.16.1.
+    update_cadence: Versioned releases.
+    coverage: EU eForms notice model; mixed rights across artefacts.
+    known_omissions:
+      - No reuse rights decision for all components.
+    acquisition_method: Catalogue identifiers only until component-level rights are reviewed.
+    rights_ref: RIGHT-MIXED
+    freshness_policy: Pin exact version and review component licences.
+    evidence_refs:
+      - EV-EFORMS
+users:
+  - id: USER-PROCUREMENT
+    role: Local authority procurement and transparency analyst
+    context: Find and compare procurement notices or spend records across declared sources.
+    authority_requirement: Every classification and mapping must identify its source, version and evidence;
+      unresolved mappings remain visible.
+    accessibility_language_needs:
+      - Plain English labels; en-GB.
+    needs:
+      - Find records using source-native and carefully reviewed classifications.
+      - Understand geographic, temporal and source coverage.
+      - Inspect evidence and distinguish mandatory, recommended and exploratory terms.
+    risks:
+      - Mistaking a proposed crosswalk for an authoritative equivalence.
+      - Treating absent records as evidence of no procurement or no spend.
+    evidence_refs:
+      - EV-CPV
+      - EV-LGTC
+      - EV-LINKEDIN
+tasks:
+  - id: TASK-DISCOVER
+    user_ids:
+      - USER-PROCUREMENT
+    goal: Find procurement records relevant to a declared local government question.
+    context: Search across a fixed, versioned source snapshot.
+    authority_requirement: Results expose source, record date, source-native identifiers and coverage
+      boundary.
+    required_evidence:
+      - Source record URL or identifier
+      - Observation/publication date
+      - Classification scheme and version
+      - Snapshot inclusion/exclusion status
+    freshness_tolerance: Must be set by the owner for each source before operational use.
+    likely_confusions:
+      - CPV versus expenditure/service classifications
+      - Mandatory notice classification versus local merchant categories
+      - Recommended vocabulary versus prescribed national list
+    consequences_of_error:
+      - False comparison, misleading completeness claim or unsupported compliance inference.
+    hard_failures:
+      - A mapping is labelled exact without evidence.
+      - An unresolved or missing classification is hidden.
+    success: Users can retrieve matching records and inspect why each is included, how it is classified and
+      which evidence supports any mapping.
+terminology: []
+semantic_model:
+  entity_types:
+    - id: TYPE-NOTICE
+      label: Procurement notice or spend record
+      source_native_type: source-specific record
+      proposed_class: Keep source-native record family and type; do not collapse notices and expenditure
+        records.
+      identity_key: Source authority plus source-native record identifier.
+      version_key: Source-native revision/version where available; otherwise unknown.
+      required_properties:
+        - Source identifier
+        - Source authority
+        - Record family
+        - Source observation or publication date
+      optional_properties:
+        - CPV code
+        - Merchant category
+        - Other source-declared classification
+      examples: []
+      excluded_conflations:
+        - A notice is not an expenditure transaction.
+        - A merchant category is not a CPV code.
+      task_refs:
+        - TASK-DISCOVER
+      evidence_refs:
+        - EV-CPV
+        - EV-LGTC
+  identifier_schemes:
+    - id: ID-CPV
+      issuer: European Union Publications Office
+      syntax: Source-native CPV code; do not reproduce full term lists while rights are unresolved.
+      scope: Procurement notice classification where applicable.
+      persistence: Versioned code identifiers; pin source edition.
+      normalization: Preserve supplied code exactly; normalisation must be additive and documented.
+      collision_policy: Do not merge codes across schemes or versions based on string similarity.
+      uri_policy: No local URI minting authorised by this draft.
+      equivalence_policy: Code identity does not imply equivalence to other classification schemes.
+      evidence_refs:
+        - EV-CPV
+  identifier_policy:
+    native_identifier_rule: Preserve native identifiers verbatim with scheme/version and source.
+    route_rule: No route scheme is approved in this draft.
+    iri_rule: Do not mint public IRIs before owner review.
+    collision_rule: Fail closed and retain conflicting source records separately.
+    redirect_rule: Not applicable before a publication design is approved.
+  relationship_types: []
+  temporal_model:
+    distinctions:
+      - Notice publication date
+      - Record/contract date
+      - Source observation date
+      - Snapshot date
+    version_semantics: Preserve source version semantics; otherwise record unknown.
+    freshness_semantics: No freshness claim without source-specific owner policy and observation evidence.
+  equivalence_policy: No equivalence from label/code resemblance alone; mappings require scheme/version, scope
+    and reviewed evidence.
+  prohibited_inferences:
+    - Do not infer that records absent from a bounded snapshot do not exist.
+    - Do not infer compliance from classification presence.
+    - Do not infer identity from similar labels or codes.
+semantic_linking:
+  objective: Evaluate transparent, task-relevant mappings while retaining source-native codes and uncertainty.
+  local_iri_policy: No local IRIs are proposed in this handoff.
+  external_link_policy: Catalogue identifiers only for CPV, CPC, UNSPSC and GPC until term-list rights are
+    resolved.
+  mapping_policy: Store mapping as a qualified assertion with source scheme/version, target scheme/version,
+    relation, evidence, reviewer and status. Do not use exactMatch without explicit evidence.
+  eligible_entity_denominators:
+    - id: DEN-LINKS
+      entity_type: TYPE-NOTICE
+      eligibility_rule: No notice or spend records are present in this research snapshot; eligible candidate
+        set is empty.
+      eligible_count: 0
+      candidate_ids: []
+      candidate_list_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+      source_snapshot_id: research-snapshot-2026-12-26
+      evidence_refs:
+        - EV-SCOPE
+      minimum_coverage_percent: 0
+      exclusions: []
+  link_sets:
+    - id: LINKSET-CLASSIFICATION
+      label: Future qualified procurement classification mappings
+      predicate_iri: http://www.w3.org/2004/02/skos/core#closeMatch
+      target_namespace: https://example.invalid/unresolved-vocabulary/
+      mapping_relation: close-match
+      authority: No crosswalk is asserted; this link set reserves a reviewed mapping shape for later
+        evaluation.
+      evidence_rule: Every future assertion requires pinned schemes/versions, source evidence, relation,
+        reviewer and status.
+      task_refs:
+        - TASK-DISCOVER
+      denominator_ref: DEN-LINKS
+      coverage_result_sha256: 2b5ce186b5d2cf8ccff6b36a51a76e36a50cb70d78110f36dcb9585b48c0947c
+      coverage_result:
+        eligible_count: 0
+        linked_count: 0
+        linked_candidate_ids: []
+        linked_assertion_count: 0
+        link_assertions: []
+        unresolved_count: 0
+        unresolved_candidate_ids: []
+        excluded_count: 0
+        exclusion_results: []
+        conflicting_count: 0
+        conflicting_candidate_ids: []
+        achieved_coverage_percent: 100
+        dereference:
+          attempted_count: 0
+          succeeded_count: 0
+          failed_count: 0
+          method: No external mapping assertions exist to dereference.
+          results: []
+        observed_at: '2026-12-26T23:31:41Z'
+        freshness_policy:
+          maximum_age_days: 30
+          clock: profile-prepared-at
+          stale_result_action: fail-closed
+        freshness_status: current
+        evidence_refs:
+          - EV-SCOPE
+  prohibited_shortcuts:
+    - No lexical or embedding similarity alone as a mapping.
+    - Do not count missing codes as successfully mapped.
+    - Do not infer equivalence between unlike procurement and expenditure concepts.
+presentation_contract:
+  default_language: en-GB
+  label_priority:
+    - Reviewed source-native preferred label
+    - Reviewed domain-profile preferred label
+    - Deterministic editorial display label with explicit derivation
+    - Visible missing-label defect; expose the identifier only through inspection
+  graph_reachable_label_rule: Every graph-reachable entity must have a concise human label, language and label
+    authority available without full-record hydration.
+  identifier_fallback: debug-only
+  compact_label_index:
+    schema: okf-explorer-endpoint-label-index.v1
+    descriptor_entrypoint: endpoint_labels
+    manifest_index: endpoint_labels
+    path: data/labels/index.json
+    snapshot_bound: true
+    integrity_bound: true
+    missing_label_display: Missing label
+  relationship_display_rule: Predicates must read naturally in context and semantic/compatibility projections
+    must not create unexplained duplicate edges.
+  citizen_checks:
+    - No default label in Reader, Graph, Links, Facets, Type, Timeline, Resources, Map or Narrative may expose
+      a configured opaque identifier pattern.
+    - A novice must be able to answer each selected competency question without interpreting internal
+      repository vocabulary.
+  domain_facets:
+    definitions:
+      - key: record-family
+        label: Record type
+        description: What kind of procurement record is this?
+        user_question: What kind of procurement record is this?
+        task_refs:
+          - TASK-DISCOVER
+        value_path:
+          - classification
+          - record_family
+        cardinality: multiple
+        vocabulary: closed
+        allowed_values:
+          - Notice
+          - Spend record
+          - Not recorded
+        examples:
+          - Notice
+          - Spend record
+        missing_value: Not recorded
+      - key: classification-scheme
+        label: Classification scheme
+        description: Which source-declared classification scheme is recorded?
+        user_question: Which source-declared classification scheme is recorded?
+        task_refs:
+          - TASK-DISCOVER
+        value_path:
+          - classification
+          - scheme
+        cardinality: multiple
+        vocabulary: closed
+        allowed_values:
+          - CPV
+          - Merchant category
+          - Other
+          - Not recorded
+        examples:
+          - CPV
+          - Merchant category
+        missing_value: Not recorded
+    record_path:
+      - records
+    declaration_path:
+      - meta
+      - domain_facets
+    emitted_counts_required: false
+    counts_path:
+      - facets
+    validation_refs:
+      - VAL-FACETS-001
+    browser_checks:
+      - labelled-values-and-counts
+      - keep-and-reset
+      - empty-state
+      - reload-restores-selection
+    acceptance_cases:
+      - key: notice
+        kind: single-value
+        selection:
+          record-family:
+            - Notice
+        expected_record_ids:
+          - fixture-notice-1
+      - key: notice-or-spend
+        kind: or-within-facet
+        selection:
+          record-family:
+            - Notice
+            - Spend record
+        expected_record_ids:
+          - fixture-notice-1
+          - fixture-spend-1
+      - key: notice-cpv
+        kind: and-across-facets
+        selection:
+          record-family:
+            - Notice
+          classification-scheme:
+            - CPV
+        expected_record_ids:
+          - fixture-notice-1
+      - key: missing-classification
+        kind: no-match
+        selection:
+          record-family:
+            - Spend record
+          classification-scheme:
+            - CPV
+        expected_record_ids: []
+    consumer_adapter: profile-defined
+    consumer_ref: CONSUMER-001
+exploratory_publication:
+  enabled: true
+  descriptor_schema: okf-exploratory-publication.v1
+  publication_state: exploratory
+  publisher:
+    name: Independent OKF research
+    url: https://github.com/chris-page-gov/okf-gov-procurement
+    authority_status: independent-research
+  banner:
+    label: Exploratory
+    message: This is an incomplete research view, not an authoritative service or released data product.
+      Content and links may change. Check the cited official source before making a decision.
+    feedback_url: https://github.com/chris-page-gov/okf-gov-procurement/issues/new
+    preserve_route: true
+  indexing_policy: noindex
+  snapshot_bound: true
+  plane_root_bound: true
+  invalid_contract_policy: explicit-warning-and-noindex
+  snapshot_policy: Every shared iteration receives an immutable snapshot identifier and retains the applicable
+    plane roots.
+  limitations:
+    - Source coverage, labels and semantic mappings remain subject to review.
+  permitted_claims:
+    - The named snapshot is available for bounded research and feedback.
+  prohibited_claims:
+    - Do not claim production approval, completeness, official endorsement or release conformance.
+  promotion_rule: Owner review creates a fresh candidate; exploratory bytes are never silently relabelled as a
+    release candidate.
+standards:
+  - id: STD-OCDS
+    title: Open Contracting Data Standard
+    version: 1.1.5
+    publication_status: Published standard
+    canonical_url: https://standard.open-contracting.org/1.1.5/en/
+    applicability: reference-only
+    scope: 'OCDS 1.1.5 versioned codelist directory observed on 26 December 2026: 19 CSV files and 442 rows. Schema
+      codelists are Apache 2.0 under OCDS governance; externally sourced lists need separate care.'
+    terms_adopted: []
+    supported_source_fields: []
+    mappings: []
+    unmet_requirements:
+      - No producer conformance assessment.
+    semantic_conflicts: []
+    conformance_artifact: None; domain-profile research only.
+    validation: Version and licence review required before implementation.
+    licence: Apache 2.0 for schema codelists under OCDS governance; externally sourced lists require separate
+      rights review.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    evidence_refs:
+      - EV-OCDS
+  - id: STD-EPO
+    title: eProcurement Ontology
+    version: 5.2.0
+    publication_status: Published release
+    canonical_url: https://github.com/OP-TED/ePO/releases/tag/v5.2.0
+    applicability: reference-only
+    scope: Candidate EU procurement ontology; UK/local relevance unreviewed.
+    terms_adopted: []
+    supported_source_fields: []
+    mappings: []
+    unmet_requirements:
+      - No UK/local semantic crosswalk.
+    semantic_conflicts: []
+    conformance_artifact: None; domain-profile research only.
+    validation: Check file-level EUPL statements and release obligations before approved reuse.
+    licence: EUPL v1.2 for pinned Turtle modules; other artefacts separate
+    retrieved_at: '2026-12-26T23:31:41Z'
+    evidence_refs:
+      - EV-EPO
+  - id: STD-EFORMS
+    title: eForms SDK
+    version: 1.16.1
+    publication_status: Published SDK
+    canonical_url: https://github.com/OP-TED/eForms-SDK/releases/tag/1.16.1
+    applicability: reference-only
+    scope: Candidate notice schema and code-list reference; rights vary by component.
+    terms_adopted: []
+    supported_source_fields: []
+    mappings: []
+    unmet_requirements:
+      - Component-level rights and scope review outstanding.
+    semantic_conflicts: []
+    conformance_artifact: None; domain-profile research only.
+    validation: Review exact tagged artefacts and licences before use.
+    licence: Mixed; component-level review required.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    evidence_refs:
+      - EV-EFORMS
+rights_access_privacy:
+  - id: RIGHT-VOCAB
+    layer: CPV, CPC, UNSPSC and GPC full vocabulary terms
+    operation: Copy, transform, index, map and redistribute terms
+    status: unknown
+    basis: CPV main and supplementary term-list reuse rights remain unresolved despite public download
+      availability; CPC, UNSPSC and GPC full-term rights are also unresolved.
+    licence: Unknown
+    attribution: ''
+    third_party_terms: To be established from the relevant rights holder and version.
+    access_constraint: Only catalogue identifiers and links may be recorded at this stage.
+    mitigation: Do not acquire, reproduce or redistribute full terms until a documented rights decision covers
+      each source, version and operation.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-RIGHTS
+  - id: RIGHT-OGL
+    layer: UK government guidance and GDS LGAM material
+    operation: Read and reuse under the stated OGL terms
+    status: conditional
+    basis: GDS LGAM page footer states OGL v3.0; verify embedded third-party material.
+    licence: Open Government Licence v3.0
+    attribution: Follow the applicable OGL attribution requirements.
+    third_party_terms: Check for excluded third-party material.
+    access_constraint: Version and embedded third-party material need review.
+    mitigation: Record exact source/version and attribution before reuse.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-LGAM
+      - EV-LGTC
+  - id: RIGHT-OCDS
+    layer: OCDS 1.1.5 full core codelists
+    operation: Copy and reuse core codelists
+    status: permitted
+    basis: OCDS schema codelists are Apache 2.0 under OCDS governance; externally sourced lists need separate
+      care.
+    licence: Apache 2.0
+    attribution: Retain applicable licence and notices.
+    third_party_terms: Check extensions separately.
+    access_constraint: Core schema codelists only; distinguish externally sourced lists and extensions and
+      review their rights separately.
+    mitigation: Pin version and maintain licence notices.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-OCDS
+  - id: RIGHT-EU
+    layer: ePO 5.2.0 ontology artefacts
+    operation: Copy, transform and redistribute
+    status: conditional
+    basis: All 42 pinned Turtle modules carry embedded EUPL v1.2 statements; the README distinguishes documents from code.
+    licence: EUPL v1.2 for pinned Turtle modules; other artefacts separate
+    attribution: Preserve the source, file-level EUPL statements and root notice; mark changes.
+    third_party_terms: Check release contents and any third-party terms.
+    access_constraint: No approved semantic release until EUPL obligations and any exceptions are reviewed.
+    mitigation: Check file-level statements and EUPL obligations before semantic release.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-EPO
+  - id: RIGHT-MIXED
+    layer: eForms SDK 1.16.1
+    operation: Copy, transform, index or redistribute artefacts
+    status: unknown
+    basis: Rights are mixed across SDK artefacts.
+    licence: Mixed; not resolved per component.
+    attribution: ''
+    third_party_terms: Unknown per artefact.
+    access_constraint: Do not assume repository-level licence applies uniformly.
+    mitigation: Create component-level rights inventory before reuse.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-EFORMS
+  - id: RIGHT-SERCOP
+    layer: SeRCOP publication
+    operation: Copy or redistribute publication content
+    status: unknown
+    basis: Public catalogue reference does not establish rights to full publication.
+    licence: Unknown
+    attribution: ''
+    third_party_terms: Unreviewed.
+    access_constraint: Use citation/catalogue reference only pending rights review.
+    mitigation: Verify access and licence with CIPFA.
+    owner: Unassigned domain owner
+    evidence_refs:
+      - EV-SERCOP
+architecture:
+  profile_level: minimal-okf
+  bundle_shape: small-markdown
+  canonical_authoring: markdown
+  generated_representations:
+    - okf-small-bundle
+  refresh_strategy: Not specified; any future work must pin immutable source snapshots and explicit refresh
+    observations.
+  namespace_strategy: Not decided.
+  scale_assumptions: Unknown until a bounded source inventory and record counts exist.
+enrichment:
+  enabled: false
+  purpose: No enrichment is authorised in this draft.
+  permitted_derivations: []
+  evidence_requirement: Any future mapping requires source-linked evidence, pinned versions and explicit
+    review.
+  independent_review: Named procurement expert review is required before any mapping is accepted.
+  authority_boundary: The profile is exploratory and does not create official classifications or compliance
+    determinations.
+validation:
+  - id: VAL-PROFILE
+    target: This domain profile
+    method: Validate against the OKF Explorer v2 schema and reference checker.
+    validator: scripts/check_domain_profile.py from Explorer commit e106cefedb8568c709c1de840ef7a08a34f8abb7
+    severity: error
+    release_gate: true
+    receipt: Record validator output with the reviewed draft.
+  - id: VAL-FACETS-001
+    target: Future procurement record facet contract
+    method: Validate declared facet paths and acceptance cases against a future bounded fixture and actual
+      consumer.
+    validator: OKF Explorer v2 domain-profile checker plus the selected actual consumer
+    severity: error
+    release_gate: true
+    receipt: 'Not run: no procurement corpus or consumer fixture exists.'
+evaluation:
+  competency_questions:
+    - id: CQ-01
+      question: Which records match this procurement question, and what source evidence supports each result?
+      task_refs:
+        - TASK-DISCOVER
+      expected_evidence: Source record identifier, date, source URL, classification and snapshot inclusion.
+      temporal_context: Within a named snapshot and declared date range.
+      citation_expectation: Every returned record links to source evidence and snapshot provenance.
+      near_miss_rule: A similar classification without source and version evidence is not a valid match.
+      verification_status: candidate
+    - id: CQ-02
+      question: Which records use a requested code or reviewed crosswalk, and which remain unresolved?
+      task_refs:
+        - TASK-DISCOVER
+      expected_evidence: Native scheme/code/version plus qualified mapping evidence and status.
+      temporal_context: Code and mapping versions fixed to evaluation snapshot.
+      citation_expectation: Show mapping evidence and provenance separately from native values.
+      near_miss_rule: Do not count lexical similarity or missing codes as a successful mapping.
+      verification_status: candidate
+  hard_failures:
+    - Any exact or close mapping without evidence, version and review status.
+    - Hidden missing, conflicting or rights-blocked cases.
+    - A national completeness or compliance claim without a bounded denominator and authority.
+  citation_policy: Cite source-native records and standards separately from proposed mappings; expose source
+    version, snapshot and evidence for every result.
+  independent_verification: A procurement expert not involved in mapping reviews a blinded held-out sample
+    before any release claim.
+  baselines:
+    - Source-native code only; no crosswalk.
+    - Simple lexical retrieval is a diagnostic baseline only, never accepted as semantic mapping.
+  strata:
+    - Source authority
+    - Record family
+    - Time period
+    - Native classification scheme
+  metrics:
+    - Precision, recall and coverage by source and scheme, with eligible/missing/conflicting/unresolved
+      denominator counts.
+  thresholds:
+    - Set thresholds with domain owner before looking at held-out results.
+  challenge_policy: Split by authority and time where feasible; freeze data and code lists before held-out
+    evaluation; do not tune against held-out cases.
+constraints:
+  - id: CON-RIGHTS
+    kind: licence
+    effect: Rights for CPV, CPC, UNSPSC and GPC full terms are unresolved; eForms rights are mixed.
+    mitigation: Catalogue IDs and link to sources only until per-version, per-operation rights decisions are
+      recorded.
+    owner: Unassigned domain owner
+    disposition: recorded
+    evidence_refs:
+      - EV-RIGHTS
+      - EV-EFORMS
+  - id: CON-COVERAGE
+    kind: availability
+    effect: No bounded dataset inventory or authority coverage denominator exists.
+    mitigation: Define and hash a source snapshot before any completeness or evaluation claim.
+    owner: Future producer owner
+    disposition: recorded
+    evidence_refs:
+      - EV-SCOPE
+gaps:
+  - id: GAP-APPLICABILITY
+    description: Confirm notice types and regimes for which CPV is required in the intended record boundary.
+    impact: A broad claim could misstate procurement obligations.
+    blocking: true
+    owner: Procurement law expert not yet assigned
+    next_action: Review applicable UK notice requirements and record precise scope.
+    evidence_refs:
+      - EV-CPV
+  - id: GAP-LOCAL-COVERAGE
+    description: No authority-level inventory, dataset snapshot or coverage denominator exists.
+    impact: Cannot claim geographic or temporal completeness.
+    blocking: true
+    owner: Future data owner
+    next_action: Identify public sources and define a source/period/authority-bounded inventory.
+    evidence_refs:
+      - EV-SCOPE
+  - id: GAP-RIGHTS
+    description: Reuse rights for CPV, CPC, UNSPSC and GPC terms unresolved; eForms rights mixed.
+    impact: Term reproduction, mapping and redistribution are not authorised.
+    blocking: true
+    owner: Rights owner not assigned
+    next_action: Obtain and record version- and operation-specific rights decisions.
+    evidence_refs:
+      - EV-RIGHTS
+      - EV-EFORMS
+  - id: GAP-USER-RESEARCH
+    description: Public LinkedIn comments are qualitative signals only; no representative user research.
+    impact: User tasks and terminology may be incomplete or biased.
+    blocking: true
+    owner: Research owner not assigned
+    next_action: Conduct and document user research with relevant roles.
+    evidence_refs:
+      - EV-LINKEDIN
+  - id: GAP-EXPERT
+    description: No procurement domain owner or expert has reviewed this profile or proposed mappings.
+    impact: Domain decisions cannot be treated as approved.
+    blocking: true
+    owner: Repository owner
+    next_action: Assign an owner and obtain expert review before build or release.
+    evidence_refs:
+      - EV-SCOPE
+  - id: GAP-LGAM-VERSION
+    description: LGAM is evolving and exact release/terms must be rechecked when selected.
+    impact: Mappings may drift or rely on stale material.
+    blocking: false
+    owner: Future standards reviewer
+    next_action: Pin the exact source release and verify OGL/third-party terms.
+    evidence_refs:
+      - EV-LGAM
+decisions:
+  - id: DEC-TERMS
+    question: May full terms from CPV, CPC, UNSPSC and GPC be acquired and redistributed?
+    recommended_default: No; retain catalogue identifiers and source links only until explicit rights
+      decisions are documented.
+    alternatives:
+      - Acquire terms after rights clearance by scheme/version/operation.
+    consequences:
+      - Maintains a useful standards catalogue while preventing unsupported term reuse.
+    status: open
+    owner: Rights owner not assigned
+    blocking_for_build: true
+    due_point: Before any vocabulary acquisition or term-level mapping.
+    evidence_refs:
+      - EV-RIGHTS
+  - id: DEC-OWNER
+    question: Who owns domain scope, mapping review and release approval?
+    recommended_default: Assign named procurement and data owners before build.
+    alternatives: []
+    consequences:
+      - Without an owner, draft claims and mappings remain unapproved.
+    status: open
+    owner: Repository owner
+    blocking_for_build: true
+    due_point: Before implementation.
+    evidence_refs:
+      - EV-SCOPE
+  - id: DEC-BOUNDARY
+    question: Which sources, authorities, record families and periods form the first bounded evaluation?
+    recommended_default: Use a fixed, hashed snapshot with explicit exclusions and separate denominators by
+      source and record family.
+    alternatives: []
+    consequences:
+      - Supports measurable coverage without implying national completeness.
+    status: open
+    owner: Future data owner
+    blocking_for_build: true
+    due_point: Before fixture and held-out evaluation.
+    evidence_refs:
+      - EV-SCOPE
+traceability:
+  - id: TRACE-BOUNDARY
+    intent_or_requirement: Avoid implying national coverage or authoritative status without evidence.
+    task_refs:
+      - TASK-DISCOVER
+    planned_artifacts:
+      - domain-profile/domain-profile.yaml
+      - domain-profile/domain-profile.json
+    validation_refs:
+      - VAL-PROFILE
+    evidence_refs:
+      - EV-SCOPE
+    status: proposed
+evidence:
+  - id: EV-CPV
+    title: UK procurement notice CPV requirement and CPV reference
+    evidence_type: Official standards/guidance reference
+    authority: UK procurement authorities / EU Publications Office
+    location: https://simap.ted.europa.eu/cpv
+    locator: CPV classification and applicable notice guidance; exact UK notice applicability requires review.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - CPV is required in relevant public procurement notices; applicability must be scoped.
+  - id: EV-LGTC
+    title: Local Government Transparency Code 2015
+    evidence_type: Official guidance
+    authority: MHCLG
+    location: https://www.gov.uk/government/publications/local-government-transparency-code-2015
+    locator: Merchant category field required; no prescribed national controlled list; SeRCOP is recommended
+      by the Code.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - England Code scope and merchant-category reporting context.
+  - id: EV-SERCOP
+    title: SeRCOP publication reference
+    evidence_type: Professional guidance catalogue
+    authority: CIPFA
+    location: https://www.cipfa.org/policy-and-guidance/publications/service-reporting-code-of-practice
+    locator: Recommended service reporting guidance; full publication rights/access not assessed.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - SeRCOP is recommended guidance.
+  - id: EV-LGAM
+    title: GDS Local Government Architecture Model publication
+    evidence_type: Government publication
+    authority: Government Digital Service
+    location: https://www.gov.uk/government/collections/local-government-association-model
+    locator: Evolving model; page footer explicitly states OGL v3.0; verify third-party material.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - LGAM is evolving and published material is OGL.
+  - id: EV-OCDS
+    title: OCDS 1.1.5 and core codelists
+    evidence_type: Open standard and licence reference
+    authority: Open Contracting Partnership
+    location: https://standard.open-contracting.org/1.1.5/en/
+    locator: 'OCDS 1.1.5 versioned codelist directory observed 26 December 2026: 19 CSV files, 442 rows; schema
+      codelists Apache 2.0 under OCDS governance; externally sourced lists need care.'
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - OCDS 1.1.5 core codelists and stated Apache 2.0 rights.
+  - id: EV-EPO
+    title: ePO 5.2.0 release
+    evidence_type: Ontology release and licence reference
+    authority: European Commission / Publications Office
+    location: https://github.com/OP-TED/ePO/blob/2276eb5638bac5f66c80ec133bc6a24d0fdd5b76/implementation/ePO_core/owl_ontology/ePO_core.ttl
+    locator: Pinned ePO 5.2.0 core Turtle module and README licence section.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - Each pinned Turtle module contains an EUPL v1.2 statement; the README assigns CC BY 4.0 to documents.
+  - id: EV-EFORMS
+    title: eForms SDK 1.16.1 release
+    evidence_type: SDK release and rights review note
+    authority: European Commission / Publications Office
+    location: https://github.com/OP-TED/eForms-SDK/releases/tag/1.16.1
+    locator: eForms SDK 1.16.1; rights are mixed across artefacts.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - Version pin and mixed-rights constraint.
+  - id: EV-RIGHTS
+    title: Vocabulary rights status supplied for this handoff
+    evidence_type: Research boundary / rights issue
+    authority: Profile author; not an affirmative licence grant
+    location: Local handoff facts supplied by task owner
+    locator: CPV, CPC, UNSPSC and GPC full term reuse unresolved; catalogue identifiers only.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - No full terms are included or authorised by this draft.
+  - id: EV-LINKEDIN
+    title: Public LinkedIn comments (qualitative signals)
+    evidence_type: Qualitative, non-representative signals
+    authority: Public commenters; not normative authority
+    location: Public LinkedIn comments; exact URLs not captured in this handoff
+    locator: Only broad language/pain-point signals; no prevalence claim.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - Qualitative signals for future research questions only.
+  - id: EV-SCOPE
+    title: Research boundary and inventory status
+    evidence_type: Handoff scope statement
+    authority: Task owner / profile author
+    location: Local task brief
+    locator: No dataset acquisition, source census, named expert review or release approval.
+    retrieved_at: '2026-12-26T23:31:41Z'
+    observed_at: '2026-12-26T23:31:41Z'
+    access_state: documented-not-tested
+    verification: unverified
+    sha256: unknown
+    supports:
+      - Draft status, bounded denominators and coverage limitations.
+build_recommendation:
+  required_features:
+    - Do not begin a build until rights, source boundary, owners and actual consumer are identified.
+    - If approved later, preserve native scheme/code/version and qualified, evidence-bearing mappings.
+    - Report source and held-out denominators with unresolved and excluded cases.
+  deferred_features:
+    - Any full vocabulary term acquisition while rights remain unresolved.
+    - Ontology or crosswalk assertions before expert review.
+    - Claims of national coverage, compliance or authoritative service.
+  blocking_decision_ids:
+    - DEC-TERMS
+    - DEC-OWNER
+    - DEC-BOUNDARY
+  canonical_fixture: 'Two stages: Stage 1 validates a tiny fixture with ordinary, missing, conflicting, unsafe-link
+    and digest-mismatch cases. Stage 2 freezes the exact bytes and runs the actual locked consumer through the declared
+    query, filter, evidence and deep-link journeys.'
+  acceptance_gates:
+    - Named owner and relevant expert review this draft and exact source versions.
+    - Rights decisions cover each source, version and operation; restricted terms remain excluded until then.
+    - Source snapshot, denominators, exclusions and hashes are fixed.
+    - Two-stage fixture passes with deterministic bytes and actual-consumer acceptance.
+    - Held-out evaluation reports mapping metrics and limitations by source and period.
+    - No public output claims full coverage or release approval without evidence and owner decision.
